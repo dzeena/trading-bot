@@ -24,3 +24,45 @@
 - TJR claims 64% wins at about 1.33:1 (about +0.49R/trade). Not reproduced: 29% wins at 2.35:1, about 0R/trade.
 - Verdict: **REJECTED** on QQQ/SPY. No edge over 408 trades. A futures test (real overnight sessions) is the only
   open question left. Full report: results/tjr_backtest.md.
+
+## 2026-12-05: overnight drift, turn-of-month, dual momentum (re-tests) + IBS mean reversion (new)
+- Note: earlier runs tested the first three but could not push, so their work was lost. These are clean re-tests.
+- Data: Yahoo daily OHLC, split/dividend-adjusted, 2000-01 to 2026-12-04 (GEM from 2004-01). Split by date 60/20/20
+  (test ≈ 2021-07 → 2026-12; GEM test 2022-05 → 2026-12). Costs: $0 commission + 2 bps per side on every weight
+  change; doubled = 4 bps. Signals act at the next open, except calendar rules and the unconditional overnight hold.
+  Cash earns 0% (a T-bill yield would add a little to the low-exposure strategies). Params picked on train Sharpe only.
+  Script: `research/runs/2026_12_05_etf_effects.py`.
+- Hypotheses and grids:
+  1. **Overnight-only**: buy at close, sell at next open. Filter ∈ {none, close > 200d SMA, prior day down}. SPY/QQQ/IWM.
+  2. **Turn-of-month**: hold from close of the N-th last trading day to close of the M-th day of the next month, N 1–5 × M 1–4.
+  3. **Dual momentum (GEM)**: month-end, if SPY's L-month return > SHY's, hold the better of SPY/EFA, else bond.
+     L ∈ {3,6,9,12} × bond ∈ {AGG, IEF, TLT}.
+  4. **IBS mean reversion (new)**: IBS = (C−L)/(H−L). Enter next open after IBS < thr; exit next open after the exit signal.
+     thr ∈ {0.1,0.2,0.3} × exit ∈ {close > prior high, IBS > 0.7, 1 day} × 200d trend filter on/off (18 combos).
+- Results (return | Sharpe | max DD | trades). B&H = buy and hold the same ETF (SPY for GEM) over the same period:
+
+  | Strategy (chosen params) | Val | Val pass | Test | Test B&H |
+  |---|---|---|---|---|
+  | Overnight SPY (down-day) | −11.7% \| −0.18 | no | +17.9% \| 0.43 \| −14.3% \| 627 | +79.0% \| 0.72 \| −24.5% |
+  | Overnight QQQ (SMA200) | +27.4% \| 0.46 | no | +19.5% \| 0.39 \| −17.3% \| 1029 | +85.9% \| 0.61 \| −35.1% |
+  | Overnight IWM (SMA200) | +42.1% \| 0.79 | yes | +9.0% \| 0.21 \| **−23.4%** \| 849 | +31.6% \| 0.34 \| −31.9% |
+  | Turn-of-month SPY (N5, M1) | +45.2% \| 0.88 | yes | +13.2% \| 0.34 \| −11.9% \| 65 | +79.0% \| 0.72 \| −24.5% |
+  | Turn-of-month QQQ (N1, M3) | +31.7% \| 0.62 | yes | +10.8% \| 0.27 \| −11.9% \| 65 | +85.9% \| 0.61 \| −35.1% |
+  | Turn-of-month IWM (N5, M2) | +20.4% \| 0.36 | no | +28.5% \| 0.48 \| −19.3% \| 64 | +31.6% \| 0.34 \| −31.9% |
+  | Dual momentum (L3, IEF) | +54.1% \| 0.78 | yes | +46.7% \| 0.73 \| −15.0% \| 21 | +87.7% \| 0.89 \| −18.8% |
+  | IBS SPY (0.1, IBS>0.7) | +26.7% \| 0.48 | no | +41.3% \| 0.68 \| −9.3% \| 111 | +79.0% \| 0.72 \| −24.5% |
+  | IBS QQQ (0.3, 1 day) | +113.2% \| 1.16 | yes | +47.8% \| 0.59 \| −19.1% \| 277 | +85.9% \| 0.61 \| −35.1% |
+  | IBS IWM (0.2, 1 day) | +1.6% \| 0.08 | no | +9.4% \| 0.21 \| −28.4% \| 224 | +31.6% \| 0.34 \| −31.9% |
+
+- Doubled costs (4 bps/side), test: TOM SPY +10.3% / 0.28; GEM +45.5% / 0.72 / −15.0%; IBS QQQ (same params)
+  +32.3% / 0.44 / −19.7%.
+- Verdicts:
+  - Overnight-only: **REJECTED**. Costs on a daily round trip eat the overnight premium. The one validation pass (IWM)
+    collapsed on test (Sharpe 0.21) and broke the 20% drawdown limit.
+  - Turn-of-month: **REJECTED**. Positive with low drawdown, but test Sharpe is less than half of buy and hold on SPY and QQQ.
+  - Dual momentum: **WATCH**. Passed validation, solid test (Sharpe 0.73, DD −15%), robust to doubled costs, 93 trades
+    in total. But it did not beat SPY buy and hold on test (Sharpe 0.89, DD −18.8%). Not a candidate.
+  - IBS mean reversion: **REJECTED** as tested. Only QQQ passed validation (3 tickers tried, so some selection luck).
+    Its test Sharpe (0.59) is only equal to buy and hold, the drawdown (−19.1%) sits at the limit, and at doubled
+    costs it falls to 0.44 with −19.7% DD. Not robust enough.
+- No new candidates; nothing frozen. The best existing idea is still RSI(2) pullback on SPY (WATCH).
