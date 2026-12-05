@@ -50,6 +50,8 @@ class TJRParams:
     slip_ticks: int = 1
     level_lookback_days: int = 3
     trade: str = "swept"                # "swept" (the index that swept), "NQ" or "ES"
+    commission_pts: dict = None         # per-unit cost override, e.g. {"NQ": 0, "ES": 0} for ETFs
+    names: dict = None                  # display names, e.g. {"NQ": "QQQ", "ES": "SPY"}
 
 
 COMMISSION_PTS = {"NQ": 1.24 / 2.0, "ES": 1.24 / 5.0}   # micro contracts, round-turn, in points
@@ -59,45 +61,50 @@ DOLLARS_PER_PT = {"NQ": 2.0, "ES": 5.0}                 # MNQ / MES
 # ---------------------------------------------------------------- structure helpers
 def structure(df: pd.DataFrame, n: int, use_ifvg=True):
     """Per bar (evaluated at that bar's close): trend state (+1/-1/0), structure-break
-    event (+1/-1/0), last confirmed swing high/low."""
-    h, l, c = df["High"].values, df["Low"].values, df["Close"].values
+    event (+1/-1/0), last confirmed swing high/low.
+    (Plain-list implementation of the original loop: same rules, ~20x faster on years of 1m data.)"""
+    h, l, c = df["High"].tolist(), df["Low"].tolist(), df["Close"].tolist()
     N = len(df)
     state = np.zeros(N, int); ev = np.zeros(N, int)
     sh = np.full(N, np.nan); sl = np.full(N, np.nan)
-    last_h = last_l = np.nan; st = 0
+    nan = float("nan")
+    last_h = last_l = nan; have_h = have_l = False; st = 0
     fvgs = []  # (dir, lo, hi, born)
     for i in range(N):
         # pivot at i-n confirmed now
         p = i - n
         if p >= n:
-            if h[p] == h[p - n:i + 1].max():
-                last_h = h[p]
-            if l[p] == l[p - n:i + 1].min():
-                last_l = l[p]
+            if h[p] == max(h[p - n:i + 1]):
+                last_h = h[p]; have_h = True
+            if l[p] == min(l[p - n:i + 1]):
+                last_l = l[p]; have_l = True
+        ci = c[i]
         e = 0
-        if not np.isnan(last_h) and c[i] > last_h and st != 1:
+        if have_h and ci > last_h and st != 1:
             e = 1
-        elif not np.isnan(last_l) and c[i] < last_l and st != -1:
+        elif have_l and ci < last_l and st != -1:
             e = -1
-        if use_ifvg and e == 0:
-            for f in fvgs:
-                d, lo, hi, _ = f
-                if d == 1 and c[i] < lo and st != -1:
-                    e = -1; break
-                if d == -1 and c[i] > hi and st != 1:
-                    e = 1; break
         if use_ifvg:
+            if e == 0:
+                for d, lo, hi, _ in fvgs:
+                    if d == 1 and ci < lo and st != -1:
+                        e = -1; break
+                    if d == -1 and ci > hi and st != 1:
+                        e = 1; break
             # register new FVGs formed by bars i-2..i, drop inverted/old ones
             if i >= 2:
                 if l[i] > h[i - 2]:
                     fvgs.append((1, h[i - 2], l[i], i))
                 elif h[i] < l[i - 2]:
                     fvgs.append((-1, h[i], l[i - 2], i))
-            fvgs = [f for f in fvgs if i - f[3] <= 36 and not
-                    ((f[0] == 1 and c[i] < f[1]) or (f[0] == -1 and c[i] > f[2]))]
+            if fvgs:
+                fvgs = [f for f in fvgs if i - f[3] <= 36 and not
+                        ((f[0] == 1 and ci < f[1]) or (f[0] == -1 and ci > f[2]))]
         if e:
             st = e
-        state[i], ev[i], sh[i], sl[i] = st, e, last_h, last_l
+        state[i] = st; ev[i] = e
+        if have_h: sh[i] = last_h
+        if have_l: sl[i] = last_l
     return pd.DataFrame(dict(state=state, ev=ev, sh=sh, sl=sl), index=df.index)
 
 
@@ -113,62 +120,101 @@ def as_of_close(s: pd.DataFrame, minutes: int) -> pd.DataFrame:
 
 # ---------------------------------------------------------------- liquidity levels
 def liquidity_levels(m1: pd.DataFrame, p: TJRParams):
-    """List of (price, kind 'hi'/'lo', known_from, label)."""
+    """List of (price, kind 'hi'/'lo', known_from, label).
+    Session windows are located with binary search on the sorted index (no full rescans)."""
     lv = []
-    idx = m1.index; t = idx.time
-    days = sorted(set(idx.date))
+    idx = m1.index
+    H, L = m1.High.values, m1.Low.values
+    days = sorted(set(pd.unique(idx.normalize().date)))
+
+    def win(a, b):
+        i, j = idx.searchsorted(a, "left"), idx.searchsorted(b, "left")
+        return (H[i:j].max(), L[i:j].min()) if j > i else None
+
     for d in days:
         D = pd.Timestamp(d, tz=idx.tz)
-        a = m1[(idx >= D - pd.Timedelta(hours=6)) & (idx < D)]
-        if len(a): lv += [(a.High.max(), "hi", D, "asia"), (a.Low.min(), "lo", D, "asia")]
-        lo_ = m1[(idx >= D + pd.Timedelta(hours=2)) & (idx < D + pd.Timedelta(hours=5))]
-        if len(lo_):
-            k = D + pd.Timedelta(hours=5)
-            lv += [(lo_.High.max(), "hi", k, "london"), (lo_.Low.min(), "lo", k, "london")]
-        r = m1[(idx >= D + pd.Timedelta(hours=9, minutes=30)) & (idx < D + pd.Timedelta(hours=16))]
-        if len(r):
-            k = D + pd.Timedelta(hours=16)
-            lv += [(r.High.max(), "hi", k, "pd_rth"), (r.Low.min(), "lo", k, "pd_rth")]
+        w = win(D - pd.Timedelta(hours=6), D)
+        if w: lv += [(w[0], "hi", D, "asia"), (w[1], "lo", D, "asia")]
+        k = D + pd.Timedelta(hours=5)
+        w = win(D + pd.Timedelta(hours=2), k)
+        if w: lv += [(w[0], "hi", k, "london"), (w[1], "lo", k, "london")]
+        k = D + pd.Timedelta(hours=16)
+        w = win(D + pd.Timedelta(hours=9, minutes=30), k)
+        if w: lv += [(w[0], "hi", k, "pd_rth"), (w[1], "lo", k, "pd_rth")]
     for rule, mins, lab in (("1h", 60, "1h"), ("4h", 240, "4h")):
         b = resample(m1, rule); n = p.swing_n_htf
-        H, L = b.High.values, b.Low.values
+        Hb, Lb = b.High.values, b.Low.values
         for i in range(n, len(b) - n):
             known = b.index[i + n] + pd.Timedelta(minutes=mins)
-            if H[i] == H[i - n:i + n + 1].max(): lv.append((H[i], "hi", known, lab))
-            if L[i] == L[i - n:i + n + 1].min(): lv.append((L[i], "lo", known, lab))
+            if Hb[i] == Hb[i - n:i + n + 1].max(): lv.append((Hb[i], "hi", known, lab))
+            if Lb[i] == Lb[i - n:i + n + 1].min(): lv.append((Lb[i], "lo", known, lab))
     return lv
 
 
-def first_taken(m1: pd.DataFrame, levels):
-    """For each level, the first 1m bar (after it is known) that trades through it."""
+def first_taken(m1: pd.DataFrame, levels, block=512):
+    """For each level, the first 1m bar (after it is known) that trades through it.
+    Uses per-block highs/lows to skip ahead, so each level costs O(blocks) not O(bars)."""
     H, L, I = m1.High.values, m1.Low.values, m1.index
+    N = len(H); nb = (N + block - 1) // block
+    pad = nb * block - N
+    BH = np.concatenate([H, np.full(pad, -np.inf)]).reshape(nb, block).max(1)
+    BL = np.concatenate([L, np.full(pad, np.inf)]).reshape(nb, block).min(1)
+    knowns = I.searchsorted(pd.DatetimeIndex([lv[2] for lv in levels]).tz_convert(I.tz)) if levels else []
     out = []
-    for price, kind, known, lab in levels:
-        j0 = I.searchsorted(known)
-        if kind == "hi":
-            hit = np.nonzero(H[j0:] > price)[0]
-        else:
-            hit = np.nonzero(L[j0:] < price)[0]
+    for (price, kind, known, lab), j0 in zip(levels, knowns):
+        hit = -1
+        if j0 < N:
+            b0 = j0 // block; e0 = min((b0 + 1) * block, N)
+            seg = (H[j0:e0] > price) if kind == "hi" else (L[j0:e0] < price)
+            nz = np.flatnonzero(seg)
+            if len(nz):
+                hit = j0 + nz[0]
+            else:
+                bz = np.flatnonzero((BH[b0 + 1:] > price) if kind == "hi" else (BL[b0 + 1:] < price))
+                if len(bz):
+                    b = b0 + 1 + bz[0]; s = b * block
+                    seg = (H[s:s + block] > price) if kind == "hi" else (L[s:s + block] < price)
+                    hit = s + np.flatnonzero(seg)[0]
         out.append(dict(price=price, kind=kind, known=known, label=lab,
-                        taken=I[j0 + hit[0]] if len(hit) else pd.NaT))
+                        taken=I[hit] if hit >= 0 else pd.NaT, taken_i=hit))
     return pd.DataFrame(out)
 
 
 # ---------------------------------------------------------------- the strategy
+_STRUCT_CACHE = {}
+
+
+def _cached(key, fn):
+    if key not in _STRUCT_CACHE:
+        _STRUCT_CACHE[key] = fn()
+    return _STRUCT_CACHE[key]
+
+
 class TJRBacktest:
-    def __init__(self, nq1: pd.DataFrame, es1: pd.DataFrame, p: TJRParams = TJRParams()):
+    """Symbols are referred to as "NQ" and "ES" internally; pass QQQ/SPY (or any pair) in those slots.
+    Structure / level computations are cached across instances on the same data (for ablations)."""
+
+    def __init__(self, nq1: pd.DataFrame, es1: pd.DataFrame, p: TJRParams = TJRParams(), cache_key=None):
         common = nq1.index.intersection(es1.index)
         self.m1 = {"NQ": nq1.loc[common], "ES": es1.loc[common]}
         self.p = p
-        self.s1 = {k: structure(v, p.swing_n_1m, p.use_ifvg) for k, v in self.m1.items()}
-        self.s5 = {}
+        ck = cache_key if cache_key is not None else (id(nq1), id(es1), len(common))
+        self.s1, self.s5, self.lv = {}, {}, {}
         for k, v in self.m1.items():
-            s = as_of_close(structure(resample(v, "5min"), p.swing_n_5m, p.use_ifvg), 5)
-            # map 5m state onto 1m timeline: value known at the 1m bar whose CLOSE >= 5m close
-            s.index = s.index - pd.Timedelta(minutes=1)   # 1m bar labelled 09:34 closes at 09:35
-            self.s5[k] = s.reindex(v.index, method="ffill")
-            self.s5[k]["ev"] = s["ev"].reindex(v.index).fillna(0).astype(int)
-        self.lv = {k: first_taken(v, liquidity_levels(v, p)) for k, v in self.m1.items()}
+            self.s1[k] = _cached((ck, k, "s1", p.swing_n_1m, p.use_ifvg),
+                                 lambda v=v: structure(v, p.swing_n_1m, p.use_ifvg))
+            self.s5[k] = _cached((ck, k, "s5", p.swing_n_5m, p.use_ifvg), lambda v=v: self._s5(v))
+            self.lv[k] = _cached((ck, k, "lv", p.swing_n_htf),
+                                 lambda v=v: first_taken(v, liquidity_levels(v, p)))
+
+    def _s5(self, v):
+        p = self.p
+        s = as_of_close(structure(resample(v, "5min"), p.swing_n_5m, p.use_ifvg), 5)
+        # map 5m state onto 1m timeline: value known at the 1m bar whose CLOSE >= 5m close
+        s.index = s.index - pd.Timedelta(minutes=1)   # 1m bar labelled 09:34 closes at 09:35
+        out = s.reindex(v.index, method="ffill")
+        out["ev"] = s["ev"].reindex(v.index).fillna(0).astype(int)
+        return out
 
     def _draws(self, sym, now, direction, entry):
         """Untaken levels known at `now` beyond entry in the trade direction, nearest first."""
@@ -181,64 +227,87 @@ class TJRBacktest:
         px = px[px < entry] if direction == -1 else px[px > entry]
         return np.sort(px)[::-1] if direction == -1 else np.sort(px)
 
+    def _sweep_index(self):
+        """bar position -> [(level row, kind, label, price, known_ns)] in level-table order."""
+        out = {}
+        for sym in ("NQ", "ES"):
+            L = self.lv[sym]; d = {}
+            known_ns = pd.DatetimeIndex(L.known).as_unit("ns").asi8 if len(L) else []
+            for r, (ti, kind, lab, px, kn) in enumerate(zip(L.taken_i.values, L.kind.values, L.label.values,
+                                                           L.price.values, known_ns)):
+                if ti >= 0:
+                    d.setdefault(int(ti), []).append((kind, lab, px, kn))
+            out[sym] = d
+        return out
+
     def run(self):
         p = self.p; trades = []; log = []
         idx = self.m1["NQ"].index
-        for d in sorted(set(idx.date)):
-            day_mask = idx.date == d
-            day_idx = np.nonzero(day_mask)[0]
-            if len(day_idx) == 0: continue
+        ns = idx.as_unit("ns").asi8
+        mins = (idx.hour * 60 + idx.minute).values
+        tmin = lambda t: t.hour * 60 + t.minute
+        sw_start, en_start, en_end = tmin(p.sweep_start), tmin(p.entry_start), tmin(p.entry_end)
+        lookback_ns = pd.Timedelta(days=p.level_lookback_days + 2).value
+        rev_ns = pd.Timedelta(minutes=p.reversal_within_min).value
+        sweeps = self._sweep_index()
+        ev5 = {k: self.s5[k]["ev"].values for k in self.s5}
+        st5 = {k: self.s5[k]["state"].values for k in self.s5}
+        ev1 = {k: self.s1[k]["ev"].values for k in self.s1}
+        dates = idx.date
+        day_codes = idx.normalize().as_unit("ns").asi8
+        bounds = np.flatnonzero(np.diff(day_codes)) + 1
+        starts = np.concatenate([[0], bounds]); ends = np.concatenate([bounds, [len(idx)]])
+        for a, b in zip(starts, ends):
+            d = dates[a]
             stage, bias, swept_sym, t_sweep, retr_i = "wait", 0, None, None, None
             traded = False
-            for i in day_idx:
-                ts = idx[i]; tt = ts.time()
-                if tt < p.sweep_start: continue
-                if tt >= p.entry_end or traded: break
+            for i in range(a, b):
+                tt = mins[i]
+                if tt < sw_start: continue
+                if tt >= en_end or traded: break
                 # ---- Step 1: new sweep on either index (bar CLOSE time = ts+1m)
                 for sym in ("NQ", "ES"):
-                    L = self.lv[sym]
-                    hit = L[(L.taken == ts) & (L.known >= ts - pd.Timedelta(days=p.level_lookback_days + 2))]
-                    if len(hit) and stage in ("wait", "reversal"):
-                        k = hit.kind.iloc[0]
-                        stage, bias, swept_sym, t_sweep = "reversal", (-1 if k == "hi" else 1), sym, ts
-                        log.append((ts, f"sweep {sym} {k} {hit.label.iloc[0]} {hit.price.iloc[0]:.2f}"))
+                    hits = [h for h in sweeps[sym].get(i, ()) if h[3] >= ns[i] - lookback_ns]
+                    if hits and stage in ("wait", "reversal"):
+                        k, lab, px, _ = hits[0]
+                        stage, bias, swept_sym, t_sweep = "reversal", (-1 if k == "hi" else 1), sym, ns[i]
+                        log.append((idx[i], f"sweep {sym} {k} {lab} {px:.2f}"))
                         break
                 if stage == "wait": continue
                 trade_sym = swept_sym if p.trade == "swept" else p.trade
-                s5 = self.s5[swept_sym]; s1 = self.s1[trade_sym]; m1 = self.m1[trade_sym]
                 # ---- Step 2: 5m reversal (BOS or IFVG) on the swept index
                 if stage == "reversal":
-                    if ts - t_sweep > pd.Timedelta(minutes=p.reversal_within_min):
+                    if ns[i] - t_sweep > rev_ns:
                         stage = "wait"; continue
-                    if s5["ev"].iloc[i] == bias:
+                    if ev5[swept_sym][i] == bias:
                         stage = "retrace" if p.require_continuation else "trigger_now"
-                        log.append((ts, f"5m reversal {'up' if bias > 0 else 'down'}"))
+                        log.append((idx[i], f"5m reversal {'up' if bias > 0 else 'down'}"))
                     if stage != "trigger_now": continue
                 # invalidation: traded index 5m trend flips against us
-                if self.s5[trade_sym]["state"].iloc[i] == -bias and stage != "trigger_now":
+                if st5[trade_sym][i] == -bias and stage != "trigger_now":
                     stage = "wait"; continue
                 if stage == "retrace":
                     # Step 3: 1m break of structure AGAINST the trend = 5m pullback
-                    if s1["ev"].iloc[i] == -bias:
+                    if ev1[trade_sym][i] == -bias:
                         stage, retr_i = "trigger", i
                     continue
                 if stage in ("trigger", "trigger_now"):
-                    if stage == "trigger" and s1["ev"].iloc[i] != bias:
+                    if stage == "trigger" and ev1[trade_sym][i] != bias:
                         continue
                     stage = "retrace" if p.require_continuation else "wait"
-                    if tt < p.entry_start:
+                    if tt < en_start:
                         continue
                     # Filter: ES & NQ 5m trend alignment
-                    if p.require_alignment and not all(self.s5[k]["state"].iloc[i] == bias for k in ("NQ", "ES")):
-                        log.append((ts, "skip: ES/NQ not aligned")); continue
-                    t = self._enter(trade_sym, i, bias, retr_i, d)
+                    if p.require_alignment and not all(st5[k][i] == bias for k in ("NQ", "ES")):
+                        log.append((idx[i], "skip: ES/NQ not aligned")); continue
+                    t = self._enter(trade_sym, i, bias, retr_i, d, b)
                     if t:
                         trades.append(t); traded = True
-                        log.append((ts, f"ENTER {t['side']} {trade_sym} @ {t['entry']:.2f}"))
+                        log.append((idx[i], f"ENTER {t['side']} {trade_sym} @ {t['entry']:.2f}"))
         self.log = log
         return pd.DataFrame(trades)
 
-    def _enter(self, sym, i, bias, retr_i, d):
+    def _enter(self, sym, i, bias, retr_i, d, day_end=None):
         p = self.p; m1 = self.m1[sym]; idx = m1.index
         H, L, C = m1.High.values, m1.Low.values, m1.Close.values
         entry = C[i] + bias * p.slip_ticks * p.tick
@@ -256,10 +325,13 @@ class TJRBacktest:
         if len(ok) == 0: return None          # no draw on liquidity worth targeting
         tp1 = draws[ok[0]]
         tp2 = draws[ok[1]] if len(ok) > 1 else tp1
+        flat = p.flat_time.hour * 60 + p.flat_time.minute
+        mins = (idx.hour * 60 + idx.minute)
+        stop_k = day_end if day_end is not None else len(m1)
         # ---- manage trade bar by bar
         cur_stop, filled_part, pnl, exits = stop, 0.0, 0.0, []
-        for k in range(i + 1, len(m1)):
-            if idx[k].date() != d or idx[k].time() >= p.flat_time:
+        for k in range(i + 1, len(m1) + 1):
+            if k >= stop_k or k == len(m1) or mins[k] >= flat:
                 px = C[k - 1]; pnl += (1 - filled_part) * bias * (px - entry); exits.append("time"); break
             hit_stop = (H[k] >= cur_stop) if bias == -1 else (L[k] <= cur_stop)
             if hit_stop:
@@ -275,8 +347,10 @@ class TJRBacktest:
                         pnl += (1 - filled_part) * bias * (tp2 - entry); exits.append("tp2"); break
                 else:
                     pnl += (1 - filled_part) * bias * (tgt - entry); exits.append("tp2" if filled_part else "tp"); break
-        pnl -= COMMISSION_PTS[sym]
-        return dict(date=d, time=idx[i].strftime("%H:%M"), sym=sym, side="long" if bias == 1 else "short",
+        comm = p.commission_pts.get(sym, 0.0) if p.commission_pts is not None else COMMISSION_PTS[sym]
+        pnl -= comm
+        return dict(date=d, time=idx[i].strftime("%H:%M"), sym=p.names.get(sym, sym) if p.names else sym,
+                    side="long" if bias == 1 else "short",
                     entry=round(entry, 2), stop=round(stop, 2), tp1=tp1, tp2=tp2,
                     risk_pts=round(risk, 2), tp1_R=round(abs(tp1 - entry) / risk, 2),
                     exits="+".join(exits), pts=round(pnl, 2), R=round(pnl / risk, 3),

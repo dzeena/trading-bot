@@ -26,9 +26,12 @@ def bars_1m(symbol, start, end, feed="sip"):
         out += j.get("bars") or []
         token = j.get("next_page_token")
         if not token: break
+    cols = ["Open", "High", "Low", "Close", "Volume"]
+    if not out:
+        return pd.DataFrame(columns=cols, index=pd.DatetimeIndex([], tz="America/New_York"))
     df = pd.DataFrame(out).rename(columns=dict(t="ts", o="Open", h="High", l="Low", c="Close", v="Volume"))
-    df.index = pd.to_datetime(df.pop("ts"), utc=True).tz_convert("America/New_York")
-    return df[["Open", "High", "Low", "Close", "Volume"]]
+    df.index = pd.DatetimeIndex(pd.to_datetime(df.pop("ts"), utc=True)).tz_convert("America/New_York")
+    return df[cols]
 
 
 if __name__ == "__main__":
