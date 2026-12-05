@@ -7,7 +7,8 @@ Goal: find strategies with a REAL, durable edge, not the best-looking backtest.
   (SPY, QQQ, IWM, DIA, sector/bond/gold ETFs such as XLK, TLT, GLD). No futures, no crypto for now.
 - Starting capital: **about $500**, so strategies must work with fractional shares and few positions.
   Avoid needing more than 3 day trades per 5 days (pattern-day-trader rule under $25k).
-- Holding period: **days to weeks is preferred** when evidence is stronger; intraday is fine only with strong evidence.
+- Holding period: **no preference**. Intraday, multi-day or multi-week are all fine; pick whatever the
+  evidence supports best. Judge every idea by out-of-sample, after-cost results (holding longer is not a goal in itself).
 - Prefer strategies with published evidence and simple rules over complex, heavily tuned ones.
 - Success = beats buy-and-hold on risk-adjusted terms (higher Sharpe or similar return with much smaller
   drawdown) on the untouched test period, after costs. Max drawdown tolerance: **20%** (user's choice).
