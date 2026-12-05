@@ -2,6 +2,17 @@
 
 Goal: find strategies with a REAL, durable edge, not the best-looking backtest.
 
+## The user's goals (aim research here)
+- Venue: **ETFs on Alpaca** (commission-free, fractional shares). Prefer liquid US ETFs
+  (SPY, QQQ, IWM, DIA, sector/bond/gold ETFs such as XLK, TLT, GLD). No futures, no crypto for now.
+- Starting capital: **about $500**, so strategies must work with fractional shares and few positions.
+  Avoid needing more than 3 day trades per 5 days (pattern-day-trader rule under $25k).
+- Holding period: **days to weeks is preferred** when evidence is stronger; intraday is fine only with strong evidence.
+- Prefer strategies with published evidence and simple rules over complex, heavily tuned ones.
+- Success = beats buy-and-hold on risk-adjusted terms (higher Sharpe or similar return with much smaller
+  drawdown) on the untouched test period, after costs. Max drawdown tolerance: assume 20% until the user says otherwise.
+- Portfolios of 2–3 uncorrelated qualifying strategies are welcome (diversification).
+
 ## Each run
 1. `git pull`. Read this file, `research/LOG.md` (latest entries) and `research/CANDIDATES.md`.
 2. Pick 1–3 NEW hypotheses not already in the log. Sources, in rough priority:
