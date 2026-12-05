@@ -10,8 +10,8 @@ Goal: find strategies with a REAL, durable edge, not the best-looking backtest.
 - Holding period: **days to weeks is preferred** when evidence is stronger; intraday is fine only with strong evidence.
 - Prefer strategies with published evidence and simple rules over complex, heavily tuned ones.
 - Success = beats buy-and-hold on risk-adjusted terms (higher Sharpe or similar return with much smaller
-  drawdown) on the untouched test period, after costs. The user says they can tolerate up to a 50% drawdown;
-  still prefer strategies with smaller drawdowns, and always report the worst drawdown plainly.
+  drawdown) on the untouched test period, after costs. Max drawdown tolerance: **20%** (user's choice).
+  Strategies whose test-period drawdown exceeds 20% do not qualify; always report the worst drawdown plainly.
 - Portfolios of 2–3 uncorrelated qualifying strategies are welcome (diversification).
 
 ## Each run
