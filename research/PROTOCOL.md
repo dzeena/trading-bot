@@ -21,7 +21,22 @@ Goal: find strategies with a REAL, durable edge, not the best-looking backtest.
 4. Append a dated entry to `research/LOG.md`: hypothesis, rules, data, results table, verdict
    (REJECTED / WATCH / CANDIDATE), and one line on why.
 5. Update `research/CANDIDATES.md` only for strategies that passed validation AND test.
-6. Commit with a clear message and push to main.
+6. FREEZE any strategy that newly qualifies as a CANDIDATE (see "Freezing" below).
+7. Commit with a clear message and push to main.
+
+## Freezing (done automatically when a strategy qualifies)
+A strategy qualifies when it passed validation AND the untouched test, has >= 100 trades
+(intraday) or >= 30 (daily), and is still profitable with doubled costs/slippage.
+To freeze it:
+- Create `strategies/frozen/<name>_v<N>/` containing: `strategy.py` (self-contained rules and
+  exact parameters, no imports from research code that may change), `SPEC.md` (plain-English rules,
+  markets, timeframe, session times, stop/target logic, data used, all backtest/validation/test
+  numbers, worst drawdown, longest losing streak) and `CHECKSUM` (sha256 of strategy.py).
+- Mark it `FROZEN v<N>` in `research/CANDIDATES.md`.
+- A frozen folder is NEVER edited afterwards. Any change = a new hypothesis, tested from scratch,
+  and if it qualifies it becomes `v<N+1>` in a new folder.
+- Freezing does NOT start trading. Moving a frozen strategy to paper or live trading requires the
+  user's explicit approval in a conversation.
 
 ## Hard rules
 - NEVER place orders, live or paper, from a research run.
