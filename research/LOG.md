@@ -66,3 +66,29 @@
     Its test Sharpe (0.59) is only equal to buy and hold, the drawdown (−19.1%) sits at the limit, and at doubled
     costs it falls to 0.44 with −19.7% DD. Not robust enough.
 - No new candidates; nothing frozen. The best existing idea is still RSI(2) pullback on SPY (WATCH).
+
+## 2026-12-07: RSI(2)+dual-momentum portfolio, volatility-targeted SPY (weekly recap recommendation 2)
+- Data and method as on 2026-12-05 (Yahoo adjusted daily, 2 bps per side, decide at close, trade at next open), on the
+  common 2004-01 → 2026-12 window: train →2017-09, validation →2022-04, test 2022-05→2026-12.
+  Script: `research/runs/2026_12_07_portfolio_voltarget.py`.
+- **H5 portfolio**: 50/50 (fixed in advance, not tuned) RSI(2) pullback SPY sleeve + GEM sleeve, rebalanced at
+  month-end. Sleeve params chosen on train: RSI entry < 20 (of 5/10/20/30) with 200d trend filter and exit > 55;
+  GEM 3-month lookback with IEF. Train correlation between the sleeves: 0.40.
+- **H6 volatility target**: SPY weight = min(1, target / realized vol), rebalanced only on moves > 0.10. Grid: target
+  {10,12,15%} × lookback {20,60} × 200d trend filter (12 combos). Chosen: 15%, 20 days, trend filter on.
+
+  | (return \| Sharpe \| max DD \| trades) | Validation | Test | Test, 2× costs |
+  |---|---|---|---|
+  | H5 50/50 RSI(2)+GEM | +29.1% \| 0.62 \| −11.6% | +39.5% \| **0.91** \| −8.3% \| 99 | +32.5% \| 0.84 \| −10.2% |
+  | H6 vol-target SPY | +40.9% \| 0.69 \| −15.4% | +48.6% \| 0.87 \| −10.7% \| 12 | +48.0% \| 0.86 \| −10.7% |
+  | RSI(2) SPY sleeve alone | +6.8% \| 0.21 (fail) | +30.8% \| 0.86 \| −7.2% \| 78 | |
+  | SPY buy & hold | +77.8% \| 0.72 \| −33.7% | +87.7% \| 0.89 \| −18.8% | |
+
+- Verdicts:
+  - H5: **CANDIDATE, FROZEN v1** (`strategies/frozen/rsi2_gem_portfolio_v1/`). It meets every protocol test, but only
+    just: test Sharpe 0.91 vs 0.89, and at 2× costs 0.84, below buy and hold. Drawdown is less than half of buy and
+    hold's, but so is the return (CAGR 7.5% vs 14.7%).
+  - H6: **WATCH**. Robust to costs and has a much smaller drawdown, but its Sharpe (0.87) does not beat buy and hold.
+    It is a good third sleeve to test with H5 next.
+  - Side finding: with honest next-open fills, RSI(2) SPY alone **fails validation** on 2004+. The earlier WATCH entry
+    (lab.py fills at the same close) is weaker than it looked.
