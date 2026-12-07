@@ -38,8 +38,15 @@ Goal: find strategies with a REAL, durable edge, not the best-looking backtest.
 7. Commit with a clear message and push to main.
 
 ## Freezing (done automatically when a strategy qualifies)
-A strategy qualifies when it passed validation AND the untouched test, has >= 100 trades
-(intraday) or >= 30 (daily), and is still profitable with doubled costs/slippage.
+A strategy qualifies only if ALL of these hold on the untouched TEST period (raised bar, 2026-12-07):
+1. It passed validation, and has >= 100 trades (intraday) or >= 30 (daily) in total.
+2. Sharpe beats buy-and-hold of its benchmark (SPY unless stated) by at least **0.10**.
+3. With doubled costs/slippage it still beats buy-and-hold's Sharpe (by any margin).
+4. Either its total return is at least 80% of buy-and-hold's, OR its max drawdown is at most half of
+   buy-and-hold's AND its Sharpe beats buy-and-hold by at least 0.20.
+5. Max drawdown is within the user's 20% limit.
+6. Fills are realistic: decide on a bar's close, trade at the next bar's open (or later).
+Anything that passes validation but misses this bar is WATCH, not CANDIDATE, and is not frozen.
 To freeze it:
 - Create `strategies/frozen/<name>_v<N>/` containing: `strategy.py` (self-contained rules and
   exact parameters, no imports from research code that may change), `SPEC.md` (plain-English rules,
