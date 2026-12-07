@@ -109,3 +109,23 @@
 - About 50–60 round trips per symbol over 21 years.
 - Verdict: **REJECTED**. Roughly half of buy & hold's return everywhere, with lower Sharpe; the drawdown benefit
   disappears in the test period. Consistent with the 2026-12-05 lab result for EMA crossovers.
+
+## 2026-12-07 (daily run): multi-asset trend (GTAA) and 3-sleeve portfolio
+- Method as before: Yahoo adjusted daily, 2 bps per side, decide at close and trade at the next open, 60/20/20 date split.
+  Judged against the raised qualifying bar. Script: `research/runs/2026_12_07b_gtaa_3sleeve.py`.
+- **H7 GTAA (Faber-style trend)**: SPY/EFA/IEF/GLD/VNQ at 1/5 each. At month-end, hold an asset only if it is above its
+  L-month SMA, else that fifth goes to cash. Grid L {6,8,10,12} × cash {0%, SHY}. Train picked L=6 with SHY
+  (all 8 combos had train Sharpe 0.69–0.88, so the result is not sensitive to L). Window 2005-01 → 2026-12, test 2022-07 →.
+- **H8 3-sleeve**: RSI(2) SPY + GEM + vol-target SPY, 1/3 each, monthly rebalance. All parameters fixed from the earlier
+  2026-12-07 run, with no new tuning. Window 2004-01 →, test 2022-05 →.
+
+  | (return \| Sharpe \| max DD \| trades) | Validation | Test | Test 2× costs | SPY B&H test |
+  |---|---|---|---|---|
+  | H7 GTAA | +15.7% \| 0.54 | +44.3% \| 1.12 \| −8.8% \| 37 | +43.6% \| 1.11 \| −8.8% | +101.8% \| 1.06 \| −18.8% |
+  | H8 3-sleeve | +32.6% \| 0.66 | +43.2% \| 0.96 \| −7.8% \| 111 | +41.1% \| 0.93 \| −7.9% | +84.8% \| 0.87 \| −18.8% |
+
+- Bar check: both passed validation, beat B&H Sharpe at 2× costs, and kept drawdown under 20%. Both **miss the +0.10 Sharpe
+  margin** (H7 +0.06, H8 +0.09). Both also miss rule 4: returns are about half of B&H's, and the drawdown is about half
+  but without a +0.20 Sharpe edge.
+- Verdicts: **H7 WATCH**, **H8 WATCH**. Not frozen. Both deliver the same thing: about half of SPY's drawdown for about
+  half its return, at similar risk-adjusted performance. None of the trend or rotation ideas so far beat SPY by a clear margin.
