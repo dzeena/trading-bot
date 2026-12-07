@@ -92,3 +92,20 @@
     It is a good third sleeve to test with H5 next.
   - Side finding: with honest next-open fills, RSI(2) SPY alone **fails validation** on 2004+. The earlier WATCH entry
     (lab.py fills at the same close) is weaker than it looked.
+
+## 2026-12-07: 20/50-day SMA crossover (Ray Fu "beginner" bot), quick check
+- Rules as in the video: long when SMA20 > SMA50, flat otherwise; decide at close, hold next day; 5 bps/side.
+  Yahoo adjusted daily, 2005 → 2026-12. No tuning (video's parameters). Test = last 20% of days.
+
+  | Symbol | Period | Crossover CAGR / Sharpe / max DD | Buy & hold CAGR / Sharpe / max DD |
+  |---|---|---|---|
+  | AAPL | all | +18.0% / 0.84 / −41% | +31.0% / 1.01 / −61% |
+  | AAPL | test | +7.6% / 0.48 / −29% | +22.1% / 0.87 / −33% |
+  | SPY | all | +5.3% / 0.50 / −29% | +10.5% / 0.62 / −55% |
+  | SPY | test | +6.5% / 0.61 / −19% | +17.3% / 1.05 / −19% |
+  | QQQ | all | +8.1% / 0.60 / −27% | +14.4% / 0.73 / −53% |
+  | QQQ | test | +11.0% / 0.75 / −18% | +20.9% / 0.96 / −23% |
+
+- About 50–60 round trips per symbol over 21 years.
+- Verdict: **REJECTED**. Roughly half of buy & hold's return everywhere, with lower Sharpe; the drawdown benefit
+  disappears in the test period. Consistent with the 2026-12-05 lab result for EMA crossovers.
