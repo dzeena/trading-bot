@@ -73,8 +73,21 @@ def load_strategy():
 
 def completed_closes(symbols):
     """Adjusted daily closes up to and including the last COMPLETED session (today's partial bar dropped)."""
-    d = yf.download(symbols, period="2y", interval="1d", auto_adjust=True, progress=False)["Close"]
-    d = d.dropna(how="any")
+    # yfinance keeps a sqlite cache that can report "database is locked" when it downloads
+    # several symbols in parallel threads; use a private cache folder, no threads, and retry.
+    import tempfile, time
+    yf.set_tz_cache_location(tempfile.mkdtemp(prefix="yfcache-"))
+    d = None
+    for attempt in range(4):
+        raw = yf.download(symbols, period="2y", interval="1d", auto_adjust=True,
+                          progress=False, threads=False)
+        if not raw.empty:
+            d = raw["Close"].dropna(how="any")
+            if len(d) > 250 and all(s in d.columns for s in symbols):
+                break
+        time.sleep(5 * (attempt + 1))
+    if d is None or len(d) <= 250 or not all(s in d.columns for s in symbols):
+        raise RuntimeError("could not download daily prices for " + ",".join(symbols))
     today = pd.Timestamp.now(tz=ET).normalize().tz_localize(None)
     d.index = pd.to_datetime(d.index).tz_localize(None)
     return d[d.index < today]
