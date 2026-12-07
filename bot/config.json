@@ -1,0 +1,9 @@
+{
+  "strategy": "rsi2_gem_portfolio_v1",
+  "mode": "paper",
+  "capital": 500,
+  "max_drawdown": 0.20,
+  "data_symbols": ["SPY", "EFA", "SHY", "IEF"],
+  "ntfy_alert_topic": "tb-a912d1dcfddd34b7",
+  "ntfy_control_topic": "tb-ctl-bb132c1b484a"
+}
