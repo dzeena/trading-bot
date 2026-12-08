@@ -1,0 +1,20 @@
+{
+  "strategy": "rsi2_gem_portfolio_v1",
+  "halted": false,
+  "peak": 500,
+  "sleeves": {
+    "rsi": {
+      "symbol": "SPY",
+      "qty": 0.0,
+      "cash": 250.0,
+      "in": false
+    },
+    "gem": {
+      "symbol": "IEF",
+      "qty": 2.7460456942003515,
+      "cash": 0.0
+    }
+  },
+  "last_rebalance_month": "2026-12",
+  "last_decision_close": "2026-12-07"
+}

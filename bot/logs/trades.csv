@@ -1,0 +1,2 @@
+time_utc,strategy,action,symbol,qty,est_price,order_id,status,note
+2026-12-08T15:19:32+00:00,rsi2_gem_portfolio_v1,buy,IEF,2.746046,91.04,e10bbcd4-4222-4d2d-898c-ea4e1ac5d69b,pending_new,
