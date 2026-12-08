@@ -129,3 +129,29 @@
   but without a +0.20 Sharpe edge.
 - Verdicts: **H7 WATCH**, **H8 WATCH**. Not frozen. Both deliver the same thing: about half of SPY's drawdown for about
   half its return, at similar risk-adjusted performance. None of the trend or rotation ideas so far beat SPY by a clear margin.
+
+## 2026-12-08: sector short-term reversal; bond/gold RSI(2) mean reversion (first short-term-focus run)
+- Method: Yahoo adjusted daily, 2 bps per side (2× = 4 bps), decide at close and trade at the next open, 60/20/20 by date.
+  Benchmark SPY buy and hold. Script: `research/runs/2026_12_08_sector_reversal_tlt_gld.py`.
+- **H9 sector reversal**: 9 SPDR sector ETFs. Every H days, buy the k worst over N days, equal weight, hold H days.
+  Grid N {3,5,10} × k {1,2} × H {3,5}. Chosen: N=5, k=2, H=3. Data 1999 →, test 2021-05 →.
+- **H10 bond/gold mean reversion** (picked for low S&P correlation): RSI(2) < lo → buy; exit when RSI > 55 or after
+  10 days. Grid lo {5,10,20} × 200d trend filter. Run on TLT and GLD separately, plus a fixed 50/50 of both sleeves.
+  Test 2022-07 →.
+
+  | (return \| Sharpe \| max DD \| trades) | Validation | Test | Test 2× costs | Corr w/ SPY (test) |
+  |---|---|---|---|---|
+  | H9 sector reversal | +133.7% \| 0.77 \| −48.3% (pass) | +60.9% \| 0.53 \| −21.7% \| 568 | +43.6% \| 0.43 | 0.79 |
+  | H10 TLT (lo 20) | +2.9% \| 0.12 (fail) | −7.2% \| −0.15 \| −19.3% \| 95 | −10.6% \| −0.26 | 0.18 |
+  | H10 GLD (lo 10, trend) | +8.8% \| 0.34 (fail) | +10.8% \| 0.41 \| −12.4% \| 30 | +9.4% \| 0.37 | 0.11 |
+  | H10 50/50 TLT+GLD | +6.1% \| 0.27 (fail) | +1.9% \| 0.11 \| −10.4% \| 125 | −0.6% \| 0.00 | 0.20 |
+  | SPY B&H (H9 window / H10 window) | | +87.5% \| 0.75 \| −24.5% / +96.9% \| 1.02 \| −18.8% | | 1 |
+
+- Verdicts:
+  - H9: **REJECTED**. It passed validation, but its −48% drawdowns in train and validation are far over the limit. The test
+    Sharpe (0.53) is below SPY's, the drawdown (−21.7%) breaks 20%, and the 0.79 correlation means it is mostly the market.
+  - H10: **REJECTED**. Uncorrelated with stocks (0.1–0.2) as hoped, but there is no edge. The RSI(2) bounce that works a
+    little on SPY doesn't carry over to bonds or gold.
+- Takeaway: low correlation alone isn't enough. Next swing ideas should be event- or flow-based (FOMC/CPI days,
+  options expiration, index rebalances) rather than more price-pattern mean reversion.
+- Practice bot: the first scheduled GitHub run fired today (the 12:13 ET backup slot, 48 min late) and correctly did nothing.
