@@ -1,7 +1,8 @@
 name: Practice trading bot (paper)
 on:
   schedule:
-    - cron: "45 14 * * 1-5"   # 9:45 ET in winter / 10:45 ET in summer, weekdays (GitHub may start it a few minutes late)
+    - cron: "37 14 * * 1-5"   # ~9:37 ET winter / 10:37 summer, weekdays. Off the busy :00/:45 slots GitHub often delays or skips
+    - cron: "13 17 * * 1-5"   # backup ~12:13 ET; does nothing if the morning run already acted (bot is idempotent)
   workflow_dispatch:
     inputs:
       dry_run:
