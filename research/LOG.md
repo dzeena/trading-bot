@@ -155,3 +155,32 @@
 - Takeaway: low correlation alone isn't enough. Next swing ideas should be event- or flow-based (FOMC/CPI days,
   options expiration, index rebalances) rather than more price-pattern mean reversion.
 - Practice bot: the first scheduled GitHub run fired today (the 12:13 ET backup slot, 48 min late) and correctly did nothing.
+
+## 2026-12-09: options-expiration week and pre-holiday effect (event/calendar swing ideas)
+- The planned intraday run is **blocked**: this environment's Alpaca keys are still rejected (HTTP 401), so the 1-minute
+  data can't be downloaded. The GitHub bot's keys are separate and work. Did a swing run instead.
+- Method: Yahoo adjusted daily, 2 bps per side, 60/20/20 by date (test ≈ 2021-07 →). Calendar rules are known in
+  advance, so entering at the close is allowed. Benchmark: buy and hold of the same ETF.
+  Script: `research/runs/2026_12_09_opex_preholiday.py`.
+- **H11 opex week** (Stivers & Sun 2013): hold over the week containing the 3rd Friday. Grid entry {prior Fri close,
+  Mon close} × exit {opex Fri, next Mon}.
+- **H12 pre-holiday** (Ariel 1990): hold the last N days before a US market holiday. Grid N {1,2,3} × exit {pre-holiday
+  close, first close after}.
+
+  | (return \| Sharpe \| max DD \| trades) | Validation | Test | Test 2× costs | B&H test | Corr SPY |
+  |---|---|---|---|---|---|
+  | H11 SPY | +0.0% \| 0.04 (fail) | −16.0% \| −0.37 \| −20.5% \| 65 | | +82.9% \| 0.74 | 0.46 |
+  | H11 QQQ | +18.4% \| 0.36 (fail) | −22.4% \| −0.38 \| −25.9% \| 65 | | +90.1% \| 0.63 | 0.44 |
+  | H11 IWM | +1.7% \| 0.08 (fail) | −23.5% \| −0.46 \| −26.1% \| 65 | | +32.7% \| 0.35 | 0.34 |
+  | H12 SPY (N3, post) | +21.5% \| 0.68 (pass) | +15.7% \| 0.48 \| −7.3% \| 48 | +13.5% \| 0.42 | +82.9% \| 0.74 | 0.35 |
+  | H12 QQQ (N3, pre) | +14.4% \| 0.47 (fail) | +31.4% \| 0.72 \| −6.7% \| 52 | +28.7% \| 0.67 | +90.1% \| 0.63 | 0.28 |
+  | H12 IWM (N3, post) | +32.4% \| 0.76 (pass) | +13.9% \| 0.35 \| −15.4% \| 48 | +11.7% \| 0.30 | +32.7% \| 0.35 | 0.30 |
+
+- Verdicts:
+  - H11 opex week: **REJECTED**. Negative in the test on all three ETFs. The published effect has not held up recently.
+  - H12 pre-holiday: **WATCH** (SPY, IWM). It is real-looking and positive, with low correlation (about 0.3) and small
+    drawdowns, but it is in the market only about 15% of the time, so its Sharpe can't beat buy and hold. Possibly useful
+    later as one piece of a combined calendar strategy that holds nothing on most days. (QQQ looked best on test but
+    failed validation, and isn't counted.)
+- Next: fix the environment's Alpaca keys so intraday runs can proceed. The swing queue has FOMC-day drift (needs a
+  hand-checked list of FOMC dates) and index-rebalance effects.
