@@ -1,7 +1,7 @@
 {
   "strategy": "rsi2_gem_portfolio_v1",
   "halted": false,
-  "peak": 500,
+  "peak": 500.3432557117751,
   "sleeves": {
     "rsi": {
       "symbol": "SPY",
@@ -16,5 +16,5 @@
     }
   },
   "last_rebalance_month": "2026-12",
-  "last_decision_close": "2026-12-07"
+  "last_decision_close": "2026-12-08"
 }
