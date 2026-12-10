@@ -1,7 +1,7 @@
 """
 Download 1-minute SPY & QQQ bars (incl. extended hours) from Alpaca and cache them as CSV
 in data/ (git-ignored). Resumable: one file per symbol-year; finished years are skipped.
-    python3 fetch_data.py [start_year]
+    python3 fetch_data.py [start_year] [SYM1,SYM2,...]   (default SPY,QQQ)
 """
 import os, sys, datetime as dt
 import pandas as pd
@@ -40,6 +40,7 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     y0 = int(sys.argv[1]) if len(sys.argv) > 1 else 2018
     today = dt.date.today()
-    for sym in ("SPY", "QQQ"):
+    syms = sys.argv[2].split(",") if len(sys.argv) > 2 else ["SPY", "QQQ"]
+    for sym in syms:
         for y in range(y0, today.year + 1):
             fetch(sym, y, today)

@@ -23,14 +23,13 @@ Goal: find strategies with a REAL, durable edge, not the best-looking backtest.
 
 ## Each run
 1. `git pull`. Read this file, `research/LOG.md` (latest entries) and `research/CANDIDATES.md`.
-2. Pick 1–3 NEW hypotheses not already in the log. Mix (check recent LOG entries to keep it):
-   - **about two-thirds of runs: swing trades held 1–10 days** on liquid ETFs. For example: mean reversion after large
-     down days or streaks, short-term reversal across sector ETFs, pre-holiday/FOMC/CPI-day effects, index rebalance
-     and options-expiration effects, volatility-regime filters, pairs/relative value between related ETFs
-     (e.g. XLK vs QQQ, IWM vs SPY), gap behaviour.
-   - **about one run in three: an intraday hypothesis** on the 1-minute SPY/QQQ data (Alpaca SIP, 2018 →), with the
-     PDT cap built in. For example: opening-range breakout, gap fade/continuation, VWAP reversion, last-hour momentum,
-     or TJR variations a trader would plausibly use (NOT parameter fishing).
+2. Pick 1–3 NEW hypotheses not already in the log. **Focus: day trading** (user's choice, 2026-12-10).
+   - **about three runs in four: an intraday (same-day) hypothesis** on 1-minute ETF data (Alpaca SIP, 2018 →),
+     with the PDT cap built in. For example: opening-range breakout variants, gap fade/continuation, VWAP reversion,
+     last-30-minute momentum (intraday momentum, Gao et al. 2018), first-hour reversal, day-of-week/FOMC-day intraday
+     effects, TJR variations a trader would plausibly use (NOT parameter fishing). Run these on GitHub (see below).
+   - **about one run in four: a swing trade held 1–10 days** on liquid ETFs (FOMC/CPI days, index rebalances,
+     pairs between related ETFs, gaps, volatility filters).
    - Prefer well-documented effects with academic or practitioner evidence, and ideas likely to be uncorrelated
      with the S&P 500.
    Independent hypotheses may be tested in parallel by subagents (max 3).
@@ -49,6 +48,21 @@ Goal: find strategies with a REAL, durable edge, not the best-looking backtest.
    Day trading (same day), Short-term swing (overnight to ~10 days) or Long term (weeks+).
 6. FREEZE any strategy that newly qualifies as a CANDIDATE (see "Freezing" below).
 7. Commit with a clear message and push to main.
+
+## Running intraday tests on GitHub
+The 1-minute data is downloaded on GitHub Actions (the repo's secrets hold working Alpaca keys; this research
+environment may not). Workflow: `.github/workflows/research-intraday.yml` (market data only, never orders).
+1. Write the script as `research/runs/<date>_<name>.py`. Load data with `fetch_data.load(sym, start_year)` after
+   `sys.path.insert(0, <repo root>)`, print a markdown report to stdout, and smoke-test it on synthetic data first.
+   Follow `research/runs/2026_12_10_orb.py` as the template (PDT cap, costs, 60/20/20, 2x costs, corr SPY).
+2. Commit and push it, then start it:
+   `gh api -X POST repos/dzeena/trading-bot/actions/workflows/research-intraday.yml/dispatches -f ref=main
+    -f 'inputs[script]=research/runs/<file>.py' -f 'inputs[symbols]=SPY,QQQ' -f 'inputs[start_year]=2018'`
+   (use `gh api`, not `gh workflow run`; GraphQL is blocked here).
+3. Poll `gh api 'repos/dzeena/trading-bot/actions/runs?per_page=3'` until it completes (first run downloads the
+   data, about 10–30 min; later runs reuse the cache). `git pull`; the report is in
+   `research/runs/results/<file>.md`. If it failed, read `gh run view <id> --repo dzeena/trading-bot --log-failed`.
+4. Write the LOG entry, STRATEGIES.md row and any candidate/freeze from that report as usual.
 
 ## Freezing (done automatically when a strategy qualifies)
 A strategy qualifies only if ALL of these hold on the untouched TEST period (raised bar, 2026-12-07):
@@ -74,6 +88,7 @@ To freeze it:
 ## Hard rules
 - NEVER place orders, live or paper, from a research run.
 - NEVER edit or remove credentials, environment settings or scheduled tasks.
+- The only workflow a research run may start is `research-intraday.yml`. Never start `practice-bot.yml`.
 - Do not change an existing candidate's rules after seeing its test results. A changed version is a
   new hypothesis and must be tested from scratch.
 - Report failures as plainly as successes. Most ideas should be REJECTED; that is normal.

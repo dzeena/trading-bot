@@ -12,7 +12,7 @@ Accounts under $25,000 get at most 3 day trades per 5 business days, so every in
 
 | Strategy | Market | Test result | Status | Tested | Code |
 |---|---|---|---|---|---|
-| TJR rules (liquidity sweep + break of structure) | QQQ, SPY 1-min, 9 years | No edge over 408 trades | ❌ | 2026-12-05 | `runs/tjr.py`, `runs/run_tjr_etf.py` |
+| TJR rules (liquidity sweep + break of structure) | QQQ, SPY 1-min, 9 years | No edge over 408 trades | ❌ | 2026-12-05 | `tjr.py`, `run_tjr_etf.py` (repo root) |
 
 ## 2. Short-term swing (overnight to about 10 days)
 
@@ -40,5 +40,5 @@ Accounts under $25,000 get at most 3 day trades per 5 business days, so every in
 
 ## Up next
 
-- Day trading: opening-range breakout on SPY/QQQ (needs 1-minute data).
+- Day trading: opening-range breakout on SPY/QQQ (`runs/2026_12_10_orb.py`, runs on GitHub).
 - Swing: FOMC-day drift, index-rebalance effects.

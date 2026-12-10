@@ -1,0 +1,58 @@
+name: Intraday research (data only, no orders)
+# Runs a research script on years of Alpaca 1-minute bars. Uses the market-DATA API only;
+# research scripts never place orders (see research/PROTOCOL.md).
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Research script to run (path in repo)"
+        default: "research/runs/2026_12_10_orb.py"
+      symbols:
+        description: "Comma-separated symbols to download"
+        default: "SPY,QQQ"
+      start_year:
+        description: "First year of 1-minute data"
+        default: "2018"
+permissions:
+  contents: write
+concurrency: research-intraday
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas numpy requests
+      - name: Restore cached 1-minute data
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: bars1m-${{ inputs.symbols }}-${{ inputs.start_year }}-${{ github.run_id }}
+          restore-keys: |
+            bars1m-${{ inputs.symbols }}-${{ inputs.start_year }}-
+            bars1m-
+      - name: Download 1-minute bars (finished years are reused from cache)
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          START_YEAR: ${{ inputs.start_year }}
+          SYMBOLS: ${{ inputs.symbols }}
+        run: mkdir -p data && python3 fetch_data.py "$START_YEAR" "$SYMBOLS"
+      - name: Run research script
+        env:
+          SCRIPT: ${{ inputs.script }}
+        run: |
+          set -o pipefail
+          name=$(basename "$SCRIPT" .py)
+          mkdir -p research/runs/results
+          python3 "$SCRIPT" 2>&1 | tee "research/runs/results/${name}.md"
+      - name: Save results
+        if: always()
+        env:
+          SCRIPT: ${{ inputs.script }}
+        run: |
+          git config user.name "research-bot"; git config user.email "research-bot@users.noreply.github.com"
+          git add research/runs/results 2>/dev/null || true
+          git diff --cached --quiet || { git commit -m "Intraday research results: $(basename "$SCRIPT")"; git pull --rebase -q origin main; git push -q origin main; }
