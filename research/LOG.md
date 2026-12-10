@@ -233,3 +233,32 @@
   cash (pre-holiday + RSI(2) SPY + gap-down fade held overnight).
 - User decision (recommended): if those also fail, rebalance research from 3/4 day trading to half day trading,
   half swing, since swing ideas are the only ones that have produced WATCH results so far.
+
+## 2026-12-10 (c): the same intraday rules on IWM, XLK, SMH, TLT; IWM gap-down fade qualifies (FROZEN v1)
+- These are the GitHub runs of H13–H16 on more volatile ETFs, planned as "next" above (reports
+  `runs/results/2026_12_10_orb_SPY_IWM_XLK_SMH_TLT.md` and `..._intraday_trio_SPY_IWM_XLK_SMH_TLT.md`). Same rules,
+  3 bps/side, PDT cap, 60/20/20 (test 2025-02 → 2026-12-09).
+- ORB (H13): all rejected. SMH was the only one positive on train, but it failed validation and lost −33% in test.
+  Intraday momentum (H14) and VWAP reversion (H16): all rejected on every ETF.
+- **Gap-down fade (H15) on IWM** (chosen: gap ≥ 1.0%, sell at the close, no stop): validation +6.1% / 0.97 / −2.9%;
+  **test +27.4% / Sharpe 1.46 / −2.3% max DD, 41 trades** (2× costs: +24.3% / 1.33), against IWM buy and hold at
+  +26.9% / 0.73 / −18.6%. Correlation with SPY 0.39. 185 trades in total. XLK passed validation but lost in test (−6.4%);
+  SMH and TLT failed validation.
+- **Robustness (report only, no re-tuning;** `runs/2026_12_10c_gapfade_iwm_robustness.py`): 8 of 9 years positive.
+  All 12 grid neighbours were positive in test (+2.7% to +27.4%). Longest losing streak: 6 trades; worst trade −3.86%.
+  But the same fixed rule **doesn't carry over** to other ETFs in test: SPY +7.7% (0.92), QQQ −1.7%, DIA −0.8%,
+  XLK −4.5%, SMH −14.0%.
+- Verdict: **CANDIDATE, FROZEN v1** (`strategies/frozen/iwm_gap_fade_v1/`). It meets all six rules of the raised bar.
+  Main risks: IWM was 1 of 15 combinations tried (selection luck), and the edge is IWM-only and lumpy (2019–2023 were
+  roughly flat). Paper trading is the real test.
+
+### Recommendations / next steps
+- Research (I'll do next, no input needed): test the gap-down fade on other small-cap and mid-cap ETFs it hasn't seen
+  (IJR, VB, MDY, IWN) with the frozen rule unchanged. If it works there too, the "luck" worry shrinks a lot. Also add
+  it as a check to the weekly recap.
+- **User decision:** paper-trading this needs an **always-on bot**, because GitHub Actions starts jobs up to an hour
+  late, too late for a 09:31 entry and a sell at the close. Options: (a) a small cloud server (about $5/month) running
+  a new intraday bot against the Alpaca paper account, (b) your own computer during market hours, or (c) wait for the
+  cross-ETF check first. I recommend (c), then (a).
+- User action: none needed now. This environment's Alpaca keys still return 401 until this session restarts, but
+  intraday research runs on GitHub, so nothing is blocked.

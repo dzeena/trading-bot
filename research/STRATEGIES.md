@@ -16,6 +16,8 @@ Accounts under $25,000 get at most 3 day trades per 5 business days, so every in
 | Opening-range breakout, long only (5/15/30-min range) | SPY, QQQ 1-min, 2018 → | SPY −22%, QQQ −15% in test; all 24 train combos lost | ❌ | 2026-12-10 | `runs/2026_12_10_orb.py` |
 | Intraday momentum (last 30 min after a strong first 30 min) | SPY, QQQ 1-min | SPY −5%, QQQ −7% in test | ❌ | 2026-12-10 | `runs/2026_12_10b_intraday_trio.py` |
 | Gap-down fade (buy at 09:31 after a gap down) | SPY, QQQ 1-min | Passed validation, slightly negative in test; too few trades | ❌ | 2026-12-10 | `runs/2026_12_10b_intraday_trio.py` |
+| **Gap-down fade on IWM** (≥1% gap down, sell at the close) | IWM 1-min | **+27.4%, Sharpe 1.46, −2.3% max drop** (B&H +26.9%, 0.73); 41 test trades | ✅ 🧪 frozen v1 | 2026-12-10 | `runs/2026_12_10b_intraday_trio.py`, `strategies/frozen/iwm_gap_fade_v1/` |
+| ORB, intraday momentum, VWAP reversion, gap fade on more ETFs | IWM, XLK, SMH, TLT 1-min | All rejected (only IWM gap fade passed) | ❌ | 2026-12-10 | `runs/results/*_SPY_IWM_XLK_SMH_TLT.md` |
 | VWAP reversion (buy well below VWAP, exit at VWAP) | SPY, QQQ 1-min | SPY −8%, QQQ +0.5% in test | ❌ | 2026-12-10 | `runs/2026_12_10b_intraday_trio.py` |
 
 ## 2. Short-term swing (overnight to about 10 days)
