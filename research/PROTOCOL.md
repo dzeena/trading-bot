@@ -48,6 +48,9 @@ Goal: find strategies with a REAL, durable edge, not the best-looking backtest.
    Day trading (same day), Short-term swing (overnight to ~10 days) or Long term (weeks+).
 6. FREEZE any strategy that newly qualifies as a CANDIDATE (see "Freezing" below).
 7. Commit with a clear message and push to main.
+8. End every LOG entry (and every weekly recap) with **Recommendations / next steps** (user's standing request,
+   2026-12-10): say what you will do next, and separately anything the user must decide or do. Do the research-side
+   steps yourself without waiting to be asked; only items that need the user (money, keys, approvals) wait for them.
 
 ## Running intraday tests on GitHub
 The 1-minute data is downloaded on GitHub Actions (the repo's secrets hold working Alpaca keys; this research
