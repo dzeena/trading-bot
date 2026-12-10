@@ -26,13 +26,11 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -q pandas numpy requests
       - name: Restore cached 1-minute data
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: data
-          key: bars1m-${{ inputs.symbols }}-${{ inputs.start_year }}-${{ github.run_id }}
-          restore-keys: |
-            bars1m-${{ inputs.symbols }}-${{ inputs.start_year }}-
-            bars1m-
+          key: bars1m-${{ github.run_id }}
+          restore-keys: bars1m-
       - name: Download 1-minute bars (finished years are reused from cache)
         env:
           APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
@@ -40,6 +38,12 @@ jobs:
           START_YEAR: ${{ inputs.start_year }}
           SYMBOLS: ${{ inputs.symbols }}
         run: mkdir -p data && python3 fetch_data.py "$START_YEAR" "$SYMBOLS"
+      - name: Save 1-minute data to cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: bars1m-${{ github.run_id }}
       - name: Run research script
         env:
           SCRIPT: ${{ inputs.script }}
