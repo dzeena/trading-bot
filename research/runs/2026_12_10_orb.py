@@ -29,7 +29,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 import fetch_data  # noqa: E402
 
-SYMS = ["SPY", "QQQ"]
+# Symbols to test: env RESEARCH_SYMBOLS (comma-separated, set by the GitHub workflow), default SPY,QQQ.
+# SPY is always loaded as well, for the correlation column.
+SYMS = [x for x in os.getenv("RESEARCH_SYMBOLS", "SPY,QQQ").split(",") if x]
 COST = 0.0003
 GRID = [(n, s, t) for n in (5, 15, 30) for s in ("low", "mid") for t in (None, 2.0)]
 LAST_ENTRY_MIN = 15 * 60  # 15:00 ET
@@ -102,6 +104,8 @@ def fmt(x):
 
 
 def main():
+    if "SPY" not in SYMS:
+        SYMS.insert(0, "SPY")
     print("# H13 Opening-range breakout (long only, PDT-capped), 1-minute SIP bars\n")
     spy_daily = None
     rows = []

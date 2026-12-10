@@ -28,7 +28,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, ROOT)
 import fetch_data  # noqa: E402
 
-SYMS = ["SPY", "QQQ"]
+# Symbols to test: env RESEARCH_SYMBOLS (comma-separated, set by the GitHub workflow), default SPY,QQQ.
+# SPY is always loaded as well, for the correlation column.
+SYMS = [x for x in os.getenv("RESEARCH_SYMBOLS", "SPY,QQQ").split(",") if x]
 COST = 0.0003
 
 
@@ -137,6 +139,8 @@ def fmt(x):
 
 
 def main():
+    if "SPY" not in SYMS:
+        SYMS.insert(0, "SPY")
     print("# H14-H16 low-frequency intraday ideas (long only, PDT-capped), 1-minute SIP bars\n")
     data, spy_daily = {}, None
     for sym in SYMS:

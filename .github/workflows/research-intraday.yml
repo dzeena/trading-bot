@@ -47,9 +47,11 @@ jobs:
       - name: Run research script
         env:
           SCRIPT: ${{ inputs.script }}
+          RESEARCH_SYMBOLS: ${{ inputs.symbols }}
         run: |
           set -o pipefail
           name=$(basename "$SCRIPT" .py)
+          [ "$RESEARCH_SYMBOLS" != "SPY,QQQ" ] && name="${name}_$(echo "$RESEARCH_SYMBOLS" | tr ',' '_')"
           mkdir -p research/runs/results
           python3 "$SCRIPT" 2>&1 | tee "research/runs/results/${name}.md"
       - name: Save results
