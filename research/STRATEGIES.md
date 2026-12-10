@@ -1,0 +1,44 @@
+# Strategy index, by holding period
+
+Every strategy tested, grouped by how long it holds a position. Results are on the untouched **test** period
+(about mid-2021 to now). Over the same windows, SPY buy and hold made about +83% to +97% with a worst drop of
+about −19% to −25%. Full details are in [LOG.md](LOG.md). Code is in [runs/](runs/).
+
+Status: ✅ passed the bar · 🧪 frozen for paper practice · 👀 WATCH (works, not good enough) · ❌ rejected
+
+## 1. Day trading (opened and closed the same day)
+
+Accounts under $25,000 get at most 3 day trades per 5 business days, so every intraday test is capped at that.
+
+| Strategy | Market | Test result | Status | Tested | Code |
+|---|---|---|---|---|---|
+| TJR rules (liquidity sweep + break of structure) | QQQ, SPY 1-min, 9 years | No edge over 408 trades | ❌ | 2026-12-05 | `runs/tjr.py`, `runs/run_tjr_etf.py` |
+
+## 2. Short-term swing (overnight to about 10 days)
+
+| Strategy | Market | Test result | Status | Tested | Code |
+|---|---|---|---|---|---|
+| Overnight only (buy close, sell next open) | SPY, QQQ, IWM | Costs eat the gain | ❌ | 2026-12-05 | `runs/2026_12_05_etf_effects.py` |
+| IBS mean reversion (buy a close near the day's low) | SPY, QQQ, IWM | Only QQQ passed; likely luck | ❌ | 2026-12-05 | `runs/2026_12_05_etf_effects.py` |
+| RSI(2) pullback with 200-day trend filter | SPY | +52%, −7% max drop (fails validation with next-open fills) | 👀 | 2026-12-05 | `runs/2026_12_05_etf_effects.py` |
+| Sector short-term reversal | 9 sector ETFs | +61%, but −48% drops earlier | ❌ | 2026-12-08 | `runs/2026_12_08_sector_reversal_tlt_gld.py` |
+| RSI(2) dip-buying on bonds and gold | TLT, GLD | No edge | ❌ | 2026-12-08 | `runs/2026_12_08_sector_reversal_tlt_gld.py` |
+| Options-expiration week | SPY, QQQ, IWM | Lost money on all three | ❌ | 2026-12-09 | `runs/2026_12_09_opex_preholiday.py` |
+| Pre-holiday (last 3 days before a holiday) | SPY, IWM | +16%, −7% max drop; in the market about 15% of days | 👀 | 2026-12-09 | `runs/2026_12_09_opex_preholiday.py` |
+
+## 3. Long term (weeks to months)
+
+| Strategy | Market | Test result | Status | Tested | Code |
+|---|---|---|---|---|---|
+| Turn of month | SPY, QQQ | Positive, far below buy and hold | ❌ | 2026-12-05 | `runs/2026_12_05_etf_effects.py` |
+| Dual momentum (GEM) | SPY/EFA/IEF | Sharpe 0.73, −15% max drop | 👀 | 2026-12-05 | `runs/2026_12_05_etf_effects.py` |
+| 20/50-day moving-average crossover | SPY, QQQ, AAPL | About half of buy and hold | ❌ | 2026-12-07 | see LOG 2026-12-07 |
+| Volatility-targeted SPY | SPY | +49%, −11% max drop | 👀 | 2026-12-07 | `runs/2026_12_07_portfolio_voltarget.py` |
+| 50/50 RSI(2) SPY + dual momentum | SPY/EFA/IEF | +40%, −8% max drop | 🧪 (below the bar) | 2026-12-07 | `strategies/frozen/rsi2_gem_portfolio_v1/` |
+| Multi-asset trend (GTAA) | SPY/EFA/IEF/GLD/VNQ | +44%, −9% max drop | 👀 | 2026-12-07 | `runs/2026_12_07b_gtaa_3sleeve.py` |
+| 3-sleeve mix (RSI(2) + momentum + vol target) | SPY/EFA/IEF | +43%, −8% max drop | 👀 | 2026-12-07 | `runs/2026_12_07b_gtaa_3sleeve.py` |
+
+## Up next
+
+- Day trading: opening-range breakout on SPY/QQQ (needs 1-minute data).
+- Swing: FOMC-day drift, index-rebalance effects.

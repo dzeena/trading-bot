@@ -45,6 +45,8 @@ Goal: find strategies with a REAL, durable edge, not the best-looking backtest.
 4. Append a dated entry to `research/LOG.md`: hypothesis, rules, data, results table, verdict
    (REJECTED / WATCH / CANDIDATE), and one line on why.
 5. Update `research/CANDIDATES.md` only for strategies that passed validation AND test.
+   Also add every tested strategy (any verdict) to `research/STRATEGIES.md` under its holding-period section:
+   Day trading (same day), Short-term swing (overnight to ~10 days) or Long term (weeks+).
 6. FREEZE any strategy that newly qualifies as a CANDIDATE (see "Freezing" below).
 7. Commit with a clear message and push to main.
 
