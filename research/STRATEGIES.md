@@ -14,6 +14,9 @@ Accounts under $25,000 get at most 3 day trades per 5 business days, so every in
 |---|---|---|---|---|---|
 | TJR rules (liquidity sweep + break of structure) | QQQ, SPY 1-min, 9 years | No edge over 408 trades | ❌ | 2026-12-05 | `tjr.py`, `run_tjr_etf.py` (repo root) |
 | Opening-range breakout, long only (5/15/30-min range) | SPY, QQQ 1-min, 2018 → | SPY −22%, QQQ −15% in test; all 24 train combos lost | ❌ | 2026-12-10 | `runs/2026_12_10_orb.py` |
+| Intraday momentum (last 30 min after a strong first 30 min) | SPY, QQQ 1-min | SPY −5%, QQQ −7% in test | ❌ | 2026-12-10 | `runs/2026_12_10b_intraday_trio.py` |
+| Gap-down fade (buy at 09:31 after a gap down) | SPY, QQQ 1-min | Passed validation, slightly negative in test; too few trades | ❌ | 2026-12-10 | `runs/2026_12_10b_intraday_trio.py` |
+| VWAP reversion (buy well below VWAP, exit at VWAP) | SPY, QQQ 1-min | SPY −8%, QQQ +0.5% in test | ❌ | 2026-12-10 | `runs/2026_12_10b_intraday_trio.py` |
 
 ## 2. Short-term swing (overnight to about 10 days)
 
@@ -41,5 +44,6 @@ Accounts under $25,000 get at most 3 day trades per 5 business days, so every in
 
 ## Up next
 
-- Day trading: last-30-minute momentum, gap fade, VWAP reversion (run on GitHub).
+- Day trading: FOMC/CPI-day intraday drift; the same intraday rules on IWM, XLK, SMH, TLT (run on GitHub).
+- Swing: a mostly-cash combo of WATCH ideas (pre-holiday + RSI(2) SPY + overnight gap-down fade).
 - Swing: FOMC-day drift, index-rebalance effects.

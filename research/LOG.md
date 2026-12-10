@@ -202,3 +202,34 @@
   result relies on trading both directions and on leverage, neither of which a $500 account can do.
 - Next intraday ideas: last-30-minute momentum (direction set by the first 30 minutes), gap fade after large gaps,
   VWAP reversion. All trade far less often, so costs bite less.
+
+## 2026-12-10 (b): intraday momentum, gap-down fade, VWAP reversion (GitHub run 48578648369)
+- Same data, costs (3 bps/side), PDT cap, 60/20/20 split and one-trade-per-day rules as H13. Long only.
+  Script: `research/runs/2026_12_10b_intraday_trio.py`; report: `research/runs/results/2026_12_10b_intraday_trio.md`.
+- **H14 intraday momentum** (Gao et al. 2018): if prior close → 10:00 return > θ, hold the last 30 minutes.
+- **H15 gap-down fade**: buy at 09:31 after a gap down of at least g; exit at gap fill or the close; optional stop.
+- **H16 VWAP reversion**: buy the first close at least k below VWAP (10:00–15:00); exit back at VWAP or the close.
+
+  | (return / Sharpe / max DD) | Chosen | Validation | Test | Test trades | Corr SPY | Total trades |
+  |---|---|---|---|---|---|---|
+  | H14 SPY | θ 0.5%, filter on | −4.4% / −2.76 (fail) | −4.9% / −2.30 / −5.5% | 49 | −0.04 | 251 |
+  | H14 QQQ | θ 0.5%, filter on | −7.5% / −3.53 (fail) | −6.7% / −2.39 / −7.2% | 65 | 0.01 | 342 |
+  | H15 SPY | gap 1.5%, exit close, stop | +2.4% / 1.20 (pass) | −0.8% / −0.10 / −4.3% | 6 | 0.24 | 49 |
+  | H15 QQQ | gap 1.5%, exit close | +3.4% / 0.78 (pass) | −1.5% / −0.11 / −6.9% | 22 | 0.27 | 94 |
+  | H16 SPY | k 0.8% | −4.6% / −1.09 (fail) | −7.6% / −0.89 / −10.5% | 35 | 0.21 | 225 |
+  | H16 QQQ | k 0.8%, stop | −9.2% / −1.32 (fail) | +0.5% / 0.08 / −5.8% | 77 | 0.16 | 433 |
+  | B&H test SPY / QQQ | | | +21.9% / 0.72 / −16.4% · +28.7% / 0.71 / −19.7% | | | |
+
+- Verdicts: **H14 REJECTED** (the published last-half-hour effect is gone after costs on ETFs). **H15 REJECTED**
+  (passed validation but slightly negative in test, and under 100 trades in total). **H16 REJECTED**.
+- Pattern after 5 day-trading ideas (TJR, ORB, H14–H16): long-only same-day trading on SPY/QQQ with a $500 account
+  and the PDT cap shows no edge after costs. The constraints (no shorting, 3 trades per 5 days) remove most of what
+  published intraday edges rely on.
+
+### Recommendations / next steps
+- Research (doing next, no input needed): two more day-trading families that suit the constraints: (1) FOMC/CPI-day
+  intraday drift (few trades, documented effect); (2) the same intraday rules on more volatile liquid ETFs
+  (IWM, XLK, SMH, TLT), downloaded via the GitHub workflow. Also a swing combo of the WATCH ideas that are mostly in
+  cash (pre-holiday + RSI(2) SPY + gap-down fade held overnight).
+- User decision (recommended): if those also fail, rebalance research from 3/4 day trading to half day trading,
+  half swing, since swing ideas are the only ones that have produced WATCH results so far.
