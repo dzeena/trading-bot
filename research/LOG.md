@@ -184,3 +184,21 @@
     failed validation, and isn't counted.)
 - Next: fix the environment's Alpaca keys so intraday runs can proceed. The swing queue has FOMC-day drift (needs a
   hand-checked list of FOMC dates) and index-rebalance effects.
+
+## 2026-12-10: opening-range breakout (first run of the day-trading focus, on GitHub)
+- Ran on the new GitHub workflow `research-intraday.yml` (1-minute Alpaca SIP bars, SPY and QQQ, 2018-01 → 2026-12-09,
+  about 2,240 sessions). Script: `research/runs/2026_12_10_orb.py`; full report: `research/runs/results/2026_12_10_orb.md`.
+- **H13 ORB, long only**: range = first N minutes; buy the next bar's open after a 1-minute close above the range high
+  (no entries after 15:00); stop at range low or midpoint; target none or 2R; else exit at the close. Full account per
+  trade, PDT cap (3 day trades per rolling 5 days) built in, 3 bps per side. Grid N {5,15,30} × stop × target = 12.
+
+  | (return / Sharpe / max DD) | Chosen | Validation | Test | Test trades | Test 2× costs | B&H test | Corr SPY |
+  |---|---|---|---|---|---|---|---|
+  | SPY | N15, stop low, no target | −10.6% / −1.50 / −17.0% (fail) | −21.9% / −2.60 / −22.6% | 242 | −32.4% / −4.08 | +21.9% / 0.72 / −16.4% | 0.03 |
+  | QQQ | N5, stop low, no target | −10.6% / −0.99 / −12.3% (fail) | −14.8% / −0.79 / −27.0% | 247 | −26.5% / −1.56 | +28.7% / 0.71 / −19.7% | 0.42 |
+
+- Verdict: **REJECTED**. All 24 train combinations lost money (best −5.5%). About 140 trades a year at 3 bps a side
+  costs roughly 8% a year, and the breakout itself has no edge left in long-only form on these ETFs. The published QQQ
+  result relies on trading both directions and on leverage, neither of which a $500 account can do.
+- Next intraday ideas: last-30-minute momentum (direction set by the first 30 minutes), gap fade after large gaps,
+  VWAP reversion. All trade far less often, so costs bite less.
