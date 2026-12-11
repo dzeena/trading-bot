@@ -262,3 +262,26 @@
   cross-ETF check first. I recommend (c), then (a).
 - User action: none needed now. This environment's Alpaca keys still return 401 until this session restarts, but
   intraday research runs on GitHub, so nothing is blocked.
+
+## 2026-12-11: out-of-sample check of FROZEN iwm_gap_fade_v1 on unseen 2000–2017 data
+- Same fixed rule (gap down ≥ 1.0% → hold open to close), 3 bps/side, PDT cap. Yahoo daily bars, so the entry is the
+  09:30 open rather than 09:31. Calibration on 2018–2026 with daily bars: +40.6%, Sharpe 0.53, −22.6% max DD, 176 trades
+  (the 1-minute version did better, so daily bars are somewhat pessimistic). Script and report:
+  `research/runs/2026_12_11_iwm_gapfade_pre2018.py`, `research/runs/results/2026_12_11_iwm_gapfade_pre2018.md`.
+
+  | IWM (return / Sharpe / max DD) | Strategy | Trades | Buy & hold |
+  |---|---|---|---|
+  | 2000–2007 | +16.7% / 0.40 / −10.4% | 69 | +81.3% / 0.48 / −38.7% |
+  | 2008–2012 | −15.4% / −0.16 / −32.9% | 145 | +21.0% / 0.28 / −54.3% |
+  | 2013–2017 | +10.1% / 0.59 / −4.0% | 41 | +88.3% / 0.89 / −25.7% |
+  | **All 2000–2017 (unseen)** | **+8.8% / 0.10 / −32.9%** | 255 | +321% / 0.46 / −58.6% |
+
+- Verdict: **FAILED out-of-sample.** Over 18 unseen years it roughly broke even, and in the 2008–2012 high-volatility
+  years it fired constantly and fell 33%, past the 20% limit. The 2018–2026 result looks like a good stretch rather than
+  a durable edge. The frozen folder stays unchanged (frozen folders are never edited); CANDIDATES.md marks it ineligible.
+- Protocol change: an older-data check is now rule 7 of the qualifying bar, so this is caught before freezing.
+
+### Recommendations / next steps
+- Research (doing next): FOMC/CPI-day intraday drift; a "mostly in cash" swing combo of the WATCH ideas (pre-holiday +
+  RSI(2) SPY). Every candidate now also gets the 2000–2017 check.
+- User: nothing needed. No always-on bot is needed while nothing qualifies.

@@ -76,6 +76,9 @@ A strategy qualifies only if ALL of these hold on the untouched TEST period (rai
    buy-and-hold's AND its Sharpe beats buy-and-hold by at least 0.20.
 5. Max drawdown is within the user's 20% limit.
 6. Fills are realistic: decide on a bar's close, trade at the next bar's open (or later).
+7. **Older-data check** (added 2026-12-11): where older data exists (e.g. Yahoo daily back to 2000, using the open as
+   the entry for intraday rules), the unchanged rule must also have a positive Sharpe and a drawdown within 20% on
+   that unseen period. A strategy that fails this is marked FAILED-OOS and is not eligible for paper or real money.
 Anything that passes validation but misses this bar is WATCH, not CANDIDATE, and is not frozen.
 To freeze it:
 - Create `strategies/frozen/<name>_v<N>/` containing: `strategy.py` (self-contained rules and
