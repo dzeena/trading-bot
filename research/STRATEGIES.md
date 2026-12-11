@@ -19,6 +19,7 @@ Accounts under $25,000 get at most 3 day trades per 5 business days, so every in
 | **Gap-down fade on IWM** (≥1% gap down, sell at the close) | IWM 1-min | **+27.4%, Sharpe 1.46, −2.3% max drop** (B&H +26.9%, 0.73); 41 test trades | ❌ frozen v1, failed check on 2000–2017 (+8.8%, Sharpe 0.10, −33% max drop) | 2026-12-10 | `runs/2026_12_10b_intraday_trio.py`, `strategies/frozen/iwm_gap_fade_v1/` |
 | ORB, intraday momentum, VWAP reversion, gap fade on more ETFs | IWM, XLK, SMH, TLT 1-min | All rejected (only IWM gap fade passed) | ❌ | 2026-12-10 | `runs/results/*_SPY_IWM_XLK_SMH_TLT.md` |
 | VWAP reversion (buy well below VWAP, exit at VWAP) | SPY, QQQ 1-min | SPY −8%, QQQ +0.5% in test | ❌ | 2026-12-10 | `runs/2026_12_10b_intraday_trio.py` |
+| Turnaround Tuesday (buy Tue open after a down Monday, sell Tue close) | SPY, QQQ, IWM daily, 2000 → | SPY −4.5%, QQQ −2.0%, IWM +7.3% (Sharpe 0.47 vs 0.33) in test; IWM −22% drop in 2000–16 | ❌ SPY/QQQ · 👀 IWM | 2026-12-11 | `runs/2026_12_11b_tuesday_combo.py` |
 
 ## 2. Short-term swing (overnight to about 10 days)
 
@@ -31,6 +32,7 @@ Accounts under $25,000 get at most 3 day trades per 5 business days, so every in
 | RSI(2) dip-buying on bonds and gold | TLT, GLD | No edge | ❌ | 2026-12-08 | `runs/2026_12_08_sector_reversal_tlt_gld.py` |
 | Options-expiration week | SPY, QQQ, IWM | Lost money on all three | ❌ | 2026-12-09 | `runs/2026_12_09_opex_preholiday.py` |
 | Pre-holiday (last 3 days before a holiday) | SPY, IWM | +16%, −7% max drop; in the market about 15% of days | 👀 | 2026-12-09 | `runs/2026_12_09_opex_preholiday.py` |
+| Pre-holiday OR RSI(2) combo, mostly in cash | SPY daily, 2000 → | +35.7%, Sharpe 0.69 (ties B&H), −11% test; −27% drop in 2001–02 | 👀 | 2026-12-11 | `runs/2026_12_11b_tuesday_combo.py` |
 
 ## 3. Long term (weeks to months)
 

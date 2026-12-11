@@ -285,3 +285,37 @@
 - Research (doing next): FOMC/CPI-day intraday drift; a "mostly in cash" swing combo of the WATCH ideas (pre-holiday +
   RSI(2) SPY). Every candidate now also gets the 2000–2017 check.
 - User: nothing needed. No always-on bot is needed while nothing qualifies.
+
+## 2026-12-11 (b): Turnaround Tuesday (same-day) and a "mostly in cash" SPY combo
+- Yahoo daily OHLC 2000 → 2026-12, 2 bps per side, 60/20/20 by date (train 2000–2016 also serves as the older-data check).
+  Script: `research/runs/2026_12_11b_tuesday_combo.py`.
+- **H18 Turnaround Tuesday**: after a down Monday (Monday's close below Friday's by more than m), buy at Tuesday's open and
+  sell at Tuesday's close. That is at most 1 day trade a week, so the PDT cap never binds. Grid m {0, 0.5, 1.0}%.
+  SPY, QQQ and IWM each reported, with no picking of the best ticker.
+- **H17 SPY combo**: hold SPY when either the pre-holiday window (N=3, through the first close after the holiday) or the
+  RSI(2) pullback (RSI(2) < 20, above the 200d SMA, exit > 55, next-open fills) is active. Both sets of params are fixed
+  from earlier runs, with no new tuning. In cash otherwise (exposure 38%).
+
+  | (return \| Sharpe \| max DD \| trades) | Train 2000–16 (older data) | Validation | Test (2021-07 →) | Test 2× costs | B&H test | Corr SPY |
+  |---|---|---|---|---|---|---|
+  | H18 SPY (m 1%) | +25.1% \| 0.33 \| −12.7% | +11.9% \| 0.64 (pass) | −4.5% \| −0.49 \| −6.6% \| 21 | −5.3% \| −0.57 | +75.5% \| 0.69 | 0.10 |
+  | H18 QQQ (m 0.5%) | +30.9% \| 0.27 \| −16.0% | +27.1% \| 1.08 (pass) | −2.0% \| −0.08 \| −14.4% \| 59 | −4.3% \| −0.19 | +84.2% \| 0.60 | 0.17 |
+  | H18 IWM (m 1%) | +22.3% \| 0.23 \| **−22.0%** | +13.5% \| 0.63 (pass) | +7.3% \| 0.47 \| −4.9% \| 38 | +5.7% \| 0.38 | +29.8% \| 0.33 | 0.10 |
+  | H17 SPY combo | +73.3% \| 0.40 \| **−27.3%** | +45.7% \| 0.77 (pass) | +35.7% \| 0.69 \| −11.4% \| 114 | +29.6% \| 0.59 | +75.5% \| 0.69 | 0.50 |
+
+- Verdicts:
+  - H18 SPY and QQQ: **REJECTED**. They passed validation, then lost in test.
+  - H18 IWM: **WATCH**. It beats buy and hold's Sharpe by 0.14 and holds up at 2× costs, but it earns a quarter of buy and
+    hold's return without a +0.20 Sharpe edge (rule 4). It also fails the older-data drawdown check (−22% in 2000–2016,
+    mostly 2002). Profits are concentrated in crisis years (2008 +20%, 2011 +11%). It is in the market only 3% of days.
+  - H17 combo: **WATCH**. Its test Sharpe ties buy and hold (0.69 vs 0.69), and its older-data drawdown (−27%, 2001–02)
+    breaks the 20% limit. Combining the two WATCH ideas didn't add up to an edge.
+- Pattern: "buy the dip" variants on index ETFs (RSI(2), IBS, gap fade, Turnaround Tuesday) look good in some
+  stretches and fail in others, and all of them take their worst losses in long bear markets (2001–02, 2008).
+
+### Recommendations / next steps
+- Research (doing next, no input needed): stop testing more dip-buying variants. Next day-trading runs: FOMC-day intraday
+  behaviour around 14:00 on the 1-minute data (GitHub). This needs a hand-checked list of FOMC dates; I'll check the dates
+  against the data itself, since FOMC days show a large 14:00 volume spike. Also non-equity intraday ideas (GLD/TLT
+  around CPI releases) for low correlation.
+- User: nothing needed. Nothing qualifies, so no always-on bot is needed yet.
