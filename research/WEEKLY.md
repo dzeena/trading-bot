@@ -13,3 +13,18 @@ RECOMMENDATIONS:
 1. You: check the Alpaca paper API keys (they were rejected).
 2. Research next: combine RSI(2) SPY + dual momentum as a low-drawdown 2-strategy portfolio; test volatility-targeted SPY.
 3. Keep runs daily for now; switch to 3x/week if next week also yields no candidates.
+
+## 2026-12-13
+
+Week to Dec 13. All pushes OK.
+
+TESTED (13 ideas): multi-asset trend and the 3-sleeve portfolio (WATCH); sector reversal and bond/gold dip-buying (rejected); options-expiration week (rejected); pre-holiday (WATCH); day trading on 5 ETFs: breakout, intraday momentum, VWAP reversion (all rejected); gap-down fade (passed on IWM only); Turnaround Tuesday (IWM WATCH, rest rejected).
+
+CANDIDATES: none. The IWM gap-down fade passed the bar (+27% test, Sharpe 1.46, -2% DD, 41 trades) and was frozen, but it then failed on unseen 2000-2017 data (lost 33% in 2008-12). It's not eligible. The bar now includes this older-data check.
+
+PRACTICE TRADES: one buy, $250 IEF on Dec 8 (paper). The bot is at about $502 (+0.4%) while SPY fell about 2.5%. The schedule runs daily on its own.
+
+RECOMMENDATIONS:
+1. Research: stop testing dip-buying variants; every one failed in bear markets. Next: Fed-day and CPI-day moves, plus bonds/gold.
+2. You: re-enter the Alpaca paper keys in the Default cloud environment. They're still rejected there, so the recap can't read your account. The bot's GitHub keys work.
+3. If no candidate appears in 2 more weeks, cut research to 3x/week.
