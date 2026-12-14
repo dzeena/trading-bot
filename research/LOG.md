@@ -319,3 +319,27 @@
   against the data itself, since FOMC days show a large 14:00 volume spike. Also non-equity intraday ideas (GLD/TLT
   around CPI releases) for low correlation.
 - User: nothing needed. Nothing qualifies, so no always-on bot is needed yet.
+
+## 2026-12-14: FOMC-day intraday effects (GitHub, 1-minute SIP, 2018 → 2026-12)
+- Script `research/runs/2026_12_14_fomc_intraday.py`; report `research/runs/results/2026_12_14_fomc_intraday_SPY_QQQ_IWM_TLT_GLD.md`.
+  71 scheduled FOMC statement days from a hand-written list. Date check: median 14:00 volume spike of 5.8× on those days.
+  Three days had a weak spike (2020-11-05 was overshadowed by the election, 2024-07-31 and 2026-03-18 were borderline at
+  1.4–1.5×), and none were missing, so the list looks right. Costs 3 bps per side, long only, 60/20/20 by date
+  (test 2025-03 →). ~8 events a year means fewer than 100 trades, so at best WATCH.
+- **H19 pre-announcement drift** (Lucca & Moench 2015): buy at 09:31 (or 12:00), sell at 13:58 before the statement.
+- **H20 post-announcement move**: compare 14:29 with 13:59. Either follow an up-move or fade a down-move (threshold
+  0 or 0.25%), then buy at 14:30 and sell at the close.
+- Results: only 1 of 10 symbol × idea combinations passed validation (H19 TLT, val 0.79), and it lost in test
+  (−1.6%). All tests were between −2.3% and +1.2%, with Sharpes far below buy and hold. Across all 71 events, the average
+  pre-announcement drift was small and not significant (SPY +0.04%, QQQ +0.08%, IWM +0.14%, t ≤ 1.7). Following the
+  post-announcement move lost on stocks (SPY −0.21%/event, IWM −0.33%).
+- Verdict: **REJECTED** (H19, H20, all five ETFs). The documented pre-FOMC drift (strong in 1994–2011) has mostly gone
+  since 2018, and what remains is too small to survive costs with long-only, same-day trades.
+
+### Recommendations / next steps
+- Research (next, no input needed): 9 intraday ideas have now failed on 1-minute ETF data. The next day-trading run tries
+  the last untested well-documented family, **overnight-gap continuation on news-heavy days**, using CPI release
+  mornings (8:30 ET, monthly). If that fails, I'll write up a frank "day trading under these constraints" summary for
+  the weekly recap and suggest moving the mix back toward swing ideas.
+- User: nothing needed. Optional: re-enter the Alpaca paper keys in the Default cloud environment (still rejected
+  here), so the weekly recap can read the paper account.
