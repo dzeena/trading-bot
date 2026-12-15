@@ -343,3 +343,40 @@
   the weekly recap and suggest moving the mix back toward swing ideas.
 - User: nothing needed. Optional: re-enter the Alpaca paper keys in the Default cloud environment (still rejected
   here), so the weekly recap can read the paper account.
+
+## 2026-12-15: gap trading on macro-news mornings (GitHub, 1-minute SIP incl. pre-market, 2018 → 2026-12)
+- Script `research/runs/2026_12_15_news_morning_gap.py`; report `research/runs/results/2026_12_15_news_morning_gap_SPY_QQQ_IWM_TLT_GLD.md`.
+- News morning = 08:30–08:34 pre-market volume ≥ k × the 08:00–08:29 average. This is known at 08:35, so a live bot
+  could use it, and it needs no hand-typed dates. It flagged 54 mornings a year at k=3, including 77% of
+  first-Friday (jobs report) mornings, so the detector works.
+- **H21**: long only. Either *follow* an up-gap ≥ g or *fade* a down-gap ≥ g: buy at 09:31, sell at the close.
+  Grid k {3,5} × mode × g {0.3, 0.6}% = 8. 3 bps per side, PDT cap, 60/20/20 by date (test 2025-03 →).
+  Control: the same chosen rule on non-news days.
+
+  | (return / Sharpe / max DD) | Chosen | Validation | Test | Test trades | B&H test | Total trades |
+  |---|---|---|---|---|---|---|
+  | SPY | k3, follow, 0.6% | +1.5% / 0.37 (fail) | −5.7% / −1.28 / −5.7% | 11 | +19.4% / 0.66 | 75 |
+  | QQQ | k5, follow, 0.6% | +2.4% / 0.52 (pass) | −0.5% / −0.18 / −1.7% | 13 | +27.5% / 0.69 | 74 |
+  | IWM | k5, fade, 0.3% | +1.5% / 0.28 (fail) | −0.5% / −0.10 / −2.2% | 12 | +26.4% / 0.72 | 85 |
+  | TLT | k5, fade, 0.3% | −6.5% / −1.78 (fail) | −1.5% / −0.69 / −2.1% | 15 | −10.0% / −0.48 | 140 |
+  | GLD | k5, fade, 0.3% | −3.4% / −0.90 (fail) | −6.1% / −0.93 / −6.1% | 16 | +24.6% / 0.60 | 74 |
+
+- Verdict: **REJECTED** (all five). Only QQQ passed validation, and it lost slightly in test. News mornings don't make
+  opening gaps more predictable for long-only same-day trades.
+
+### Day trading under these constraints: where it stands after 10 ideas
+- Tested on 1-minute ETF data (2018 → 2026): the TJR rules, opening-range breakout, intraday momentum, gap-down fade,
+  VWAP reversion, Fed-day drift and reaction, news-morning gaps, and Turnaround Tuesday, on up to 7 ETFs each.
+  **None has a durable edge.** The one that passed the bar (IWM gap fade) failed on 2000–2017 data.
+- The likely reasons are structural, not bad luck. The account can't short, can't use leverage, and can make at most
+  3 day trades in 5 days. Every round trip costs about 6 bps. The published intraday edges mostly rely on shorting,
+  leverage or high frequency, which this setup rules out.
+
+### Recommendations / next steps
+- **User decision (recommended):** change the research mix from 3/4 day trading to about **1/4 day trading,
+  3/4 swing** (holds of 1–10 days). Swing ideas are the only ones that have produced WATCH results, and they don't
+  need an always-on bot. I won't change the protocol's mix without your OK.
+- Research (next, no input needed): the next run is a swing idea either way, in line with the current 1-in-4 rule:
+  pairs and relative value between related ETFs (IWM vs SPY, XLK vs QQQ), with the 2000–2017 check built in.
+- User: optional, as before. Re-enter the Alpaca paper keys in the Default cloud environment so the recap can read the
+  paper account.

@@ -21,6 +21,7 @@ Accounts under $25,000 get at most 3 day trades per 5 business days, so every in
 | VWAP reversion (buy well below VWAP, exit at VWAP) | SPY, QQQ 1-min | SPY −8%, QQQ +0.5% in test | ❌ | 2026-12-10 | `runs/2026_12_10b_intraday_trio.py` |
 | Turnaround Tuesday (buy Tue open after a down Monday, sell Tue close) | SPY, QQQ, IWM daily, 2000 → | SPY −4.5%, QQQ −2.0%, IWM +7.3% (Sharpe 0.47 vs 0.33) in test; IWM −22% drop in 2000–16 | ❌ SPY/QQQ · 👀 IWM | 2026-12-11 | `runs/2026_12_11b_tuesday_combo.py` |
 | FOMC day: pre-announcement drift; post-announcement follow/fade | SPY, QQQ, IWM, TLT, GLD 1-min | All between −2.3% and +1.2% in test; drift ≈ +0.04–0.14% per event, not significant | ❌ | 2026-12-14 | `runs/2026_12_14_fomc_intraday.py` |
+| Gap follow/fade on macro-news mornings (08:30 pre-market volume spike) | SPY, QQQ, IWM, TLT, GLD 1-min | All between −6.1% and −0.5% in test; only QQQ passed validation | ❌ | 2026-12-15 | `runs/2026_12_15_news_morning_gap.py` |
 
 ## 2. Short-term swing (overnight to about 10 days)
 
