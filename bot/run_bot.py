@@ -123,8 +123,104 @@ def sleeve_value(st, px):
     return sum(s["cash"] + s["qty"] * px.get(s["symbol"], 0.0) for s in st["sleeves"].values())
 
 
+def fractionable(sym):
+    try:
+        return bool(api("GET", f"/assets/{sym}").get("fractionable", False))
+    except Exception as e:
+        print("asset check failed:", e); return False
+
+
+def main_weights(strat):
+    """Generic path for frozen strategies with KIND == "weights": target_weights(closes) -> {symbol: weight}."""
+    closes = completed_closes(CFG["data_symbols"])
+    last_close_day = closes.index[-1].date()
+    clock = api("GET", "/clock")
+    if not clock["is_open"] and not DRY:
+        print("Market closed; nothing to do."); return
+    st = json.loads(STATE_F.read_text()) if STATE_F.exists() else None
+    if st and st.get("strategy") == CFG["strategy"] and st.get("last_decision_close") == str(last_close_day) and not DRY:
+        print("Already acted on", last_close_day); return
+    held = {p["symbol"]: float(p["qty"]) for p in api("GET", "/positions")}
+    want = strat.target_weights(closes)
+    px = {s_: latest_price(s_) for s_ in sorted(set(held) | set(want))}
+
+    if st is None or st.get("strategy") != CFG["strategy"]:
+        # first run of this strategy: carry over the bot's previous value (or start from config capital)
+        start, cash, holdings = CFG["capital"], CFG["capital"], {}
+        if st and "sleeves" in st:          # take over the previous strategy's positions; they are sold below
+            for s_ in st["sleeves"].values():
+                if s_["symbol"] not in px:
+                    px[s_["symbol"]] = latest_price(s_["symbol"])
+                if s_["qty"] > 0:
+                    holdings[s_["symbol"]] = holdings.get(s_["symbol"], 0.0) + s_["qty"]
+            cash = sum(s_["cash"] for s_ in st["sleeves"].values())
+            start = sleeve_value(st, px)
+        st = {"strategy": CFG["strategy"], "halted": False, "peak": start, "cash": cash, "holdings": holdings,
+              "last_decision_close": None}
+        alert("Trading bot: strategy switched (PAPER)", f"Now running {CFG['strategy']} with ${start:,.2f}.")
+    value = st["cash"] + sum(q * px.get(k, latest_price(k)) for k, q in st["holdings"].items())
+    st["peak"] = max(st["peak"], value)
+    dd = value / st["peak"] - 1
+    cmd = control_command()
+    if cmd == "START" and st["halted"]:
+        st["halted"] = False
+        alert("Trading bot resumed", f"START received. Bot value ${value:,.2f}.")
+    if (cmd == "STOP" or dd <= -CFG["max_drawdown"]) and not st["halted"]:
+        why = "STOP command" if cmd == "STOP" else f"drawdown {dd:.1%} hit the {CFG['max_drawdown']:.0%} limit"
+        st["halted"] = True; want = {}
+        alert("Trading bot HALTED", f"{why}. Selling all bot positions. Post START to the control topic to resume.", "high")
+    elif st["halted"]:
+        print("Bot is halted; doing nothing."); return
+
+    targets = {}
+    for sym, w in want.items():
+        q = value * w / px[sym]
+        targets[sym] = q if fractionable(sym) else float(int(q))
+    orders = []
+    for sym in sorted(set(held) | set(targets)):
+        diff = targets.get(sym, 0.0) - held.get(sym, 0.0)
+        if abs(diff) * px[sym] >= 1.0:
+            orders.append((sym, round(diff, 6)))
+    orders.sort(key=lambda o: o[1])
+    rows, now = [], dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    for sym, q in orders:
+        side = "buy" if q > 0 else "sell"
+        body = {"symbol": sym, "qty": str(abs(q)), "side": side, "type": "market", "time_in_force": "day"}
+        if DRY:
+            print("DRY-RUN order:", body); continue
+        try:
+            o = api("POST", "/orders", json=body)
+            rows.append(dict(time_utc=now, strategy=CFG["strategy"], action=side, symbol=sym, qty=abs(q),
+                             est_price=px[sym], order_id=o.get("id"), status=o.get("status"), note=""))
+            time.sleep(2)
+        except Exception as e:
+            rows.append(dict(time_utc=now, strategy=CFG["strategy"], action=side, symbol=sym, qty=abs(q),
+                             est_price=px[sym], order_id="", status="ERROR", note=str(e)[:200]))
+            alert("Trading bot ORDER ERROR", f"{side} {abs(q):.4f} {sym}: {e}", "high")
+    # book-keeping at estimated prices (the account is reconciled again on the next run)
+    for r_ in rows:
+        if r_["status"] == "ERROR":
+            continue
+        sgn = 1 if r_["action"] == "buy" else -1
+        st["holdings"][r_["symbol"]] = st["holdings"].get(r_["symbol"], 0.0) + sgn * r_["qty"]
+        st["cash"] -= sgn * r_["qty"] * r_["est_price"]
+        if abs(st["holdings"][r_["symbol"]]) < 1e-9:
+            del st["holdings"][r_["symbol"]]
+    if rows:
+        summary = "; ".join(f"{r['action']} {r['qty']:.4f} {r['symbol']} (~${r['qty'] * r['est_price']:,.2f})" for r in rows)
+        alert("Trading bot: orders placed (PAPER)", f"{summary}. Bot value ${value:,.2f}, drawdown {dd:.1%}.")
+    print(f"Decision for close {last_close_day}: weights={want}, targets={ {k: round(v, 4) for k, v in targets.items()} }, "
+          f"value=${value:,.2f}, dd={dd:.1%}, orders={len(orders)}")
+    st["last_decision_close"] = str(last_close_day)
+    if not DRY:
+        STATE_F.write_text(json.dumps(st, indent=2))
+        log(rows)
+
+
 def main():
     strat = load_strategy()
+    if getattr(strat, "KIND", "") == "weights":
+        return main_weights(strat)
     universe = CFG["data_symbols"]
     closes = completed_closes(universe)
     last_close_day = closes.index[-1].date()

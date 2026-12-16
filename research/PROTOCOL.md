@@ -80,6 +80,16 @@ A strategy qualifies only if ALL of these hold on the untouched TEST period (rai
    the entry for intraday rules), the unchanged rule must also have a positive Sharpe and a drawdown within 20% on
    that unseen period. A strategy that fails this is marked FAILED-OOS and is not eligible for paper or real money.
 Anything that passes validation but misses this bar is WATCH, not CANDIDATE, and is not frozen.
+
+### Higher-risk tier (user's choice, 2026-12-16)
+The user asked for more risk in exchange for bigger returns, for a capped part of the account. A strategy that misses
+the strict bar above can still be frozen as **HIGHER-RISK** if ALL of these hold:
+1. It passed validation, and has >= 30 trades in total (>= 100 if intraday).
+2. Its test CAGR beats SPY buy-and-hold's CAGR, and it still beats it with doubled costs.
+3. Its max drawdown is at most **50%** in the test AND in the older-data period, and its older-data CAGR beats SPY's.
+4. Fills are realistic (rule 6 above).
+Higher-risk strategies are labelled HIGHER-RISK everywhere. They need the user's approval for paper and for real
+money, and real money is capped at an amount the user accepts could halve.
 To freeze it:
 - Create `strategies/frozen/<name>_v<N>/` containing: `strategy.py` (self-contained rules and
   exact parameters, no imports from research code that may change), `SPEC.md` (plain-English rules,

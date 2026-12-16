@@ -3,8 +3,10 @@
 Runs on GitHub Actions every weekday (~9:45 ET in winter, ~10:45 in summer) and trades the frozen strategy in
 `config.json` with **$500 of the Alpaca PAPER account**. Real money is not possible in this version.
 
-- **Strategy now:** `rsi2_gem_portfolio_v1`. This is a plumbing test only; it is below the research bar
-  for real money. When a strategy qualifies, change `strategy` in `config.json` (and `data_symbols` if needed).
+- **Strategy now:** `sso_trend200_v1` (HIGHER-RISK tier, approved for paper by the user on 2026-12-16): hold 2× S&P 500
+  (SSO) while SPY is above its 200-day average, otherwise cash. It switches about 3 times a year and can fall 40%+.
+  Drawdown halt: 50%. Strategies with `KIND = "weights"` use the generic `main_weights` path; the older
+  `rsi2_gem_portfolio_v1` still works through the original sleeve code.
 - **Alerts:** every order and error goes to ntfy topic `tb-a912d1dcfddd34b7`.
 - **Kill switch:** in the ntfy app, subscribe to the control topic in `config.json` and send `STOP`. At its next run the
   bot sells all its positions and halts. Send `START` to resume. It also halts by itself after a 20% drop from its peak.
