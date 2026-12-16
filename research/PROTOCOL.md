@@ -23,16 +23,23 @@ Goal: find strategies with a REAL, durable edge, not the best-looking backtest.
 
 ## Each run
 1. `git pull`. Read this file, `research/LOG.md` (latest entries) and `research/CANDIDATES.md`.
-2. Pick 1–3 NEW hypotheses not already in the log. **Focus: swing trades** (changed 2026-12-16 after 10 day-trading
-   ideas failed; the user asked for the fastest path to usable strategies).
-   - **about three runs in four: a swing trade held 1–10 days** (or a daily-rebalanced strategy) on liquid ETFs:
-     pairs/relative value between related ETFs, volatility filters, event days on daily data, cross-asset rotation.
-     Daily strategies run on the existing GitHub bot with no extra infrastructure.
-   - **about one run in four: an intraday (same-day) hypothesis** on 1-minute ETF data, with the PDT cap built in,
-     only for well-documented ideas not yet in the LOG (10 have failed; see LOG 2026-12-15). Run these on GitHub.
+2. Pick **3** NEW hypotheses not already in the log and test them **in parallel with 3 subagents** (one each) to
+   maximise throughput (user's goal 2026-12-16: land on a strategy as fast as possible; runs stay daily).
+   **Search priority (2026-12-16), widest first:**
+   - **Cross-sectional momentum / rotation across many assets**: rank ~20 sector + country + bond/gold ETFs by
+     12-month (skip last month) or 6-month return; hold the top 2–3, rebalance monthly; with/without an absolute
+     trend filter. Also dual momentum variants across many ETFs.
+   - **Individual stocks** (Alpaca allows fractional shares): stock momentum among large caps, post-earnings-
+     announcement drift, 52-week-high effect, short-term reversal in large caps. Beware survivorship bias: a
+     current constituent list back-tested into the past flatters results. Say so, prefer data that includes
+     delisted names, and require the older-data check.
+   - **Higher-risk tier improvements** (2× S&P trend): e.g. switch to bonds/gold instead of cash when below the
+     200-day average; combine with a second uncorrelated trend market.
+   - Intraday ideas only if new and well documented (10 have failed; see LOG 2026-12-15).
+   - Families already exhausted (do not retest variants): index-ETF dip buying (RSI(2), IBS, gap fade, Turnaround
+     Tuesday), calendar effects, FOMC/news-day intraday, leveraged multi-asset/vol-managed variants.
    - Prefer well-documented effects with academic or practitioner evidence, and ideas likely to be uncorrelated
      with the S&P 500.
-   Independent hypotheses may be tested in parallel by subagents (max 3).
 3. Test each with the SAME discipline:
    - costs + slippage included; no lookahead (decide on bar close, act next bar)
    - choose parameters on the first 60% of data only; small grids (<= ~20 combos)
