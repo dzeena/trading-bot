@@ -204,7 +204,7 @@ def main_weights(strat):
         sgn = 1 if r_["action"] == "buy" else -1
         st["holdings"][r_["symbol"]] = st["holdings"].get(r_["symbol"], 0.0) + sgn * r_["qty"]
         st["cash"] -= sgn * r_["qty"] * r_["est_price"]
-        if abs(st["holdings"][r_["symbol"]]) < 1e-9:
+        if abs(st["holdings"][r_["symbol"]]) < 1e-4:
             del st["holdings"][r_["symbol"]]
     if rows:
         summary = "; ".join(f"{r['action']} {r['qty']:.4f} {r['symbol']} (~${r['qty'] * r['est_price']:,.2f})" for r in rows)
