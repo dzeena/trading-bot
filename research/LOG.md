@@ -380,3 +380,31 @@
   pairs and relative value between related ETFs (IWM vs SPY, XLK vs QQQ), with the 2000–2017 check built in.
 - User: optional, as before. Re-enter the Alpaca paper keys in the Default cloud environment so the recap can read the
   paper account.
+
+## 2026-12-16: leveraged index ETF + 200-day trend filter (user asked for more risk and bigger returns)
+- Script `research/runs/2026_12_16_leveraged_trend.py`. 2× and 3× daily returns are simulated from SPY/QQQ (L·r −
+  (L−1)·T-bill − 0.95%/yr fee), so the test covers 1993 → 2026, including the dot-com crash and 2008. The simulation
+  tracks the real ETFs closely: daily correlation 0.996–0.999, and CAGR 0.7–1.5 points/yr above the real SSO, UPRO,
+  QLD and TQQQ, so the results are slightly optimistic. Hold while the underlying is above its n-day SMA, else T-bills.
+  Trades one full day late, 5 bps per side. Grid L {2,3} × n {100,200}.
+
+  | (CAGR / Sharpe / max DD) | Train | Validation | Test | Test 2× costs |
+  |---|---|---|---|---|
+  | **2× S&P 500, 200d filter** (chosen) | 1993–2013: +12.7% / 0.61 / −43% | +9.7% / 0.53 / −29% (pass) | 2020-05 →: +16.8% / 0.75 / −42% | +16.5% / 0.74 |
+  | 3× S&P 500, 200d filter | +15.8% / 0.58 / −58% | +12.8% / 0.53 / −41% | +22.1% / 0.72 / −57% | |
+  | SPY buy & hold | +8.8% / 0.52 / −55% | +10.6% / 0.67 / −34% | +15.5% / 0.93 / −24% | |
+  | **2× Nasdaq-100, 200d filter** (chosen) | 1999–2016: +4.8% / 0.31 / −73% | +37.0% / 1.06 / −41% (pass) | 2021-07 →: +14.5% / 0.58 / −44% | +14.3% / 0.58 |
+  | QQQ buy & hold | +1.6% / 0.20 / −83% | +26.7% / 1.20 / −29% | +11.5% / 0.58 / −35% | |
+
+- Verdict: **WATCH (higher-risk tier only)**. It does raise long-run returns on the S&P: 12.7% vs 8.8% a year over
+  1993–2013, and 16.8% vs 15.5% in test. But that comes from more market exposure, not an edge. The Sharpe is *below*
+  buy and hold, drawdowns run −40% to −58%, and there are losing years of −20% to −33% (2000, 2007, 2015, 2022).
+  It fails the 20% drawdown limit and the Sharpe rules, so it can't qualify under the current bar. The Nasdaq version
+  lost 73% in 2000–02.
+- Note for the user: this is the same S&P exposure they already hold long term, just amplified. It is not diversification.
+
+### Recommendations / next steps
+- User decision: whether to allow a separate **higher-risk tier** (e.g. a 50% drawdown limit, judged on return rather
+  than Sharpe) for a small part of the account. If yes, 2× S&P with a 200-day filter is the best-evidenced option found.
+  It runs daily, so the existing GitHub bot can paper-trade it without a new server.
+- Research: research mix switched to mostly swing (see PROTOCOL change, 2026-12-16).

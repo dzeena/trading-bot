@@ -23,13 +23,13 @@ Goal: find strategies with a REAL, durable edge, not the best-looking backtest.
 
 ## Each run
 1. `git pull`. Read this file, `research/LOG.md` (latest entries) and `research/CANDIDATES.md`.
-2. Pick 1–3 NEW hypotheses not already in the log. **Focus: day trading** (user's choice, 2026-12-10).
-   - **about three runs in four: an intraday (same-day) hypothesis** on 1-minute ETF data (Alpaca SIP, 2018 →),
-     with the PDT cap built in. For example: opening-range breakout variants, gap fade/continuation, VWAP reversion,
-     last-30-minute momentum (intraday momentum, Gao et al. 2018), first-hour reversal, day-of-week/FOMC-day intraday
-     effects, TJR variations a trader would plausibly use (NOT parameter fishing). Run these on GitHub (see below).
-   - **about one run in four: a swing trade held 1–10 days** on liquid ETFs (FOMC/CPI days, index rebalances,
-     pairs between related ETFs, gaps, volatility filters).
+2. Pick 1–3 NEW hypotheses not already in the log. **Focus: swing trades** (changed 2026-12-16 after 10 day-trading
+   ideas failed; the user asked for the fastest path to usable strategies).
+   - **about three runs in four: a swing trade held 1–10 days** (or a daily-rebalanced strategy) on liquid ETFs:
+     pairs/relative value between related ETFs, volatility filters, event days on daily data, cross-asset rotation.
+     Daily strategies run on the existing GitHub bot with no extra infrastructure.
+   - **about one run in four: an intraday (same-day) hypothesis** on 1-minute ETF data, with the PDT cap built in,
+     only for well-documented ideas not yet in the LOG (10 have failed; see LOG 2026-12-15). Run these on GitHub.
    - Prefer well-documented effects with academic or practitioner evidence, and ideas likely to be uncorrelated
      with the S&P 500.
    Independent hypotheses may be tested in parallel by subagents (max 3).

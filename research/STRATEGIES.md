@@ -53,3 +53,4 @@ Accounts under $25,000 get at most 3 day trades per 5 business days, so every in
 - Day trading: FOMC/CPI-day intraday drift; the same intraday rules on IWM, XLK, SMH, TLT (run on GitHub).
 - Swing: a mostly-cash combo of WATCH ideas (pre-holiday + RSI(2) SPY + overnight gap-down fade).
 - Swing: FOMC-day drift, index-rebalance effects.
+| 2× / 3× S&P 500 or Nasdaq-100 with 200-day trend filter (simulated leverage) | SPY, QQQ daily, 1993 → | 2× S&P: +16.8%/yr test (SPY +15.5%) but Sharpe 0.75 vs 0.93, −42% max drop; 3×: −57% | 👀 higher-risk only | 2026-12-16 | `runs/2026_12_16_leveraged_trend.py` |
