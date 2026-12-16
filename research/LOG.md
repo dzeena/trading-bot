@@ -408,3 +408,16 @@
   than Sharpe) for a small part of the account. If yes, 2× S&P with a 200-day filter is the best-evidenced option found.
   It runs daily, so the existing GitHub bot can paper-trade it without a new server.
 - Research: research mix switched to mostly swing (see PROTOCOL change, 2026-12-16).
+
+## 2026-12-16 (b, c): volatility-managed leverage, leveraged GTAA, and the higher-risk tier
+- **Volatility-managed leveraged S&P** (Moreira & Muir 2017; `runs/2026_12_16b_vol_managed_leverage.py`): exposure =
+  min(3, target vol / 20-day vol), with an optional 200d filter. Chosen on train: 15% target with the filter, but it
+  **failed validation** (Sharpe 0.46). No version beat SPY's test Sharpe (0.68–0.81 vs 0.93). **REJECTED.**
+- **Leveraged GTAA** (`runs/2026_12_16c_leveraged_gtaa.py`): the 2026-12-07 trend portfolio at 2× via 2× ETFs, 10 bps
+  per side. Test CAGR +10.7%, Sharpe 0.74, −18.7% DD, against SPY's +15.0%, 0.93. Validation Sharpe 0.47, a fail.
+  Borrowing and trading costs eat the diversification benefit. **REJECTED.**
+- Conclusion: nothing tested beats SPY on a risk-adjusted basis, and leverage only scales risk. For the user's
+  "more risk, bigger returns" goal, the simplest sound option is 2× S&P with a 200-day filter. It is now **FROZEN v1
+  under a new HIGHER-RISK tier** (PROTOCOL, 2026-12-16): `strategies/frozen/sso_trend200_v1/`. 3× was excluded because
+  of its −58% drawdown. The user approved paper trading; the bot was switched (config `sso_trend200_v1`, 50% halt).
+  SPY is below its 200-day average today, so the bot sells the IEF and holds cash until SPY recovers above it.
