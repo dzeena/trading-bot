@@ -1,0 +1,11 @@
+{
+  "enabled": false,
+  "strategy": "sso_trend200_v1",
+  "approved_strategies": [],
+  "mode": "live",
+  "capital": 500,
+  "max_drawdown": 0.5,
+  "data_symbols": ["SPY"],
+  "ntfy_alert_topic": "tb-a912d1dcfddd34b7",
+  "ntfy_control_topic": "tb-ctl-bb132c1b484a"
+}

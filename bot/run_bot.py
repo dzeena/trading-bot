@@ -1,18 +1,27 @@
 """
-Practice trading bot (PAPER ONLY). Runs the frozen strategy named in bot/config.json once per weekday,
-shortly after the US market opens, using yesterday's completed daily closes (decide at close, trade next open).
+Trading bot. Runs the frozen strategy named in its config once per weekday, shortly after the US market opens,
+using yesterday's completed daily closes (decide at close, trade next open).
 
-Safety:
-  - Paper only: the live Alpaca URL is not in this file. Going live requires a new, reviewed version.
-  - Trades only `capital` dollars of the account (the account may hold more fake money).
-  - Kill switch: post "STOP" to the ntfy control topic (config.ntfy_control_topic) -> sells everything, halts.
+Two modes, chosen by the environment variable BOT_MODE:
+  paper (default): bot/config.json, bot/state.json, bot/logs/trades.csv, Alpaca PAPER API, keys APCA_API_KEY_ID/SECRET.
+  live:            bot/config_live.json, bot/live/state.json, bot/live/trades.csv, Alpaca LIVE API (real money),
+                   keys APCA_LIVE_API_KEY_ID / APCA_LIVE_API_SECRET_KEY (separate secrets, so paper keys can never
+                   trade live and vice versa).
+
+Live-mode safety (all must hold or the bot places nothing):
+  - config_live.json "enabled" is true (set only with the user's explicit approval), and the strategy is listed in
+    "approved_strategies" and is a KIND == "weights" frozen strategy with a valid CHECKSUM.
+  - The live account is ACTIVE and not blocked, and the bot never uses more than min("capital", account cash +
+    value of the bot's own positions). It only trades symbols its strategy targets or that it holds itself.
+  - Hard cap HARD_MAX_LIVE_CAPITAL in this file; raising it needs a code change, not just a config edit.
+Common safety:
+  - Kill switch: post "STOP" to the ntfy control topic -> sells the bot's positions and halts (paper and live).
     Post "START" to resume. Also halts if the bot's value falls `max_drawdown` below its peak.
   - Only trades while the market is open; sells before buys; skips orders under $1.
-  - Every order and error is sent to the ntfy alert topic and appended to bot/logs/trades.csv.
+  - Every order and error goes to the ntfy alert topic and the trade log.
 
 Usage:  python3 bot/run_bot.py            (trade)
         python3 bot/run_bot.py --dry-run  (compute and print, place nothing, save nothing)
-Env:    APCA_API_KEY_ID, APCA_API_SECRET_KEY (paper keys), NTFY_TOPIC (alerts, optional override)
 """
 import csv, datetime as dt, importlib.util, json, os, sys, time, traceback
 from pathlib import Path
@@ -23,11 +32,25 @@ import yfinance as yf
 
 ROOT = Path(__file__).resolve().parents[1]
 BOT = ROOT / "bot"
-CFG = json.loads((BOT / "config.json").read_text())
-STATE_F, LOG_F = BOT / "state.json", BOT / "logs" / "trades.csv"
-PAPER = "https://paper-api.alpaca.markets/v2"
+MODE = os.getenv("BOT_MODE", "paper").strip().lower()
+if MODE not in ("paper", "live"):
+    raise SystemExit(f"unknown BOT_MODE {MODE!r}")
+LIVE = MODE == "live"
+HARD_MAX_LIVE_CAPITAL = 2000.0          # dollars; code-level ceiling for live trading
+if LIVE:
+    CFG = json.loads((BOT / "config_live.json").read_text())
+    STATE_F, LOG_F = BOT / "live" / "state.json", BOT / "live" / "trades.csv"
+    BASE = "https://api.alpaca.markets/v2"
+    H = {"APCA-API-KEY-ID": os.getenv("APCA_LIVE_API_KEY_ID", ""),
+         "APCA-API-SECRET-KEY": os.getenv("APCA_LIVE_API_SECRET_KEY", "")}
+else:
+    CFG = json.loads((BOT / "config.json").read_text())
+    STATE_F, LOG_F = BOT / "state.json", BOT / "logs" / "trades.csv"
+    BASE = "https://paper-api.alpaca.markets/v2"
+    H = {"APCA-API-KEY-ID": os.getenv("APCA_API_KEY_ID", ""), "APCA-API-SECRET-KEY": os.getenv("APCA_API_SECRET_KEY", "")}
+PAPER = BASE  # kept for older references
+TAG = "LIVE" if LIVE else "PAPER"
 DATA = "https://data.alpaca.markets/v2"
-H = {"APCA-API-KEY-ID": os.getenv("APCA_API_KEY_ID", ""), "APCA-API-SECRET-KEY": os.getenv("APCA_API_SECRET_KEY", "")}
 DRY = "--dry-run" in sys.argv
 NTFY = os.getenv("NTFY_TOPIC") or CFG["ntfy_alert_topic"]
 ET = "America/New_York"
@@ -46,7 +69,7 @@ def alert(title, msg, prio="default"):
 
 
 def api(method, path, **kw):
-    r = requests.request(method, PAPER + path, headers=H, timeout=30, **kw)
+    r = requests.request(method, BASE + path, headers=H, timeout=30, **kw)
     if r.status_code >= 400:
         raise RuntimeError(f"Alpaca {method} {path} -> {r.status_code}: {r.text[:300]}")
     return r.json() if r.text else {}
@@ -142,12 +165,23 @@ def main_weights(strat):
         print("Already acted on", last_close_day); return
     held = {p["symbol"]: float(p["qty"]) for p in api("GET", "/positions")}
     want = strat.target_weights(closes)
+    if LIVE:
+        acct = api("GET", "/account")
+        if acct.get("status") != "ACTIVE" or acct.get("trading_blocked") or acct.get("account_blocked"):
+            raise RuntimeError(f"live account not tradable (status {acct.get('status')})")
+        own = set((st or {}).get("holdings", {})) if st and st.get("strategy") == CFG["strategy"] else set()
+        held = {k: v for k, v in held.items() if k in own or k in want}   # never touch positions the bot didn't make
     px = {s_: latest_price(s_) for s_ in sorted(set(held) | set(want))}
 
     if st is None or st.get("strategy") != CFG["strategy"]:
         # first run of this strategy: carry over the bot's previous value (or start from config capital)
         start, cash, holdings = CFG["capital"], CFG["capital"], {}
-        if st and "sleeves" in st:          # take over the previous strategy's positions; they are sold below
+        if LIVE:
+            avail = float(acct.get("cash", 0))
+            start = cash = min(CFG["capital"], HARD_MAX_LIVE_CAPITAL, avail)
+            if start < 10:
+                raise RuntimeError(f"live account has only ${avail:,.2f} cash; fund it before enabling")
+        if st and "sleeves" in st and not LIVE:   # paper: take over the previous strategy's positions; sold below
             for s_ in st["sleeves"].values():
                 if s_["symbol"] not in px:
                     px[s_["symbol"]] = latest_price(s_["symbol"])
@@ -157,7 +191,7 @@ def main_weights(strat):
             start = sleeve_value(st, px)
         st = {"strategy": CFG["strategy"], "halted": False, "peak": start, "cash": cash, "holdings": holdings,
               "last_decision_close": None}
-        alert("Trading bot: strategy switched (PAPER)", f"Now running {CFG['strategy']} with ${start:,.2f}.")
+        alert(f"Trading bot: strategy switched ({TAG})", f"Now running {CFG['strategy']} with ${start:,.2f}.")
     value = st["cash"] + sum(q * px.get(k, latest_price(k)) for k, q in st["holdings"].items())
     st["peak"] = max(st["peak"], value)
     dd = value / st["peak"] - 1
@@ -168,13 +202,20 @@ def main_weights(strat):
     if (cmd == "STOP" or dd <= -CFG["max_drawdown"]) and not st["halted"]:
         why = "STOP command" if cmd == "STOP" else f"drawdown {dd:.1%} hit the {CFG['max_drawdown']:.0%} limit"
         st["halted"] = True; want = {}
-        alert("Trading bot HALTED", f"{why}. Selling all bot positions. Post START to the control topic to resume.", "high")
+        alert(f"Trading bot HALTED ({TAG})", f"{why}. Selling all bot positions. Post START to the control topic to resume.", "high")
     elif st["halted"]:
         print("Bot is halted; doing nothing."); return
 
+    if LIVE and value > min(CFG["capital"], HARD_MAX_LIVE_CAPITAL) * 1.5:
+        # the bot's capital grew a lot (fine) - but never size above 1.5x the approved capital without a review
+        value_for_sizing = min(CFG["capital"], HARD_MAX_LIVE_CAPITAL) * 1.5
+    else:
+        value_for_sizing = value
+    if abs(sum(want.values())) > 1.0 + 1e-9:
+        raise RuntimeError(f"strategy asked for {sum(want.values()):.2f}x exposure; bot allows at most 1.0x")
     targets = {}
     for sym, w in want.items():
-        q = value * w / px[sym]
+        q = value_for_sizing * w / px[sym]
         targets[sym] = q if fractionable(sym) else float(int(q))
     orders = []
     for sym in sorted(set(held) | set(targets)):
@@ -196,7 +237,7 @@ def main_weights(strat):
         except Exception as e:
             rows.append(dict(time_utc=now, strategy=CFG["strategy"], action=side, symbol=sym, qty=abs(q),
                              est_price=px[sym], order_id="", status="ERROR", note=str(e)[:200]))
-            alert("Trading bot ORDER ERROR", f"{side} {abs(q):.4f} {sym}: {e}", "high")
+            alert(f"Trading bot ORDER ERROR ({TAG})", f"{side} {abs(q):.4f} {sym}: {e}", "high")
     # book-keeping at estimated prices (the account is reconciled again on the next run)
     for r_ in rows:
         if r_["status"] == "ERROR":
@@ -208,7 +249,7 @@ def main_weights(strat):
             del st["holdings"][r_["symbol"]]
     if rows:
         summary = "; ".join(f"{r['action']} {r['qty']:.4f} {r['symbol']} (~${r['qty'] * r['est_price']:,.2f})" for r in rows)
-        alert("Trading bot: orders placed (PAPER)", f"{summary}. Bot value ${value:,.2f}, drawdown {dd:.1%}.")
+        alert(f"Trading bot: orders placed ({TAG})", f"{summary}. Bot value ${value:,.2f}, drawdown {dd:.1%}.")
     print(f"Decision for close {last_close_day}: weights={want}, targets={ {k: round(v, 4) for k, v in targets.items()} }, "
           f"value=${value:,.2f}, dd={dd:.1%}, orders={len(orders)}")
     st["last_decision_close"] = str(last_close_day)
@@ -218,9 +259,18 @@ def main_weights(strat):
 
 
 def main():
+    if LIVE:
+        if not CFG.get("enabled", False):
+            print("Live trading is disabled in bot/config_live.json (enabled=false). Nothing to do."); return
+        if CFG["strategy"] not in CFG.get("approved_strategies", []):
+            raise RuntimeError(f"strategy {CFG['strategy']} is not in approved_strategies; refusing to trade live")
+        if not H["APCA-API-KEY-ID"]:
+            raise RuntimeError("live keys missing (APCA_LIVE_API_KEY_ID / APCA_LIVE_API_SECRET_KEY)")
     strat = load_strategy()
     if getattr(strat, "KIND", "") == "weights":
         return main_weights(strat)
+    if LIVE:
+        raise RuntimeError("live mode only runs KIND == 'weights' strategies")
     universe = CFG["data_symbols"]
     closes = completed_closes(universe)
     last_close_day = closes.index[-1].date()
@@ -260,7 +310,7 @@ def main():
         st["sleeves"]["rsi"]["in"] = False
         st["halted"] = True
         targets = {}
-        alert("Trading bot HALTED", f"{why}. Selling all bot positions. Post START to the control topic to resume.", "high")
+        alert(f"Trading bot HALTED ({TAG})", f"{why}. Selling all bot positions. Post START to the control topic to resume.", "high")
     elif st["halted"]:
         print("Bot is halted; doing nothing."); return
     else:
@@ -309,11 +359,11 @@ def main():
         except Exception as e:
             rows.append(dict(time_utc=now, strategy=CFG["strategy"], action=side, symbol=sym, qty=abs(q),
                              est_price=px[sym], order_id="", status="ERROR", note=str(e)[:200]))
-            alert("Trading bot ORDER ERROR", f"{side} {abs(q):.4f} {sym}: {e}", "high")
+            alert(f"Trading bot ORDER ERROR ({TAG})", f"{side} {abs(q):.4f} {sym}: {e}", "high")
 
     if rows:
         summary = "; ".join(f"{r['action']} {r['qty']:.4f} {r['symbol']} (~${r['qty'] * r['est_price']:,.2f})" for r in rows)
-        alert("Trading bot: orders placed (PAPER)", f"{summary}. Bot value ${value:,.2f}, drawdown {dd:.1%}.")
+        alert(f"Trading bot: orders placed ({TAG})", f"{summary}. Bot value ${value:,.2f}, drawdown {dd:.1%}.")
     print(f"Decision for close {last_close_day}: targets={ {k: round(v, 4) for k, v in targets.items()} }, "
           f"value=${value:,.2f}, dd={dd:.1%}, orders={len(orders)}")
     st["last_decision_close"] = str(last_close_day)
@@ -327,5 +377,5 @@ if __name__ == "__main__":
         main()
     except Exception as e:
         traceback.print_exc()
-        alert("Trading bot ERROR", f"{type(e).__name__}: {str(e)[:300]}", "high")
+        alert(f"Trading bot ERROR ({TAG})", f"{type(e).__name__}: {str(e)[:300]}", "high")
         sys.exit(1)

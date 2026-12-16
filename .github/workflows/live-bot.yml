@@ -1,0 +1,35 @@
+name: Live trading bot (real money, off unless enabled)
+on:
+  schedule:
+    - cron: "41 14 * * 1-5"   # ~9:41 ET winter / 10:41 summer; exits at once unless config_live.json enabled=true
+    - cron: "17 17 * * 1-5"   # backup ~12:17 ET; idempotent
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (place no orders)"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency: live-bot
+jobs:
+  trade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q yfinance pandas numpy requests
+      - name: Run bot
+        env:
+          APCA_LIVE_API_KEY_ID: ${{ secrets.APCA_LIVE_API_KEY_ID }}
+          BOT_MODE: live
+          APCA_LIVE_API_SECRET_KEY: ${{ secrets.APCA_LIVE_API_SECRET_KEY }}
+        run: python3 bot/run_bot.py ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
+      - name: Save state and trade log
+        if: always()
+        run: |
+          git config user.name "live-bot"; git config user.email "live-bot@users.noreply.github.com"
+          git add bot/live 2>/dev/null || true
+          git diff --cached --quiet || { git commit -m "Live bot: state and log $(date -u +%F)"; git pull --rebase -q origin main; git push -q origin main; }

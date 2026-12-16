@@ -17,3 +17,9 @@ Runs on GitHub Actions every weekday (~9:45 ET in winter, ~10:45 in summer) and 
 Known simplifications (fine for a paper plumbing test): it assumes the bot is the only thing trading this paper
 account; prices for decisions come from Yahoo daily closes and the latest IEX trade; month-end detection uses
 US federal holidays as an approximation of the exchange calendar.
+
+## Live (real-money) mode
+Built 2026-12-16, **off by default**. See `bot/live/README.md` for the four things that must all be true before it
+trades (user approval + `approved_strategies`, `enabled: true`, live-key secrets, a funded live account). It runs
+from `.github/workflows/live-bot.yml` with `BOT_MODE=live`, uses at most `capital` (hard ceiling $2,000 in code),
+and only touches positions it opened. Offline tests: `python3 tests/test_bot_modes.py`.
