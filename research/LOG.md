@@ -421,3 +421,31 @@
   under a new HIGHER-RISK tier** (PROTOCOL, 2026-12-16): `strategies/frozen/sso_trend200_v1/`. 3× was excluded because
   of its −58% drawdown. The user approved paper trading; the bot was switched (config `sso_trend200_v1`, 50% halt).
   SPY is below its 200-day average today, so the bot sells the IEF and holds cash until SPY recovers above it.
+
+## 2026-12-16 (d, e, f): first 3-in-parallel run — ETF momentum rotation, 2× S&P risk-off asset, Dow stock momentum
+Each hypothesis was tested by its own subagent with the standard discipline (Yahoo adjusted daily, next-open or
+one-day-late fills, 60/20/20, parameters chosen on train only). Reports are in `research/runs/results/2026_12_16{d,e,f}_*.md`.
+
+| (return / Sharpe / max DD) | Chosen | Validation | Test | Test 2× costs | SPY B&H test | Verdict |
+|---|---|---|---|---|---|---|
+| **H23** momentum rotation, 20 sector/country/bond/gold ETFs, top N monthly (2005 →) | 6-mo lookback, top 2, no abs. filter | −6.3% / 0.02 (fail) | +30.3% / 0.44 / −28.8% (221 trades) | +29.4% / 0.43 | +101.8% / 1.11 / −18.8% | **REJECTED** |
+| **H24** 2× S&P 200d trend, risk-off in IEF/TLT/GLD instead of T-bills (2004 →; 1993–2004 with stand-ins as older data) | IEF | CAGR 12.1% / 0.56 (pass) | CAGR 9.5% / 0.50 / −28% | 8.9% / 0.48 | CAGR 15.8% / 0.97 / −19% | **REJECTED** |
+| **H25** Dow-30 (2005 list) stock momentum 12-1, top N, SPY 10-mo filter (2005 →) | top 8, filter on | +16.5% / 0.29 (fail) | +32.3% / 0.49 / −19.1% (112 trades) | +29.9% / 0.47 | +86.3% / 0.94 / −18.8% | **REJECTED** |
+
+- H23: it only protects in crashes (2008 +0.3%, 2022 +0.4%) and has trailed SPY in almost every year since 2009. The 12-month
+  and absolute-filter variants were worse on train.
+- H24: IEF did worse than T-bills in the test because stocks and bonds fell together in 2022 (−41% vs −33%). GLD looked best
+  in the test (CAGR 18.1%, Sharpe 0.79) but lost on train, so it is not adopted (choosing it now would be after seeing the
+  test). If tried, it must be a pre-registered new hypothesis.
+- H25: 29 usable names (old GM has no data, so its 2009 bankruptcy is missing, which flatters the result). Five spin-off days
+  were repaired. All six grid combos failed validation. The edge was concentrated in 2005–2017.
+- **Side finding on the FROZEN higher-risk strategy `sso_trend200_v1`:** on H24's 2004 → split (test 2022-07 →), its own
+  T-bill version earned CAGR 10.4% vs SPY 15.8%, which would **fail** tier rule 2 on that window, although it passed on the
+  1993 → split it was frozen on. Its edge over SPY depends on the window. The frozen folder stays unchanged;
+  CANDIDATES.md now carries this caveat. The user should weigh it before any real-money decision.
+
+### Recommendations / next steps
+- Research (next run, 3 in parallel): (1) stock momentum on a broader point-in-time universe (S&P 100 as of 2005, same
+  bias guards); (2) a pre-registered GLD risk-off version of the 2× trend, tested on a fresh split with the 1993–2004
+  stand-in data as the older check; (3) the 52-week-high effect on the 20-ETF universe.
+- User: nothing needed. No new candidate; the paper bot is unchanged (2× S&P trend, in cash).

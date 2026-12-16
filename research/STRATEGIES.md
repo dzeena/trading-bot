@@ -54,3 +54,6 @@ Accounts under $25,000 get at most 3 day trades per 5 business days, so every in
 - Swing: a mostly-cash combo of WATCH ideas (pre-holiday + RSI(2) SPY + overnight gap-down fade).
 - Swing: FOMC-day drift, index-rebalance effects.
 | 2× / 3× S&P 500 or Nasdaq-100 with 200-day trend filter (simulated leverage) | SPY, QQQ daily, 1993 → | 2× S&P: +16.8%/yr test (SPY +15.5%) but Sharpe 0.75 vs 0.93, −42% max drop; 3×: −57% | 👀 higher-risk only | 2026-12-16 | `runs/2026_12_16_leveraged_trend.py` |
+| Momentum rotation across 20 sector/country/bond/gold ETFs (top 2 by 6-month return, monthly) | 20 ETFs daily, 2005 → | +30% test vs SPY +102%; failed validation | ❌ | 2026-12-16 | `runs/2026_12_16d_etf_momentum_rotation.py` |
+| 2× S&P 200d trend with bonds/gold instead of cash when out | SPY, IEF/TLT/GLD daily | IEF chosen: CAGR 9.5% test vs SPY 15.8%; worse than the T-bill version | ❌ | 2026-12-16 | `runs/2026_12_16e_lev_trend_riskoff.py` |
+| Stock momentum, Dow 30 as of 2005 (top 8 by 12-1, SPY trend filter) | 29 stocks daily, 2005 → | +32% test vs SPY +86%; failed validation | ❌ | 2026-12-16 | `runs/2026_12_16f_dow_stock_momentum.py` |
