@@ -449,3 +449,33 @@ one-day-late fills, 60/20/20, parameters chosen on train only). Reports are in `
   bias guards); (2) a pre-registered GLD risk-off version of the 2× trend, tested on a fresh split with the 1993–2004
   stand-in data as the older check; (3) the 52-week-high effect on the 20-ETF universe.
 - User: nothing needed. No new candidate; the paper bot is unchanged (2× S&P trend, in cash).
+
+## 2026-12-17 (a, b, c): S&P 100 stock momentum, 2× S&P trend with gold risk-off, 52-week-high ETF ranking
+Three hypotheses tested in parallel by subagents. Reports are in `research/runs/results/2026_12_17{a,b,c}_*.md`.
+
+| (return / Sharpe / max DD) | Chosen | Validation | Test | Test 2× costs | SPY B&H test | Verdict |
+|---|---|---|---|---|---|---|
+| **H26** stock momentum 12-1, S&P 100 as of 2005 (68 usable names), top N, SPY 10-mo filter | top 20, filter on | +9.3% / 0.21 (fail; all 6 combos ≤ 0.38) | +29.3% / 0.51 / −12.4% (266 trades) | +27.1% / 0.48 | +92.3% / 0.98 / −18.8% | **REJECTED** |
+| **H27** 2× S&P 200d trend, risk-off = GLD (pre-registered, no tuning) | — | Sharpe 0.58 (pass) | CAGR +18.4% / 0.80 / −27% (window already seen) | +17.8% | CAGR +16.9% / 1.03 / −19% | **WATCH** |
+| **H28** 52-week-high ranking, 20 ETFs, top 3 monthly | monthly, top 3, no filter | +26.1% / 0.46 (fail) | +61.4% / 0.90 / −15.4% (109 trades) | +59.0% / 0.88 | +104.4% / 1.13 / −18.8% | **REJECTED** |
+
+- H26: the member list was reconstructed from memory (sec.gov and web.archive.org are blocked here), and 33 of the 101
+  names have no usable Yahoo data, including the GM, Lehman, Kodak and RadioShack bankruptcies. Both biases flatter it,
+  and it still fails. Like H25 (Dow 30), simple 12-1 momentum among mega-caps hasn't beaten SPY since about 2010.
+  **Large-cap stock momentum family: exhausted.**
+- H27: the only clean, never-seen gold data is 2000-09 → 2004-11, where it made CAGR +11.3% / Sharpe 0.65 / −17% vs the
+  T-bill version's +8.7% / 0.61 / −14% vs SPY's −4.4% (one bear market, during a gold bull run). Its advantage on
+  2022 → 2026 is on a window already looked at when GLD was picked, so it is not untouched-test evidence. The margin
+  over SPY there (+1.5 pt/yr) is close to the simulation's known optimism (~0.7 pt/yr). It is **not frozen**. It
+  becomes eligible for the higher-risk tier only after ~6–12 months of genuinely new data, tracked forward from today.
+- H28: defensive (2008 −2.2% vs −36.8%) but lags in bull markets. In the test even equal-weighting all 20 ETFs beat it.
+
+### Recommendations / next steps
+- Research (next run, 3 in parallel), moving to return sources not yet touched:
+  (1) **volatility risk premium**: hold the inverse-VIX ETF (SVXY) only when VIX futures are in contango (VIX < VIX3M),
+  higher-risk tier, with Feb-2018 and 2020 stress tests; (2) **pairs / relative value**: IWM vs SPY and XLK vs QQQ
+  ratio mean reversion (long-only side); (3) **post-earnings drift** on large caps, if an earnings-surprise history is
+  obtainable (Alpha Vantage), otherwise skipped.
+- Forward-tracking: start a paper-only log of H27 (gold version) next to the frozen T-bill version, so it builds new
+  out-of-sample evidence. That's a cheap addition to the weekly recap, with no bot change.
+- User: nothing needed.
