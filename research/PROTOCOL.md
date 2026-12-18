@@ -22,10 +22,19 @@ Goal: find strategies with a REAL, durable edge, not the best-looking backtest.
 - Portfolios of 2–3 uncorrelated qualifying strategies are welcome (diversification).
 
 ## Each run
-1. `git pull`. Read this file, `research/LOG.md` (latest entries) and `research/CANDIDATES.md`.
-2. Pick **3** NEW hypotheses not already in the log and test them **in parallel with 3 subagents** (one each) to
+1. `git pull`. Read this file, `research/LOG.md` (latest entries), `research/CANDIDATES.md` and `research/QUEUE.md`.
+   **Find new ideas (about 10 minutes, every run):** web-search for well-documented short-term strategies that fit
+   the user's goals (academic papers, SSRN/NBER summaries, reputable practitioner research such as AQR, Alpha
+   Architect, Quantpedia). Add 1–2 that are new (not in LOG, STRATEGIES or QUEUE, and not an exhausted family) to
+   `research/QUEUE.md` with their source, in the rank that fits. Prefer evidence from several studies or periods
+   over a single backtest.
+2. Take the top **3** untested ideas from `research/QUEUE.md` (skip one only if its data is unavailable; say why
+   in the LOG), and when done move them to its "Done" section with verdict and LOG date. Test them **in parallel with 3 subagents** (one each) to
    maximise throughput (user's goal 2026-12-16: land on a strategy as fast as possible; runs stay daily).
-   **Search priority (2026-12-16), widest first:**
+   **Search priority (guides what goes into the queue; updated 2026-12-18):** momentum/rotation and the 2× trend
+   variants below were tested 2026-12-16/17 (see LOG); favour the queue's new families: volatility premium,
+   pairs/relative value, earnings and other event effects in large caps, bond-market calendar effects.
+   Original priority (2026-12-16), widest first:
    - **Cross-sectional momentum / rotation across many assets**: rank ~20 sector + country + bond/gold ETFs by
      12-month (skip last month) or 6-month return; hold the top 2–3, rebalance monthly; with/without an absolute
      trend filter. Also dual momentum variants across many ETFs.
@@ -37,7 +46,8 @@ Goal: find strategies with a REAL, durable edge, not the best-looking backtest.
      200-day average; combine with a second uncorrelated trend market.
    - Intraday ideas only if new and well documented (10 have failed; see LOG 2026-12-15).
    - Families already exhausted (do not retest variants): index-ETF dip buying (RSI(2), IBS, gap fade, Turnaround
-     Tuesday), calendar effects, FOMC/news-day intraday, leveraged multi-asset/vol-managed variants.
+     Tuesday), calendar effects, FOMC/news-day intraday, leveraged multi-asset/vol-managed variants,
+     cross-sectional momentum (ETF rotation, large-cap 12-1 momentum, 52-week-high ranking).
    - Prefer well-documented effects with academic or practitioner evidence, and ideas likely to be uncorrelated
      with the S&P 500.
 3. Test each with the SAME discipline:
