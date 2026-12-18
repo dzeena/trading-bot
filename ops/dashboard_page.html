@@ -1,0 +1,340 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.tb { display: flex; flex-direction: column; gap: var(--cds-gap-xl); max-width: 980px; margin: 0 auto; font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.tb h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.tb h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
+.tb-lede { margin: var(--cds-gap-xs) 0 0; color: var(--color-fg-muted); line-height: 1.5; }
+.tb-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.tb-muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.tb-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); }
+.tb-tile .tb-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: var(--cds-gap-xs) 0; overflow-wrap: anywhere; }
+.tb-good { color: var(--color-ok); } .tb-bad { color: var(--color-bad); } .tb-warn { color: var(--color-warn); }
+.tb-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--cds-gap-sm); }
+.tb-list li { display: flex; gap: var(--cds-gap-sm); align-items: flex-start; line-height: 1.45; }
+.tb-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; }
+.tb-dot.ok { background: var(--color-ok); } .tb-dot.bad { background: var(--color-bad); } .tb-dot.warn { background: var(--color-warn); }
+.tb-row-main { flex: 1; min-width: 0; }
+.tb-row-main a { color: inherit; }
+.tb-needs.tb-has { border-color: var(--color-warn); }
+.tb-chart { position: relative; min-height: 220px; }
+.tb-chart svg { display: block; width: 100%; }
+.tb-chart .axis text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.tb-chart .axis path, .tb-chart .axis line { stroke: var(--cds-chart-axis); }
+.tb-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; }
+.tb-tablewrap { overflow-x: auto; }
+.tb table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); }
+.tb th { text-align: left; color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); padding: var(--cds-pad-xs) var(--cds-pad-sm) var(--cds-pad-xs) 0; border-bottom: 1px solid var(--color-border-line); }
+.tb td { padding: var(--cds-pad-xs) var(--cds-pad-sm) var(--cds-pad-xs) 0; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.tb td.num, .tb th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tb-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--color-border-line); white-space: nowrap; }
+.tb-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--cds-gap-md); }
+.tb-counts { display: flex; gap: var(--cds-gap-lg); flex-wrap: wrap; margin-bottom: var(--cds-gap-md); }
+.tb-counts div { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.tb-counts b { display: block; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-heading); color: var(--color-fg); font-variant-numeric: tabular-nums; }
+.tb details summary { cursor: pointer; color: var(--color-fg-muted); }
+</style>
+
+<div class="tb">
+  <header id="top">
+    <h1>Trading bot</h1>
+    <p class="tb-lede" id="takeaway">The practice bot holds <b data-draw="t-holding" data-source="account" data-field="holding" data-row="0">—</b>. SPY is <b data-draw="t-gap" data-source="account" data-field="spy_vs_sma_pct" data-row="0">—</b> <span data-draw="t-side">—</span> its 200-day average, so the strategy wants <b data-draw="t-wants" data-source="account" data-field="strategy_wants" data-row="0">—</b>. <span data-draw="t-needs">—</span></p>
+  </header>
+
+  <section class="tb-card tb-needs" id="needs" data-embeddable>
+    <h2>Needs you</h2>
+    <ul class="tb-list" data-draw="needs" data-source="needs"></ul>
+  </section>
+
+  <section id="account" data-embeddable>
+    <h2>Practice account (paper money)</h2>
+    <div class="tb-tiles">
+      <div class="tb-card tb-tile" id="tile-value">
+        <div class="tb-muted">Bot value</div>
+        <div class="tb-big" data-draw="value" data-source="account" data-field="value" data-row="0">—</div>
+        <div class="tb-muted">Started with <span data-draw="start" data-source="account" data-field="start_value" data-row="0">—</span> on <span data-draw="start-date">—</span></div>
+      </div>
+      <div class="tb-card tb-tile" id="tile-return">
+        <div class="tb-muted">Return since start</div>
+        <div class="tb-big" data-draw="ret" data-source="account" data-field="return_pct" data-row="0">—</div>
+        <div class="tb-muted">SPY over the same days: <span data-draw="spyret" data-source="account" data-field="spy_return_pct" data-row="0">—</span></div>
+      </div>
+      <div class="tb-card tb-tile" id="tile-holding">
+        <div class="tb-muted">Holding now</div>
+        <div class="tb-big" data-draw="holding" data-source="account" data-field="holding" data-row="0">—</div>
+        <div class="tb-muted">Strategy: <span data-draw="strategy" data-source="account" data-field="strategy" data-row="0">—</span></div>
+      </div>
+      <div class="tb-card tb-tile" id="tile-trigger">
+        <div class="tb-muted">SPY vs its 200-day average</div>
+        <div class="tb-big" data-draw="gap" data-source="account" data-field="spy_vs_sma_pct" data-row="0">—</div>
+        <div class="tb-muted">SPY <span data-draw="spy" data-source="account" data-field="spy_close" data-row="0">—</span> · average <span data-draw="sma" data-source="account" data-field="spy_sma200" data-row="0">—</span>. Above the average = hold SSO; below = cash.</div>
+      </div>
+    </div>
+    <div class="tb-card" id="chart-equity" data-embeddable style="margin-top: var(--cds-gap-md)">
+      <h2>Bot value vs the same $500 in SPY</h2>
+      <div class="tb-chart" data-draw="equity" data-source="equity"></div>
+      <p class="tb-muted" style="margin:var(--cds-gap-xs) 0 0">Daily closes. Trades are valued at the prices the bot booked.</p>
+    </div>
+  </section>
+
+  <section class="tb-card" id="status" data-embeddable>
+    <h2>System status</h2>
+    <ul class="tb-list" data-draw="jobs" data-source="jobs"></ul>
+  </section>
+
+  <section class="tb-card" id="strategies" data-embeddable>
+    <h2>Strategies that passed testing</h2>
+    <p class="tb-muted" style="margin-top:0">Results on the untouched test period. Only one is approved for practice trading; none for real money.</p>
+    <div class="tb-tablewrap">
+      <table data-source="strategies" data-row-key="strategy">
+        <thead><tr><th data-field="strategy">Strategy</th><th data-field="label">Status</th><th class="num" data-field="test_return">Test return</th><th class="num" data-field="sharpe">Sharpe</th><th class="num" data-field="max_drawdown">Max drop</th></tr></thead>
+        <tbody data-draw="strategies"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="research" data-embeddable>
+    <h2>Research</h2>
+    <div class="tb-two">
+      <div class="tb-card" id="queue">
+        <h2>Testing next</h2>
+        <ol class="tb-list" data-draw="queue" data-source="queue"></ol>
+      </div>
+      <div class="tb-card" id="tested">
+        <h2>Tested so far</h2>
+        <div class="tb-counts">
+          <div><b data-draw="n-total" data-source="tested_counts" data-field="total" data-row="0">—</b>tested</div>
+          <div><b data-draw="n-rej" data-source="tested_counts" data-field="rejected" data-row="0">—</b>rejected</div>
+          <div><b data-draw="n-watch" data-source="tested_counts" data-field="watch" data-row="0">—</b>watch</div>
+          <div><b data-draw="n-prac" data-source="tested_counts" data-field="practice" data-row="0">—</b>frozen</div>
+        </div>
+        <div class="tb-tablewrap">
+          <table data-source="tested" data-row-key="strategy">
+            <thead><tr><th data-field="tested">Date</th><th data-field="strategy">Idea</th><th data-field="verdict">Verdict</th></tr></thead>
+            <tbody data-draw="tested"></tbody>
+          </table>
+        </div>
+        <p class="tb-muted" style="margin-bottom:0">Most recent 8 shown. "Watch" works but isn't good enough to trade.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tb-card" id="recs" data-embeddable>
+    <h2>Latest recommendations</h2>
+    <ul class="tb-list" data-draw="recs" data-source="recs"></ul>
+  </section>
+
+  <section class="tb-card" id="checklist" data-embeddable>
+    <h2>Before any real money</h2>
+    <p class="tb-muted" style="margin-top:0"><span data-draw="ck-done" data-source="checklist_done" data-field="done" data-row="0">—</span> of <span data-draw="ck-total" data-source="checklist_done" data-field="total" data-row="0">—</span> steps done. A proposed bar; real money also needs your explicit go-ahead.</p>
+    <ul class="tb-list" data-draw="checklist" data-source="checklist"></ul>
+  </section>
+
+  <section class="tb-card" id="trades" data-embeddable>
+    <h2>Practice trades</h2>
+    <div class="tb-tablewrap">
+      <table data-source="trades" data-row-key="date,symbol">
+        <thead><tr><th data-field="date">Date</th><th data-field="action">Side</th><th data-field="symbol">Symbol</th><th class="num" data-field="amount">Amount</th><th data-field="strategy">Strategy</th></tr></thead>
+        <tbody data-draw="trades"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details id="notes">
+    <summary>How this page works</summary>
+    <p class="tb-muted">Everything comes from the trading-bot repo on GitHub, GitHub's run history and Yahoo closing prices, rebuilt by a scheduled job every evening. Sharpe is return per unit of risk (higher is better; SPY is about 0.9–1.0 in the test period). Max drop is the worst fall from a high. Paper money only: the practice account uses no real money.</p>
+  </details>
+</div>
+
+<script>
+window.tb = {
+  usd: d3.format('$,.2f'),
+  pct: (v) => (v > 0 ? '+' : '') + d3.format('.2f')(v) + '%',
+  date: (s) => { if (!s) return '—'; const d = new Date(s.length <= 10 ? s + 'T12:00:00Z' : s); return d3.utcFormat(s.length <= 10 ? '%b %-d' : '%b %-d, %H:%M UTC')(d); },
+  ok: (id) => dash.data(id).status === 'ok' && Array.isArray(dash.data(id).data),
+  row: (id) => (tb.ok(id) ? dash.data(id).data[0] : null),
+  fail: (el, id, what) => { const s = dash.data(id).status; if (s === 'error') { el.textContent = 'Could not load ' + what + '.'; } else { el.textContent = '—'; } },
+  safeLink: (u) => (typeof u === 'string' && /^https?:\/\//.test(u) ? u : null),
+};
+
+dash.calc('tested_counts', {
+  title: 'Tested ideas by verdict',
+  description: 'Counts of every tested strategy in the research index, by verdict.',
+  inputs: ['tested'],
+  fn: (tested) => [{
+    total: tested.length,
+    rejected: tested.filter((r) => r.verdict === 'Rejected').length,
+    watch: tested.filter((r) => r.verdict === 'Watch').length,
+    practice: tested.filter((r) => r.verdict === 'Practice' || r.verdict === 'Passed').length,
+  }],
+});
+dash.calc('checklist_done', {
+  title: 'Real-money checklist progress',
+  description: 'How many checklist steps are done, out of all steps.',
+  inputs: ['checklist'],
+  fn: (checklist) => [{ done: checklist.filter((r) => r.done === true).length, total: checklist.length }],
+});
+
+// ---------- one-value drawings
+function field(name, id, key, fmt, cls) {
+  dash.draw(name, (el) => {
+    const r = tb.row(id);
+    if (!r || r[key] == null) { el.textContent = '—'; return; }
+    el.textContent = fmt ? fmt(r[key], r) : String(r[key]);
+    if (cls) el.className = cls(r[key], r) || '';
+    el.classList.remove('dash-skeleton');
+  });
+}
+field('t-holding', 'account', 'holding', (v) => v.toLowerCase() === 'cash' ? 'cash' : v);
+field('t-gap', 'account', 'spy_vs_sma_pct', (v) => d3.format('.2f')(Math.abs(v)) + '%');
+field('t-side', 'account', 'spy_vs_sma_pct', (v) => v >= 0 ? 'above' : 'below');
+field('t-wants', 'account', 'strategy_wants', (v) => v.toLowerCase() === 'cash' ? 'cash' : v);
+dash.draw('t-needs', (el) => {
+  if (!tb.ok('needs')) { el.textContent = ''; return; }
+  const n = dash.data('needs').data.length;
+  el.textContent = n === 0 ? 'Nothing needs you right now.' : (n === 1 ? 'One item needs you.' : n + ' items need you.');
+});
+field('value', 'account', 'value', tb.usd);
+field('start', 'account', 'start_value', d3.format('$,.0f'));
+field('start-date', 'account', 'start_date', tb.date);
+field('ret', 'account', 'return_pct', tb.pct, (v, r) => v >= (r.spy_return_pct ?? 0) ? 'tb-big tb-good' : 'tb-big tb-bad');
+field('spyret', 'account', 'spy_return_pct', tb.pct);
+field('holding', 'account', 'holding');
+field('strategy', 'account', 'strategy');
+field('gap', 'account', 'spy_vs_sma_pct', tb.pct, (v) => 'tb-big ' + (v >= 0 ? 'tb-good' : 'tb-warn'));
+field('spy', 'account', 'spy_close', tb.usd);
+field('sma', 'account', 'spy_sma200', tb.usd);
+field('n-total', 'tested_counts', 'total');
+field('n-rej', 'tested_counts', 'rejected');
+field('n-watch', 'tested_counts', 'watch');
+field('n-prac', 'tested_counts', 'practice');
+field('ck-done', 'checklist_done', 'done');
+field('ck-total', 'checklist_done', 'total');
+
+// ---------- lists
+function li(dotCls, main, sub, link, rowIdx, id, fieldName) {
+  const item = document.createElement('li');
+  if (dotCls) { const d = document.createElement('span'); d.className = 'tb-dot ' + dotCls; item.append(d); }
+  const box = document.createElement('div'); box.className = 'tb-row-main';
+  const m = document.createElement(link ? 'a' : 'div');
+  if (link) { m.href = link; m.target = '_blank'; m.rel = 'noopener'; }
+  m.textContent = main;
+  if (id) { m.dataset.source = id; m.dataset.field = fieldName; m.dataset.row = String(rowIdx); }
+  box.append(m);
+  if (sub) { const s = document.createElement('div'); s.className = 'tb-muted'; s.textContent = sub; box.append(s); }
+  item.append(box);
+  return item;
+}
+
+dash.draw('needs', (el) => {
+  const card = el.closest('.tb-needs');
+  if (!tb.ok('needs')) { el.replaceChildren(); const x = document.createElement('li'); tb.fail(x, 'needs', 'this list'); el.append(x); return; }
+  const rows = dash.data('needs').data;
+  if (card) card.classList.toggle('tb-has', rows.length > 0);
+  if (!rows.length) { el.replaceChildren(li('ok', 'Nothing needs you right now.', 'Approvals, failed runs and questions from the research will show here.')); return; }
+  el.replaceChildren(...rows.map((r, i) => li('warn', r.item, r.detail, tb.safeLink(r.link), i, 'needs', 'item')));
+});
+
+dash.draw('jobs', (el) => {
+  if (!tb.ok('jobs')) { el.replaceChildren(); const x = document.createElement('li'); tb.fail(x, 'jobs', 'run status'); el.append(x); return; }
+  el.replaceChildren(...dash.data('jobs').data.map((r, i) => {
+    const okRun = r.result === 'OK';
+    const dot = okRun ? 'ok' : (r.result === 'Not run yet' ? 'warn' : 'bad');
+    return li(dot, r.job + (okRun ? '' : ' — ' + r.result), 'Last run ' + tb.date(r.last_run) + ' · ' + r.schedule, tb.safeLink(r.link), i, 'jobs', 'job');
+  }));
+});
+
+dash.draw('queue', (el) => {
+  if (!tb.ok('queue')) { el.replaceChildren(); const x = document.createElement('li'); tb.fail(x, 'queue', 'the research list'); el.append(x); return; }
+  const rows = dash.data('queue').data.slice(0, 5);
+  if (!rows.length) { el.replaceChildren(li(null, 'The list is empty; the next research run adds ideas.')); return; }
+  el.replaceChildren(...rows.map((r, i) => li(null, r.rank + '. ' + r.idea, [r.market, r.hold, r.tier === 'HIGHER-RISK' ? 'higher risk' : null].filter(Boolean).join(' · '), null, i, 'queue', 'idea')));
+});
+
+dash.draw('recs', (el) => {
+  if (!tb.ok('recs')) { el.replaceChildren(); const x = document.createElement('li'); tb.fail(x, 'recs', 'recommendations'); el.append(x); return; }
+  el.replaceChildren(...dash.data('recs').data.map((r, i) => li(null, r.text, r.source + ' · ' + tb.date(r.date), null, i, 'recs', 'text')));
+});
+
+dash.draw('checklist', (el) => {
+  if (!tb.ok('checklist')) { el.replaceChildren(); const x = document.createElement('li'); tb.fail(x, 'checklist', 'the checklist'); el.append(x); return; }
+  el.replaceChildren(...dash.data('checklist').data.map((r, i) => li(r.done ? 'ok' : 'warn', (r.done ? 'Done: ' : 'Not yet: ') + r.step, r.detail, null, i, 'checklist', 'step')));
+});
+
+// ---------- tables
+function tbody(el, id, cols, limit) {
+  if (!tb.ok(id)) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = cols.length; tb.fail(td, id, 'this table'); tr.append(td); el.replaceChildren(tr); return; }
+  const rows = dash.data(id).data.slice(0, limit || 1e9);
+  if (!rows.length) { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = cols.length; td.textContent = 'None yet.'; tr.append(td); el.replaceChildren(tr); return; }
+  el.replaceChildren(...rows.map((r) => {
+    const tr = document.createElement('tr');
+    for (const c of cols) {
+      const td = document.createElement('td');
+      if (c.num) td.className = 'num';
+      const v = c.fmt ? c.fmt(r[c.key], r) : (r[c.key] ?? '—');
+      if (c.pill) { const s = document.createElement('span'); s.className = 'tb-pill ' + (c.pill(r[c.key]) || ''); s.textContent = v; td.append(s); }
+      else td.textContent = v;
+      tr.append(td);
+    }
+    return tr;
+  }));
+}
+const labelCls = (v) => ({ 'Practice trading': 'tb-good', 'Approved': 'tb-good', 'Watch': 'tb-warn', 'Not eligible': 'tb-bad' }[v]);
+dash.draw('strategies', (el) => tbody(el, 'strategies', [
+  { key: 'strategy' }, { key: 'label', pill: labelCls }, { key: 'test_return', num: true }, { key: 'sharpe', num: true }, { key: 'max_drawdown', num: true },
+]));
+const verdictCls = (v) => ({ Rejected: 'tb-bad', Watch: 'tb-warn', Practice: 'tb-good', Passed: 'tb-good' }[v]);
+dash.draw('tested', (el) => tbody(el, 'tested', [
+  { key: 'tested', fmt: (v) => tb.date(v) }, { key: 'strategy' }, { key: 'verdict', pill: verdictCls },
+], 8));
+dash.draw('trades', (el) => tbody(el, 'trades', [
+  { key: 'date', fmt: (v) => tb.date(v) }, { key: 'action' }, { key: 'symbol' }, { key: 'amount', num: true, fmt: (v) => tb.usd(v) }, { key: 'strategy' },
+]));
+
+// ---------- equity chart
+dash.draw('equity', (el) => {
+  const res = dash.data('equity');
+  if (res.status !== 'ok' || !Array.isArray(res.data) || !res.data.length) { el.replaceChildren(); if (res.status === 'error') el.textContent = 'Could not load the value history.'; else el.textContent = '—'; return; }
+  const rows = res.data.map((r) => ({ d: new Date(r.date + 'T12:00:00Z'), bot: +r.bot, spy: +r.spy }));
+  const W = el.clientWidth || 600, H = 220;
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Line chart of the practice bot value and the same $500 in SPY, by day');
+  const series = [{ key: 'bot', name: 'Bot', color: dash.colors[0] }, { key: 'spy', name: 'SPY', color: dash.colors[1] }];
+  const vals = rows.flatMap((r) => [r.bot, r.spy]);
+  const y = d3.scaleLinear().domain(d3.extent(vals)).nice(4);
+  const fmtY = d3.format('$,.0f');
+  const probe = svg.append('g').attr('class', 'axis');
+  el.replaceChildren(svg.node());
+  const tickW = d3.max(y.ticks(4).map((t) => { const tx = probe.append('text').text(fmtY(t)); const w = tx.node().getComputedTextLength(); tx.remove(); return w; })) || 40;
+  const endW = d3.max(series.map((s) => { const tx = probe.append('text').text(s.name); const w = tx.node().getComputedTextLength(); tx.remove(); return w; })) || 30;
+  probe.remove();
+  const m = { t: 10, r: endW + 14, b: 26, l: tickW + 10 };
+  const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r.d)).range([m.l, W - m.r]);
+  y.range([H - m.b, m.t]);
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`)
+    .call(d3.axisBottom(x).ticks(Math.max(2, Math.min(rows.length, Math.floor((W - m.l - m.r) / 80)))).tickFormat(d3.utcFormat('%b %-d')));
+  svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(fmtY))
+    .call((g) => g.selectAll('.tick line').clone().attr('x2', W - m.l - m.r).style('stroke', 'var(--cds-chart-grid)'));
+  for (const s of series) {
+    svg.append('path').datum(rows).attr('fill', 'none').style('stroke', s.color).attr('stroke-width', 2)
+      .attr('d', d3.line().x((r) => x(r.d)).y((r) => y(r[s.key])));
+    const last = rows[rows.length - 1];
+    svg.append('text').attr('x', W - m.r + 6).attr('y', y(last[s.key])).attr('dy', s.key === 'bot' && last.bot < last.spy ? '0.9em' : (s.key === 'spy' && last.spy <= last.bot ? '0.9em' : '-0.2em'))
+      .style('fill', s.color).style('font-size', 'var(--cds-font-size-caption)').text(s.name);
+  }
+  const tip = document.createElement('div'); tip.className = 'tb-tip'; tip.hidden = true; el.append(tip);
+  const dotG = svg.append('g');
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent')
+    .on('pointermove', (ev) => {
+      const [px] = d3.pointer(ev);
+      const i = d3.bisectCenter(rows.map((r) => +r.d), +x.invert(px));
+      const r = rows[i]; if (!r) return;
+      dotG.selectAll('circle').data(series).join('circle').attr('r', 3.5).attr('cx', x(r.d)).attr('cy', (s) => y(r[s.key])).style('fill', (s) => s.color);
+      tip.hidden = false;
+      tip.textContent = d3.utcFormat('%b %-d')(r.d) + ' · Bot ' + tb.usd(r.bot) + ' · SPY ' + tb.usd(r.spy);
+      const left = Math.min(Math.max(0, x(r.d) * el.clientWidth / W - tip.offsetWidth / 2), el.clientWidth - tip.offsetWidth);
+      tip.style.left = left + 'px'; tip.style.top = '0px';
+    })
+    .on('pointerleave', () => { tip.hidden = true; dotG.selectAll('circle').remove(); });
+});
+</script>

@@ -3,3 +3,6 @@ __pycache__/
 .env
 data/
 *.parquet
+
+# dashboard data (built nightly, uploaded to the dashboard)
+ops/dashboard/
