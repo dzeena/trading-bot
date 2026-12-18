@@ -63,7 +63,13 @@ Goal: find strategies with a REAL, durable edge, not the best-looking backtest.
 5. Update `research/CANDIDATES.md` only for strategies that passed validation AND test.
    Also add every tested strategy (any verdict) to `research/STRATEGIES.md` under its holding-period section:
    Day trading (same day), Short-term swing (overnight to ~10 days) or Long term (weeks+).
-6. FREEZE any strategy that newly qualifies as a CANDIDATE (see "Freezing" below).
+6. FREEZE any strategy that newly qualifies as a CANDIDATE (see "Freezing" below), but only after an
+   **independent review** passes: run the `strategy-reviewer` subagent (`.claude/agents/strategy-reviewer.md`; if
+   that agent type is not available, start a general-purpose subagent with that file's text as its instructions)
+   with the strategy name, script, results report and LOG entry. It writes `research/reviews/<date>_<name>.md`.
+   PASS -> freeze, and link the review in the LOG and CANDIDATES. FAIL -> do not freeze; log the verdict as
+   WATCH or REJECTED with the reviewer's main findings. Never rerun the review until it passes: a fix is a new
+   hypothesis. Send the NEW CANDIDATE ntfy alert only after a PASS.
 7. Commit with a clear message and push to main.
 8. End every LOG entry (and every weekly recap) with **Recommendations / next steps** (user's standing request,
    2026-12-10): say what you will do next, and separately anything the user must decide or do. Do the research-side
@@ -107,7 +113,7 @@ the strict bar above can still be frozen as **HIGHER-RISK** if ALL of these hold
 4. Fills are realistic (rule 6 above).
 Higher-risk strategies are labelled HIGHER-RISK everywhere. They need the user's approval for paper and for real
 money, and real money is capped at an amount the user accepts could halve.
-To freeze it:
+To freeze it (only after the independent review in "Each run" step 6 returned PASS):
 - Create `strategies/frozen/<name>_v<N>/` containing: `strategy.py` (self-contained rules and
   exact parameters, no imports from research code that may change), `SPEC.md` (plain-English rules,
   markets, timeframe, session times, stop/target logic, data used, all backtest/validation/test

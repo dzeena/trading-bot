@@ -1,0 +1,30 @@
+name: Practice bot health check (read-only)
+on:
+  schedule:
+    - cron: "29 19 * * 1-5"   # ~2:29 PM ET winter / 3:29 summer: after the bot's 14:37 and 17:13 UTC runs
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (print, send no alert)"
+        type: boolean
+        default: true
+permissions:
+  contents: read
+  actions: read
+concurrency: health-check
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q yfinance pandas numpy requests
+      - name: Check
+        env:
+          APCA_API_KEY_ID: ${{ secrets.APCA_API_KEY_ID }}
+          APCA_API_SECRET_KEY: ${{ secrets.APCA_API_SECRET_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 bot/health_check.py ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}

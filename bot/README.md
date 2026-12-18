@@ -23,3 +23,10 @@ Built 2026-12-16, **off by default**. See `bot/live/README.md` for the four thin
 trades (user approval + `approved_strategies`, `enabled: true`, live-key secrets, a funded live account). It runs
 from `.github/workflows/live-bot.yml` with `BOT_MODE=live`, uses at most `capital` (hard ceiling $2,000 in code),
 and only touches positions it opened. Offline tests: `python3 tests/test_bot_modes.py`.
+
+## Daily health check
+`bot/health_check.py` runs on GitHub Actions (`.github/workflows/health-check.yml`) weekdays at about 2:29 PM ET,
+after the bot's two runs. It is read-only and checks that the bot ran, acted on the last close, had no rejected or
+unfilled orders, that the paper account matches `bot/state.json`, and that it holds what the frozen strategy wants.
+Silent when all is well; any problem sends one high-priority ntfy alert and marks the run red.
+Manual run: Actions → "Practice bot health check" → Run workflow (dry run prints only).
