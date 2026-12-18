@@ -106,7 +106,7 @@
           <div><b data-draw="n-total" data-source="tested_counts" data-field="total" data-row="0">—</b>tested</div>
           <div><b data-draw="n-rej" data-source="tested_counts" data-field="rejected" data-row="0">—</b>rejected</div>
           <div><b data-draw="n-watch" data-source="tested_counts" data-field="watch" data-row="0">—</b>watch</div>
-          <div><b data-draw="n-prac" data-source="tested_counts" data-field="practice" data-row="0">—</b>frozen</div>
+          <div><b data-draw="n-prac" data-source="strategy_counts" data-field="practice" data-row="0">—</b>in practice trading</div>
         </div>
         <div class="tb-tablewrap">
           <table data-source="tested" data-row-key="strategy">
@@ -165,8 +165,13 @@ dash.calc('tested_counts', {
     total: tested.length,
     rejected: tested.filter((r) => r.verdict === 'Rejected').length,
     watch: tested.filter((r) => r.verdict === 'Watch').length,
-    practice: tested.filter((r) => r.verdict === 'Practice' || r.verdict === 'Passed').length,
   }],
+});
+dash.calc('strategy_counts', {
+  title: 'Strategies in practice trading',
+  description: 'How many strategies are currently approved for practice trading.',
+  inputs: ['strategies'],
+  fn: (strategies) => [{ practice: strategies.filter((r) => r.label === 'Practice trading').length }],
 });
 dash.calc('checklist_done', {
   title: 'Real-money checklist progress',
@@ -207,7 +212,7 @@ field('sma', 'account', 'spy_sma200', tb.usd);
 field('n-total', 'tested_counts', 'total');
 field('n-rej', 'tested_counts', 'rejected');
 field('n-watch', 'tested_counts', 'watch');
-field('n-prac', 'tested_counts', 'practice');
+field('n-prac', 'strategy_counts', 'practice');
 field('ck-done', 'checklist_done', 'done');
 field('ck-total', 'checklist_done', 'total');
 
