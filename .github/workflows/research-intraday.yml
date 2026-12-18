@@ -21,12 +21,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - run: pip install -q pandas numpy requests
       - name: Restore cached 1-minute data
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: data
           key: bars1m-${{ github.run_id }}
@@ -40,7 +40,7 @@ jobs:
         run: mkdir -p data && python3 fetch_data.py "$START_YEAR" "$SYMBOLS"
       - name: Save 1-minute data to cache
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: data
           key: bars1m-${{ github.run_id }}
