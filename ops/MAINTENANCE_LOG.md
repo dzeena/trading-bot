@@ -37,3 +37,35 @@ One entry per weekly maintenance run (see `ops/MAINTAINER.md`), newest last.
   workflows (`fetch_data.py` is), and move the unused ones to `archive/`.
 - Add a cheap CI step that runs both offline test files on every push (would need a new workflow → PR).
 - Check that the first scheduled health-check run (Dec 18, 19:29 UTC) went green.
+
+## 2026-12-19
+**Problems found**
+- **Research missed Friday Dec 18.** The research task fired at 23:19 UTC (6:19 PM ET), but the account had hit its
+  5-hour usage limit ("resets 11:50pm UTC"), so the run stopped at once: no LOG entry, no queue tests, no commit.
+  This week's research ran Mon–Thu only. The research task also resumes one long-running session, so each run starts
+  by re-reading ~385k tokens of old conversation, which adds cost and makes hitting the limit more likely. Other
+  scheduled jobs on the account (desk scans, hourly checks, dashboard refresh) share the same limit.
+- Everything else is green: practice bot twice a day Dec 14–18, PR #1 merged and the practice bot ran fine on the
+  new actions (dry run 17:13 and scheduled 17:43 UTC on Dec 18). First scheduled health check (Dec 18, 20:03 UTC)
+  passed. No Node 20 warnings left. Tests 8/8 and 10/10.
+- `bot/state.json` still carries the harmless `IEF -3e-07` leftover (no IEF fill since).
+- The top-level README described only the Dec 5 prototype.
+
+**Fixed (on main)**
+- e0efea7: the daily health-check workflow now also runs both offline test files; a failure on a scheduled run sends
+  a high-priority ntfy.
+- c7c5ce9: README gets a map of the current project; root files marked as the Dec 5 prototype.
+
+**Proposed**
+- None this week (no trading change needed).
+
+**Needs the user** (scheduled tasks are yours to change; I only report)
+- Research task "Trading bot daily strategy research": consider (a) starting a fresh session each run instead of
+  resuming the same one (much less context per run), and/or (b) moving it away from the busy late-afternoon slot so
+  it doesn't land on a used-up 5-hour limit. Optional: have the next run make up Friday's three queue ideas.
+
+**Ideas for next time**
+- Move unused prototype files (`backtest.py`, `strategy.py`, `live.py`, `lab.py`, `run_tjr*.py`, `tjr.py`, CSVs) into
+  `archive/`, after checking `bot/health_check.py`/`run_bot.py` "strategy"/"live" references are only to `bot/`
+  paths (grep matched text, not imports).
+- Check that the Dec 21 research run happened and that the Dec 20 weekly recap mentions the missed Friday.
