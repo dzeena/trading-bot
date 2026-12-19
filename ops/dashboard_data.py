@@ -48,9 +48,16 @@ def closes(sym, start):
     res = r.json()["chart"]["result"][0]
     tz = ZoneInfo(res["meta"].get("exchangeTimezoneName", "America/New_York"))
     out = {}
-    for t, c in zip(res["timestamp"], res["indicators"]["quote"][0]["close"]):
+    ts, cl = res["timestamp"], res["indicators"]["quote"][0]["close"]
+    now_local = dt.datetime.now(tz)
+    for k, (t, c) in enumerate(zip(ts, cl)):
+        d = dt.datetime.fromtimestamp(t, tz).date()
+        if d == now_local.date() and now_local.time() < dt.time(16, 0):
+            continue                                    # today's bar is partial until the 4 PM ET close
+        if c is None and k == len(ts) - 1:
+            c = res["meta"].get("regularMarketPrice")   # Yahoo sometimes leaves the newest close empty for hours
         if c is not None:
-            out[dt.datetime.fromtimestamp(t, tz).date()] = float(c)
+            out[d] = float(c)
     return out
 
 
