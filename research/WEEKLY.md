@@ -28,3 +28,18 @@ RECOMMENDATIONS:
 1. Research: stop testing dip-buying variants; every one failed in bear markets. Next: Fed-day and CPI-day moves, plus bonds/gold.
 2. You: re-enter the Alpaca paper keys in the Default cloud environment. They're still rejected there, so the recap can't read your account. The bot's GitHub keys work.
 3. If no candidate appears in 2 more weeks, cut research to 3x/week.
+
+## 2026-12-20
+
+Week to Dec 20. Pushes OK, and no practice-bot or health-check runs failed (14 bot runs, 3 checks). Research missed Fri Dec 18 because the account hit its usage limit.
+
+TESTED (11 ideas): Fed-day and news-morning day trades, vol-managed leverage, leveraged multi-asset trend, ETF momentum rotation, 52-week highs, Dow and S&P 100 stock momentum, 2x S&P with bonds when out: all rejected. 2x S&P with gold when out: WATCH, tracking it forward.
+
+CANDIDATES: no strict-bar pass. New higher-risk tier: froze 2x S&P (SSO) with a 200-day trend filter. Test CAGR +16.8% vs SPY +15.5%, Sharpe 0.75, max DD -42%, 109 entries since 1993. Caveat: from 2004 data it trails SPY.
+
+PRACTICE: switched to this strategy Dec 16 (sold IEF). In cash, $502 = peak, not halted. Week 0% vs SPY +3.5%. SPY is 0.6% below its 200-day line, so expect a buy alert soon.
+
+RECOMMENDATIONS:
+1. You: have the daily research task start a fresh session each run, or move it off the busy evening slot, so it stops hitting the usage limit.
+2. Research: next from the queue are inverse-VIX (SVXY) when calm, IWM/SPY pairs, and post-earnings drift.
+3. Before any real money, give the 2x S&P paper run at least one buy and sell.
