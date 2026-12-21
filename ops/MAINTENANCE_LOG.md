@@ -73,3 +73,6 @@ One entry per weekly maintenance run (see `ops/MAINTAINER.md`), newest last.
   research (fresh session)" (trig_01Smx2wtLFv1FzZ7yvzZ7PTm), same schedule (weekdays 6:17 PM ET) and prompt, but
   each run starts a new session. The old task (trig_01WVGJQ8WCUTUb1Nc3nH9jpZ) is paused, not deleted. The weekly
   recap still resumes the old long session. Next maintenance run: check that the Dec 21 run produced a LOG entry.
+- 2026-12-21 follow-up 2 (user approved): weekly recap also moved to a fresh session each run: new task "Trading bot
+  weekly recap (ntfy, fresh session)" (trig_01NYdorDWzSBoA6d8MSPaLBe), same schedule (Sundays 6:43 PM ET) and
+  prompt; old task trig_014cwRa64NRhYoGpLj3CTDp2 paused, not deleted. Nothing resumes the old long session now.
