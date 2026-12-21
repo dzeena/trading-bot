@@ -69,3 +69,7 @@ One entry per weekly maintenance run (see `ops/MAINTAINER.md`), newest last.
   `archive/`, after checking `bot/health_check.py`/`run_bot.py` "strategy"/"live" references are only to `bot/`
   paths (grep matched text, not imports).
 - Check that the Dec 21 research run happened and that the Dec 20 weekly recap mentions the missed Friday.
+- 2026-12-21 follow-up (user approved "use fresh sessions"): new scheduled task "Trading bot daily strategy
+  research (fresh session)" (trig_01Smx2wtLFv1FzZ7yvzZ7PTm), same schedule (weekdays 6:17 PM ET) and prompt, but
+  each run starts a new session. The old task (trig_01WVGJQ8WCUTUb1Nc3nH9jpZ) is paused, not deleted. The weekly
+  recap still resumes the old long session. Next maintenance run: check that the Dec 21 run produced a LOG entry.
