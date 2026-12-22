@@ -76,3 +76,10 @@ One entry per weekly maintenance run (see `ops/MAINTAINER.md`), newest last.
 - 2026-12-21 follow-up 2 (user approved): weekly recap also moved to a fresh session each run: new task "Trading bot
   weekly recap (ntfy, fresh session)" (trig_01NYdorDWzSBoA6d8MSPaLBe), same schedule (Sundays 6:43 PM ET) and
   prompt; old task trig_014cwRa64NRhYoGpLj3CTDp2 paused, not deleted. Nothing resumes the old long session now.
+- 2026-12-22 (main chat): the fresh-session routines cannot push. A routine started from scratch gets no GitHub write
+  access to dzeena/trading-bot, and the app shows no way to add a repository to it. The Dec 21 fresh research run
+  tested SVXY (rejected), ETF ratio reversion (rejected) and post-earnings drift (WATCH), but its commit was refused
+  (403) and is lost. Reverted: old research task trig_01WVGJQ8WCUTUb1Nc3nH9jpZ and old weekly recap
+  trig_014cwRa64NRhYoGpLj3CTDp2 are enabled again; fresh-session trig_01Smx2wtLFv1FzZ7yvzZ7PTm and
+  trig_01NYdorDWzSBoA6d8MSPaLBe are paused. Do not switch to fresh sessions again until a routine can be given the
+  repository. The next research run repeats the top 3 queue ideas.
