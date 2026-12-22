@@ -479,3 +479,33 @@ Three hypotheses tested in parallel by subagents. Reports are in `research/runs/
 - Forward-tracking: start a paper-only log of H27 (gold version) next to the frozen T-bill version, so it builds new
   out-of-sample evidence. That's a cheap addition to the weekly recap, with no bot change.
 - User: nothing needed.
+
+## 2026-12-22 (a, b, c): SVXY contango filter, ETF pairs reversion, large-cap weekly reversal (queue #1, #2, #6)
+Three hypotheses tested in parallel by subagents. Reports are in `research/runs/results/2026_12_22{a,b,c}_*.md`. Queue #3
+(post-earnings drift) was skipped because no earnings-surprise history is readily available. No research ran Dec 18–21:
+the Dec 18 run hit the account's usage limit, and on Dec 21 the fresh-session research run couldn't push (see
+ops/MAINTENANCE_LOG.md).
+
+| (return / Sharpe / max DD) | Chosen | Validation | Test | Test 2× costs | SPY B&H test | Verdict |
+|---|---|---|---|---|---|---|
+| **H29** SVXY only when VIX/VIX3M < x (real SVXY prices 2011 →, incl. Feb 2018) | x = 0.90, no extra condition | +33.6% / 0.52 (pass) | −31.5% / −0.52 / −39.2% (41 trades) | −34.3% / −0.59 | +66.7% / 1.12 / −18.8% | **REJECTED** |
+| **H30** IWM/SPY and XLK/QQQ ratio z-score reversion, long the laggard (2000 →) | N=20, k=1.5, exit at ±0.5 (both) | Sharpe 0.33 / 0.36 / combined 0.49 (fail) | combined +10.4% / 0.21 / −19.1% (174 trades) | Sharpe 0.16 | +74.7% / 0.69 / −24.5% | **REJECTED** |
+| **H31** S&P 100 (2005 list) weekly reversal, buy the K worst (2005 →) | K=10, 1 week skipping the last day, no filter | +58.8% / 0.49 (fail) | +40.0% / 0.46 / −25.5% (1,893 trades) | +15.7% / 0.26 (10 bps) | +92.8% / 0.99 / −18.8% | **REJECTED** |
+
+- H29: the contango filter did dodge Feb 2018 (−11% vs SVXY's −90%) and Mar 2020, partly by luck (the ratio had
+  already crossed a day or two before). But in 2024–26 it cut the gains without cutting the losses. A close-based filter
+  can't protect against an overnight jump. No grid setting had a positive test CAGR.
+- H30: the "laggard" leg is long equity about 43% of the time, and the reversion it waits for doesn't pay
+  (correlation with SPY 0.62–0.76).
+- H31: turnover is very high (about 9,500 entries), so costs decide the result. The train drawdown was −72%. The missing
+  bankruptcies (Lehman, GM, Kodak, RadioShack) are exactly what a loser-buying rule would have held. A rough stress
+  test drops its train CAGR below SPY's.
+- Queue: #1, #2 and #6 moved to Done. Two new documented ideas were added (#10 high-volume return premium, Gervais,
+  Kaniel & Mingelgrin 2001; #11 dividend-month premium, Hartzmark & Solomon 2013).
+
+### Recommendations / next steps
+- Research (next run): queue #4 Treasury auction cycle (needs auction dates: try TreasuryDirect, else skip), #9
+  large-to-small lead-lag (SPY→IWM), #10 high-volume return premium. #5 and #11 need per-stock event dates and come after.
+- Honest status: 0 strict-bar strategies after 40+ ideas. The frozen higher-risk 2× S&P trend is still the only usable
+  one, with the window caveat. The paper bot is in cash, waiting for SPY to close above its 200-day average.
+- User: nothing needed.

@@ -60,3 +60,6 @@ Accounts under $25,000 get at most 3 day trades per 5 business days, so every in
 | Stock momentum, S&P 100 as of 2005 (top 20 by 12-1, SPY trend filter) | 68 stocks daily, 2005 → | +29% test vs SPY +92%; all 6 settings failed validation | ❌ | 2026-12-17 | `runs/2026_12_17a_sp100_stock_momentum.py` |
 | 2× S&P 200d trend with gold (not cash) when out | SPY, GLD daily, 1993 → | Clean 2000–04: +11.3%/yr vs T-bill version +8.7%; 2022 → +18.4%/yr (already seen) | 👀 higher-risk, forward-tracking | 2026-12-17 | `runs/2026_12_17b_lev_trend_gold.py` |
 | 52-week-high ranking, 20 ETFs (top 3, monthly) | 20 ETFs daily, 2005 → | +61% test vs SPY +104%; failed validation (0.46) | ❌ | 2026-12-17 | `runs/2026_12_17c_52wk_high_etfs.py` |
+| Inverse VIX (SVXY) only when VIX < VIX3M (contango) | SVXY daily, 2011 → | −31.5% test vs SPY +67%; dodged Feb 2018 partly by luck | ❌ | 2026-12-22 | `runs/2026_12_22a_svxy_contango.py` |
+| IWM/SPY and XLK/QQQ ratio reversion, long the laggard | 4 ETFs daily, 2000 → | ≈1.5–1.9%/yr in test vs SPY ≈11%; failed validation | ❌ | 2026-12-22 | `runs/2026_12_22b_etf_pairs_reversion.py` |
+| Large-cap weekly reversal (S&P 100 as of 2005, buy 10 worst) | 68 stocks daily, 2005 → | +40% test vs SPY +93%; −72% train drop; cost-sensitive | ❌ | 2026-12-22 | `runs/2026_12_22c_largecap_weekly_reversal.py` |
