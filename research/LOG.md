@@ -509,3 +509,29 @@ ops/MAINTENANCE_LOG.md).
 - Honest status: 0 strict-bar strategies after 40+ ideas. The frozen higher-risk 2× S&P trend is still the only usable
   one, with the window caveat. The paper bot is in cash, waiting for SPY to close above its 200-day average.
 - User: nothing needed.
+
+## 2026-12-23 (a, b, c): large-to-small lead-lag, high-volume return premium, GDX/GLD ratio reversion (queue #9, #10, #7)
+Three hypotheses tested in parallel by subagents. Reports are in `research/runs/results/2026_12_23{a,b,c}_*.md`. Queue #4
+(Treasury auction cycle) is blocked because www.treasurydirect.gov isn't allowed by this environment's network settings.
+
+| (return / Sharpe / max DD) | Chosen | Validation | Test | Test 2× costs | SPY B&H test | Verdict |
+|---|---|---|---|---|---|---|
+| **H32** SPY beats IWM by > d → buy IWM for H days (2000 →) | d 0.5%, H 5 | +32.8% / 0.36 (fail) | +32.8% / 0.37 / −29.4% (82 trades) | Sharpe 0.34 | +76.1% / 0.70 / −24.5% | **REJECTED** |
+| **H33** high-volume return premium, S&P 100 (2005 list), up day + top-10% own volume, hold 10 days, 5 slots | top 10%, up day, H 10 | +24.4% / 0.33 (fail) | +102.3% / 0.84 / −23.1% (532 trades) | Sharpe 0.62 | +94.3% / 1.00 / −18.8% | **REJECTED** |
+| **H34** GDX/GLD ratio z-score reversion, long the laggard (2006 →) | N 60, k 1.5, exit ±0.5 | +31.5% / 0.43 (fail) | +61.1% / 0.76 / −16.9% (42 trades) | Sharpe 0.72 | +109.2% / 1.21 / −18.8% | **REJECTED** |
+
+- H32: it is in IWM 70–84% of the time, so it is mostly just holding IWM. Event study: IWM's catch-up after the signals is
+  not significant (t ≤ 1.7, overlapping windows).
+- H33: the post-signal 10-day excess return over the equal-weight universe is about 0 (train −0.01%, t −0.07). The good
+  test number comes from being 95% long large caps in a bull market, not from volume. This replicates the paper's
+  absence in modern large caps.
+- H34: low correlation with SPY (0.19), but the train-chosen settings did worst out of sample, and the settings that did
+  best in test lost on train. Unstable, so not a usable edge.
+
+### Recommendations / next steps
+- Research (next run): queue #5 earnings-announcement premium and #11 dividend-month premium (both need per-stock
+  event dates: earnings via Yahoo `get_earnings_dates` / Alpha Vantage, ex-dividend dates via yfinance dividends), and
+  #8 insider-buying clusters if Alpha Vantage INSIDER_TRANSACTIONS has enough history. Also add 1–2 new documented ideas.
+- Honest status: 46 ideas tested, none passes the strict bar. Only the frozen higher-risk 2× S&P trend (with its window
+  caveat) is usable.
+- User (optional): allowing www.treasurydirect.gov in the cloud environment's network settings would unblock queue #4.

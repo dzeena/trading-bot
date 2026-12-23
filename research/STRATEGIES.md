@@ -63,3 +63,6 @@ Accounts under $25,000 get at most 3 day trades per 5 business days, so every in
 | Inverse VIX (SVXY) only when VIX < VIX3M (contango) | SVXY daily, 2011 → | −31.5% test vs SPY +67%; dodged Feb 2018 partly by luck | ❌ | 2026-12-22 | `runs/2026_12_22a_svxy_contango.py` |
 | IWM/SPY and XLK/QQQ ratio reversion, long the laggard | 4 ETFs daily, 2000 → | ≈1.5–1.9%/yr in test vs SPY ≈11%; failed validation | ❌ | 2026-12-22 | `runs/2026_12_22b_etf_pairs_reversion.py` |
 | Large-cap weekly reversal (S&P 100 as of 2005, buy 10 worst) | 68 stocks daily, 2005 → | +40% test vs SPY +93%; −72% train drop; cost-sensitive | ❌ | 2026-12-22 | `runs/2026_12_22c_largecap_weekly_reversal.py` |
+| Large-to-small lead-lag (buy IWM after SPY beats it by > 0.5%, hold 5 days) | SPY, IWM daily, 2000 → | +33% test vs SPY +76%; failed validation | ❌ | 2026-12-23 | `runs/2026_12_23a_large_small_leadlag.py` |
+| High-volume return premium (S&P 100 as of 2005, up day + top-10% volume, hold 10 days) | 68 stocks daily, 2005 → | +102% test vs SPY +94%, but no volume effect (t ≈ 0); failed validation | ❌ | 2026-12-23 | `runs/2026_12_23b_high_volume_premium.py` |
+| Gold miners vs gold ratio reversion (GDX/GLD) | GDX, GLD daily, 2006 → | +61% test vs SPY +109%; validation 0.43; corr 0.19 | ❌ | 2026-12-23 | `runs/2026_12_23c_gdx_gld_reversion.py` |
