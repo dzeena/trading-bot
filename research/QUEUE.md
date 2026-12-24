@@ -15,7 +15,8 @@ Do not add variants of exhausted families (see PROTOCOL step 2).
 | 4 | Treasury auction cycle: hold TLT/IEF from the day after a 10y/30y auction for ~5 days; avoid the days before | TLT, IEF | ~5 days | Lou, Yan & Zhang 2013 (Treasury yields rise before auctions, fall after) | Bonds, near-zero SPY correlation | normal |
 | 5 | Earnings announcement premium: buy large caps ~5 days before their scheduled report, sell the day after | S&P 100 stocks | ~5 days | Frazzini & Lamont 2007; Barber, De George, Lehavy & Trueman 2013 | Known calendar, short hold | normal |
 | 8 | Insider-buying clusters: buy large caps after 2+ insiders buy in the open market within 10 days, hold 10 days | S&P 100 stocks | ~10 days | Lakonishok & Lee 2001; Cohen, Malloy & Pomorski 2012 | Stock-specific, public data (Alpha Vantage INSIDER_TRANSACTIONS) | normal |
-| 11 | Dividend-month premium, short window: buy large caps whose expected ex-dividend date (same quarter last year) is 5–10 trading days ahead; sell the day after the ex-date | S&P 100 dividend payers | ≤10 days | Hartzmark & Solomon 2013, "The Dividend Month Premium", J. Financial Economics 109(3) | Stock-level event known in advance | normal |
+| 12 | Oil-to-stocks lag: hold SPY (or EFA) for the next week only when oil (CL=F/USO) fell over the prior week, measured with a few days' lag; else cash | SPY/EFA, oil | ~5 days | Driesprong, Jacobsen & Maat 2008, "Striking oil: Another puzzle?", J. Financial Economics 89(2) | Cross-asset signal, short hold (likely corr 0.5–0.7 with SPY) | normal |
+| 13 | Industries lead the market: hold SPY next month only when metals/energy ETFs (XLB, XLE) had a strong prior month vs the market; else IEF | SPY, XLB, XLE, IEF | 1 month | Hong, Torous & Valkanov 2007, "Do industries lead stock markets?", J. Financial Economics 83(2) | Published cross-industry signal | normal |
 
 ## Done
 (Move ideas here as `idea — verdict (LOG date)`.)
@@ -27,3 +28,7 @@ Do not add variants of exhausted families (see PROTOCOL step 2).
 - High-volume return premium, S&P 100 (queue #10) — REJECTED: failed validation; no post-signal excess return (t ≈ 0) (LOG 2026-12-23)
 - GDX/GLD ratio reversion (queue #7) — REJECTED: validation Sharpe 0.43; test CAGR 12.3% vs SPY 19.7%; unstable across settings (LOG 2026-12-23)
 - Note 2026-12-23: queue #4 (Treasury auction cycle) blocked: www.treasurydirect.gov is not allowed by this environment's network settings, so no auction dates. Needs the host allowed, or another dated source.
+- Dividend-month premium, short window (queue #11) — REJECTED: validation −6.2% / 0.08; post-2018 premium ≈ 0; returns are mostly the (taxable) dividend (LOG 2026-12-24)
+- Stock return seasonality (Heston & Sadka 2008), S&P 100 2005 list — REJECTED: test CAGR 4.7% vs SPY 15.8%; long-short spread negative (LOG 2026-12-24)
+- Gold as short-term safe haven after SPY drops ≥2% (Baur & Lucey 2010) — REJECTED: validation 0.29; no event effect (t < 0.7) (LOG 2026-12-24)
+- Note 2026-12-24: #3, #5 and #8 need per-stock event data. Alpha Vantage EARNINGS works (MSFT: quarterly dates, estimates and surprises back to 1996), but each symbol's payload is large, so through the MCP connector it is only practical for ~5–10 names per run. Yahoo's earnings calendar (finance.yahoo.com) is blocked here. Options: test on 10 mega-caps only (small sample), or get an Alpha Vantage API key into a script.

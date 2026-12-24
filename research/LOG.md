@@ -535,3 +535,31 @@ Three hypotheses tested in parallel by subagents. Reports are in `research/runs/
 - Honest status: 46 ideas tested, none passes the strict bar. Only the frozen higher-risk 2× S&P trend (with its window
   caveat) is usable.
 - User (optional): allowing www.treasurydirect.gov in the cloud environment's network settings would unblock queue #4.
+
+## 2026-12-24 (a, b, c): dividend-month premium, stock return seasonality, gold safe haven after SPY drops
+Three hypotheses tested in parallel by subagents. Reports are in `research/runs/results/2026_12_24{a,b,c}_*.md`. Earnings-based
+queue ideas (#3, #5, #8) are on hold: Yahoo's earnings calendar host is blocked here, and Alpha Vantage EARNINGS works but
+is only practical for a handful of names per run through the connector (see QUEUE note).
+
+| (return / Sharpe / max DD) | Chosen | Validation | Test | Test 2× costs | SPY B&H test | Verdict |
+|---|---|---|---|---|---|---|
+| **H35** dividend-month premium: buy 8–15 days before the predicted ex-date, sell after it; S&P 100 (2005 list) | [8,15], no filter | −6.2% / 0.08 (fail) | +43.4% / 0.56 / −17.4% (505 trades) | Sharpe 0.30 | +90.6% / 0.97 / −18.8% | **REJECTED** |
+| **H36** same-month return seasonality (Heston & Sadka 2008): top 5 by 10-year same-month average | Y 10, N 5, no filter | +69.0% / 0.55 (pass) | +22.1% / 0.31 / −32.9% (245 trades) | Sharpe 0.26 | +90.6% / 0.97 / −18.8% | **REJECTED** |
+| **H37** (new) GLD for 15 days after SPY falls ≥ 2% (Baur & Lucey 2010) | 2%, 15 days | +11.1% / 0.29 (fail) | +24.3% / 0.45 / −23.8% (11 trades) | Sharpe 0.44 | +96.9% / 1.01 / −18.8% | **REJECTED** |
+
+- H35: the predicted ex-dates are accurate (85% within 2 trading days), but the excess return per trade is about 0 after
+  2018 (test +0.05%, t 0.25). Price-only, the test is −31%, so the return is mostly the taxable dividend itself.
+- H36: the top-minus-bottom seasonality spread is negative in this large-cap universe (Y=5: −1.27%/month, t −2.95).
+  The train result rests on 2009, and Y=10 sat in cash through 2008 for lack of history.
+- H37: low correlation with SPY (0.20), but no event effect (t −0.44 to 0.64). It just tracks gold's drift.
+  Older unseen data (2000–04, gold futures): +3.5%, Sharpe 0.13.
+- Queue: #11 moved to Done. New #12 oil-to-stocks lag (Driesprong et al. 2008) and #13 industries lead the market (Hong
+  et al. 2007) added.
+
+### Recommendations / next steps
+- Research (next run): #12 oil-to-stocks lag, #13 industries-lead, and #5 earnings-announcement premium on ~10 mega-caps
+  via Alpha Vantage (small sample, flagged as such).
+- Honest status: 49 ideas tested, 0 pass the strict bar. Expected value of further daily runs is now low. The weekly
+  recap should put the choice to the user again: keep going, cut frequency, or go live with the higher-risk 2× S&P trend.
+- User (optional): an Alpha Vantage API key as a network secret (host www.alphavantage.co) would unblock the earnings
+  and insider ideas at scale.

@@ -66,3 +66,6 @@ Accounts under $25,000 get at most 3 day trades per 5 business days, so every in
 | Large-to-small lead-lag (buy IWM after SPY beats it by > 0.5%, hold 5 days) | SPY, IWM daily, 2000 → | +33% test vs SPY +76%; failed validation | ❌ | 2026-12-23 | `runs/2026_12_23a_large_small_leadlag.py` |
 | High-volume return premium (S&P 100 as of 2005, up day + top-10% volume, hold 10 days) | 68 stocks daily, 2005 → | +102% test vs SPY +94%, but no volume effect (t ≈ 0); failed validation | ❌ | 2026-12-23 | `runs/2026_12_23b_high_volume_premium.py` |
 | Gold miners vs gold ratio reversion (GDX/GLD) | GDX, GLD daily, 2006 → | +61% test vs SPY +109%; validation 0.43; corr 0.19 | ❌ | 2026-12-23 | `runs/2026_12_23c_gdx_gld_reversion.py` |
+| Dividend-month premium (buy 8–15 days before the predicted ex-date, sell after it) | 68 S&P 100 stocks, 2005 → | +43% test vs SPY +91%; validation −6%; price-only −31% | ❌ | 2026-12-24 | `runs/2026_12_24a_dividend_month.py` |
+| Stock return seasonality (top 5 by same-month past returns) | 68 S&P 100 stocks, 2005 → | +22% test vs SPY +91%; long-short spread negative | ❌ | 2026-12-24 | `runs/2026_12_24b_stock_seasonality.py` |
+| Gold for 15 days after SPY falls ≥ 2% (safe haven) | GLD, SPY daily, 2004 → | +24% test vs SPY +97%; validation 0.29; corr 0.20 | ❌ | 2026-12-24 | `runs/2026_12_24c_new_idea.py` |
