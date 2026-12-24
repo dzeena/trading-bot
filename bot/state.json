@@ -2,9 +2,10 @@
   "strategy": "sso_trend200_v1",
   "halted": false,
   "peak": 502.4027903600879,
-  "cash": 502.40281809000004,
+  "cash": 1.3365000029352814e-05,
   "holdings": {
-    "IEF": -3.057996487143555e-07
+    "IEF": -3.057996487143555e-07,
+    "SSO": 7.877739
   },
-  "last_decision_close": "2026-12-21"
+  "last_decision_close": "2026-12-23"
 }
