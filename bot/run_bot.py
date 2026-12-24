@@ -94,26 +94,63 @@ def load_strategy():
     return mod
 
 
+def alpaca_daily_closes(symbols, start, end):
+    """Adjusted daily closes from Alpaca for [start, end] (dates), as {date: {sym: close}}."""
+    r = requests.get(f"{DATA}/stocks/bars", headers=H, timeout=30, params={
+        "symbols": ",".join(symbols), "timeframe": "1Day", "adjustment": "all",
+        "start": start.strftime("%Y-%m-%d"),
+        "end": (end + pd.Timedelta(days=1)).strftime("%Y-%m-%d"), "limit": 1000})  # daily bars are stamped 00:00 ET
+    r.raise_for_status()
+    out = {}
+    for sym, bars in (r.json().get("bars") or {}).items():
+        for b in bars:
+            day = pd.Timestamp(b["t"]).tz_convert(ET).normalize().tz_localize(None)
+            out.setdefault(day, {})[sym] = float(b["c"])
+    return out
+
+
+def fill_missing_recent(d, symbols, lookback=5):
+    """Yahoo sometimes leaves the newest completed session's close empty for hours.
+    Fill empty cells in the last `lookback` rows from Alpaca's daily bars; rows that
+    still have gaps are dropped (the old behaviour)."""
+    recent = d.index[-lookback:]
+    gaps = [day for day in recent if d.loc[day].isna().any()]
+    if gaps:
+        try:
+            alp = alpaca_daily_closes(symbols, min(gaps), max(gaps))
+            for day in gaps:
+                for sym in symbols:
+                    if pd.isna(d.at[day, sym]) and sym in alp.get(day, {}):
+                        d.at[day, sym] = alp[day][sym]
+                        print(f"filled {sym} {day.date()} close from Alpaca: {alp[day][sym]}")
+        except Exception as e:  # a failed fallback must not stop the bot
+            print("Alpaca close fallback failed:", e)
+    return d.dropna(how="any")
+
+
 def completed_closes(symbols):
     """Adjusted daily closes up to and including the last COMPLETED session (today's partial bar dropped)."""
     # yfinance keeps a sqlite cache that can report "database is locked" when it downloads
     # several symbols in parallel threads; use a private cache folder, no threads, and retry.
     import tempfile, time
     yf.set_tz_cache_location(tempfile.mkdtemp(prefix="yfcache-"))
+    today = pd.Timestamp.now(tz=ET).normalize().tz_localize(None)
     d = None
     for attempt in range(4):
         raw = yf.download(symbols, period="2y", interval="1d", auto_adjust=True,
                           progress=False, threads=False)
         if not raw.empty:
-            d = raw["Close"].dropna(how="any")
-            if len(d) > 250 and all(s in d.columns for s in symbols):
-                break
+            d = raw["Close"]
+            d.index = pd.to_datetime(d.index).tz_localize(None)
+            d = d[d.index < today].copy()
+            if all(s in d.columns for s in symbols):
+                d = fill_missing_recent(d, symbols)
+                if len(d) > 250:
+                    break
         time.sleep(5 * (attempt + 1))
     if d is None or len(d) <= 250 or not all(s in d.columns for s in symbols):
         raise RuntimeError("could not download daily prices for " + ",".join(symbols))
-    today = pd.Timestamp.now(tz=ET).normalize().tz_localize(None)
-    d.index = pd.to_datetime(d.index).tz_localize(None)
-    return d[d.index < today]
+    return d
 
 
 def control_command():

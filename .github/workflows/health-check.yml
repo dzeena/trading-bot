@@ -33,7 +33,7 @@ jobs:
         env:
           SCHEDULED: ${{ github.event_name == 'schedule' }}
         run: |
-          if python3 tests/test_bot_modes.py && python3 tests/test_health_check.py; then exit 0; fi
+          if python3 tests/test_bot_modes.py && python3 tests/test_health_check.py && python3 tests/test_close_fallback.py; then exit 0; fi
           if [ "$SCHEDULED" = "true" ]; then
             curl -s -H "Title: Trading bot TESTS FAILING" -H "Priority: high" \
               -d "The bot's offline tests failed on main. See the health-check run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
