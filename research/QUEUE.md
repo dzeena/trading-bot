@@ -15,8 +15,8 @@ Do not add variants of exhausted families (see PROTOCOL step 2).
 | 4 | Treasury auction cycle: hold TLT/IEF from the day after a 10y/30y auction for ~5 days; avoid the days before | TLT, IEF | ~5 days | Lou, Yan & Zhang 2013 (Treasury yields rise before auctions, fall after) | Bonds, near-zero SPY correlation | normal |
 | 5 | Earnings announcement premium: buy large caps ~5 days before their scheduled report, sell the day after | S&P 100 stocks | ~5 days | Frazzini & Lamont 2007; Barber, De George, Lehavy & Trueman 2013 | Known calendar, short hold | normal |
 | 8 | Insider-buying clusters: buy large caps after 2+ insiders buy in the open market within 10 days, hold 10 days | S&P 100 stocks | ~10 days | Lakonishok & Lee 2001; Cohen, Malloy & Pomorski 2012 | Stock-specific, public data (Alpha Vantage INSIDER_TRANSACTIONS) | normal |
-| 12 | Oil-to-stocks lag: hold SPY (or EFA) for the next week only when oil (CL=F/USO) fell over the prior week, measured with a few days' lag; else cash | SPY/EFA, oil | ~5 days | Driesprong, Jacobsen & Maat 2008, "Striking oil: Another puzzle?", J. Financial Economics 89(2) | Cross-asset signal, short hold (likely corr 0.5–0.7 with SPY) | normal |
-| 13 | Industries lead the market: hold SPY next month only when metals/energy ETFs (XLB, XLE) had a strong prior month vs the market; else IEF | SPY, XLB, XLE, IEF | 1 month | Hong, Torous & Valkanov 2007, "Do industries lead stock markets?", J. Financial Economics 83(2) | Published cross-industry signal | normal |
+| 14 | Flight to quality: hold TLT/IEF for 1–5 days after a day when VIX jumps ≥ 15–20% (or SPY falls hard); cash otherwise | TLT, IEF, ^VIX | 1–5 days | Connolly, Stivers & Sun 2005, "Stock market uncertainty and the stock-bond return relation", JFQA 40(1) | Short hold, low SPY correlation (medium-low priority: gold version failed 2026-12-24) | normal |
+| 15 | Long-horizon reversal across country ETFs: each year buy the 3–5 country ETFs furthest below their long-run price relative to the world; hold 12 months | ~16 country ETFs | 1 year | Balvers, Wu & Gilliland 2000, "Mean reversion across national stock markets...", J. Finance 55(2) | Strong evidence; long hold (long-term sleeve only) | normal |
 
 ## Done
 (Move ideas here as `idea — verdict (LOG date)`.)
@@ -32,3 +32,6 @@ Do not add variants of exhausted families (see PROTOCOL step 2).
 - Stock return seasonality (Heston & Sadka 2008), S&P 100 2005 list — REJECTED: test CAGR 4.7% vs SPY 15.8%; long-short spread negative (LOG 2026-12-24)
 - Gold as short-term safe haven after SPY drops ≥2% (Baur & Lucey 2010) — REJECTED: validation 0.29; no event effect (t < 0.7) (LOG 2026-12-24)
 - Note 2026-12-24: #3, #5 and #8 need per-stock event data. Alpha Vantage EARNINGS works (MSFT: quarterly dates, estimates and surprises back to 1996), but each symbol's payload is large, so through the MCP connector it is only practical for ~5–10 names per run. Yahoo's earnings calendar (finance.yahoo.com) is blocked here. Options: test on 10 mega-caps only (small sample), or get an Alpha Vantage API key into a script.
+- Oil-to-stocks lag (queue #12) — REJECTED: test CAGR 2.9% vs SPY 11.6%; corr 0.82; no lagged predictability (LOG 2026-12-25)
+- Industries lead the market (queue #13) — REJECTED: validation 0.44; older 1999–2002 Sharpe −0.20; sign only in test (LOG 2026-12-25)
+- Currency time-series momentum, 7 currency ETFs (Moskowitz et al. 2012; Menkhoff et al. 2012) — REJECTED: validation −0.59; test −1.7% (LOG 2026-12-25)

@@ -563,3 +563,29 @@ is only practical for a handful of names per run through the connector (see QUEU
   recap should put the choice to the user again: keep going, cut frequency, or go live with the higher-risk 2× S&P trend.
 - User (optional): an Alpha Vantage API key as a network secret (host www.alphavantage.co) would unblock the earnings
   and insider ideas at scale.
+
+## 2026-12-25 (a, b, c): oil-to-stocks lag, industries lead the market, currency time-series momentum
+Three hypotheses tested in parallel by subagents. Reports are in `research/runs/results/2026_12_25{a,b,c}_*.md`.
+
+| (return / Sharpe / max DD) | Chosen | Validation | Test | Test 2× costs | SPY B&H test | Verdict |
+|---|---|---|---|---|---|---|
+| **H38** hold SPY for 5 days when oil's 20-day return (lagged 5 days) < 0, else IEF (Driesprong et al. 2008) | window 20, lag 5, IEF | +51.4% / 0.57 (pass) | +16.4% / 0.27 / −26.6% (29 trades) | Sharpe 0.24 | +77.9% / 0.71 / −24.5% | **REJECTED** |
+| **H39** IEF next month when XLE beat SPY last month, else SPY (Hong et al. 2007) | XLE−SPY, threshold 0 | +35.8% / 0.44 (fail) | +64.2% / 0.94 / −12.9% (29 trades) | Sharpe 0.92 | +74.7% / 0.74 / −22.1% | **REJECTED** |
+| **H40** (new) currency time-series momentum, 7 currency ETFs incl. UUP (Moskowitz et al. 2012) | L 63, H 21 | −13.8% / −0.59 (fail) | −1.7% / −0.05 / −8.4% (46 trades) | Sharpe −0.13 | +104.5% / 1.24 / −18.8% | **REJECTED** |
+
+- H38: correlation with SPY 0.82. The regressions show no lagged predictability. The only significant setting (window 5,
+  lag 0) is significant in test only, during the 2022 inflation shock, with the wrong sign in validation.
+- H39: the closest call of the run. It passes strict-bar rules 2–6 in the test, but fails validation (0.44) and the
+  older-data check (1999–2002 with cash as risk-off: Sharpe −0.20). The paper's predicted sign shows up only in
+  2022–26 (t −2.6 to −3.0) and is reversed in validation, so the signal is unstable, not durable.
+- H40: near-zero SPY correlation but no edge. The best train Sharpe was 0.28, and older data (2004–07, spot FX) was
+  −0.09. This matches the published fading of currency momentum.
+- Queue: #12 and #13 moved to Done. New #14 flight to quality (Connolly, Stivers & Sun 2005) and #15 country-ETF
+  long-horizon reversal (Balvers, Wu & Gilliland 2000) added.
+
+### Recommendations / next steps
+- Research (next run): #14 flight-to-quality bonds and #15 country reversal (as a long-term sleeve), plus #5
+  earnings-announcement premium on ~10 mega-caps via Alpha Vantage if practical.
+- Honest status: 52 ideas tested, 0 pass the strict bar. The weekly recap (Dec 27) will put the decision to the user:
+  continue daily, cut to 2–3×/week, or go live with the higher-risk 2× S&P trend (paper bot still in cash).
+- User: nothing needed.

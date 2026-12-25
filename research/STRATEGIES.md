@@ -69,3 +69,6 @@ Accounts under $25,000 get at most 3 day trades per 5 business days, so every in
 | Dividend-month premium (buy 8–15 days before the predicted ex-date, sell after it) | 68 S&P 100 stocks, 2005 → | +43% test vs SPY +91%; validation −6%; price-only −31% | ❌ | 2026-12-24 | `runs/2026_12_24a_dividend_month.py` |
 | Stock return seasonality (top 5 by same-month past returns) | 68 S&P 100 stocks, 2005 → | +22% test vs SPY +91%; long-short spread negative | ❌ | 2026-12-24 | `runs/2026_12_24b_stock_seasonality.py` |
 | Gold for 15 days after SPY falls ≥ 2% (safe haven) | GLD, SPY daily, 2004 → | +24% test vs SPY +97%; validation 0.29; corr 0.20 | ❌ | 2026-12-24 | `runs/2026_12_24c_new_idea.py` |
+| Oil-to-stocks lag (hold SPY a week after oil fell, else IEF) | SPY, CL=F daily, 2000 → | +16% test vs SPY +78%; corr 0.82 | ❌ | 2026-12-25 | `runs/2026_12_25a_oil_stocks_lag.py` |
+| Industries lead the market (IEF when energy beat SPY last month, else SPY) | SPY, XLE, IEF monthly, 2002 → | Test Sharpe 0.94 vs SPY 0.74, −13% DD, but validation 0.44 and lost in 1999–2002 | ❌ | 2026-12-25 | `runs/2026_12_25b_industries_lead.py` |
+| Currency time-series momentum (7 currency ETFs incl. UUP) | FXE/FXY/FXA/FXB/FXC/FXF/UUP, 2007 → | −1.7% test; validation −0.59; corr 0.01 | ❌ | 2026-12-25 | `runs/2026_12_25c_new_idea.py` |
