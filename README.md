@@ -11,7 +11,7 @@ The project has moved on from the TJR prototype below. The parts that run today:
 | `strategies/frozen/` | Frozen strategy versions (never edited; a change is a new version). The bot trades `sso_trend200_v1` on paper. |
 | `research/` | Daily research: `PROTOCOL.md` (rules and success bar), `QUEUE.md` (ideas to test next), `LOG.md`, `STRATEGIES.md`, `CANDIDATES.md`, `WEEKLY.md`, `runs/` (scripts and reports), `reviews/`. |
 | `ops/` | Weekly maintenance (`MAINTAINER.md`, `MAINTENANCE_LOG.md`) and the dashboard data builder (`DASHBOARD.md`). |
-| `tests/` | Offline tests, no network or orders: `python3 tests/test_bot_modes.py` and `python3 tests/test_health_check.py` (need `pip install yfinance pandas numpy requests`). They also run daily in the health-check workflow. |
+| `tests/` | Offline tests, no network or orders: `python3 tests/test_bot_modes.py`, `tests/test_health_check.py` and `tests/test_close_fallback.py` (need `pip install yfinance pandas numpy requests`). They also run daily in the health-check workflow (every `tests/test_*.py` file). |
 | `.github/workflows/` | Practice bot, live bot (exits unless enabled), health check, intraday research (market data only). |
 
 The root-level Python files below are the early (Dec 5) prototype. `fetch_data.py` (with `alpaca.py`) is still used by
