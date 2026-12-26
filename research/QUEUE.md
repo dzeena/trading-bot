@@ -35,3 +35,5 @@ Do not add variants of exhausted families (see PROTOCOL step 2).
 - Oil-to-stocks lag (queue #12) — REJECTED: test CAGR 2.9% vs SPY 11.6%; corr 0.82; no lagged predictability (LOG 2026-12-25)
 - Industries lead the market (queue #13) — REJECTED: validation 0.44; older 1999–2002 Sharpe −0.20; sign only in test (LOG 2026-12-25)
 - Currency time-series momentum, 7 currency ETFs (Moskowitz et al. 2012; Menkhoff et al. 2012) — REJECTED: validation −0.59; test −1.7% (LOG 2026-12-25)
+- Month-end stock/bond rebalancing flows (Harvey, Mazzoleni & Melone 2025) — WATCH: test +17.9%, Sharpe 0.60, corr 0.15, 15% exposure; as a sleeve in the 2× trend's cash days REJECTED by the reviewer (same-close fill; next-open test CAGR 11.4% < SPY 12.1%; signal ≈ plain turn-of-month hold) (LOG 2026-12-26)
+- Note 2026-12-26: Concretum's SPY intraday momentum (Zarattini, Aziz & Barbon 2024, SSRN 4824172) trades almost daily, so the under-$25k day-trade cap (3 per 5 days) breaks it; a similar last-30-minutes rule was rejected 2026-12-10. Not queued.

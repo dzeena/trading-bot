@@ -1,3 +1,36 @@
 [
- {"name": "Irimi Labs", "handle": "@irimilabs", "channel_id": "UC7R-EQNAGgFVipap8BWiT4g", "added": "2026-12-26"}
+ {
+  "name": "Irimi Labs",
+  "handle": "@irimilabs",
+  "channel_id": "UC7R-EQNAGgFVipap8BWiT4g",
+  "added": "2026-12-26"
+ },
+ {
+  "name": "Quantified Strategies",
+  "handle": "@QuantifiedStrategies",
+  "channel_id": "UCBP0QGCn6bKRHJRsEmh7Q5A",
+  "added": "2026-12-26",
+  "why": "rule-based backtests of short-term ETF strategies; good idea mine, check claims"
+ },
+ {
+  "name": "Robot Wealth",
+  "handle": "@RobotWealth",
+  "channel_id": "UCd8VBh-GM3ZtE8JxR6fwR4A",
+  "added": "2026-12-26",
+  "why": "practitioner quant research, careful about overfitting"
+ },
+ {
+  "name": "Algo Trading with Kevin Davey",
+  "handle": "@AlgoTradingwithKevinDavey",
+  "channel_id": "UCjTZtWVBchDTJuxy_7GjySQ",
+  "added": "2026-12-26",
+  "why": "systematic strategy building and robustness testing"
+ },
+ {
+  "name": "Alpha Architect",
+  "handle": "@AlphaArchitect",
+  "channel_id": "UCAAsCF_TbSpAjNBplgkPAfw",
+  "added": "2026-12-26",
+  "why": "evidence-based factor research summaries"
+ }
 ]

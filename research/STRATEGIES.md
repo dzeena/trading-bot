@@ -72,3 +72,5 @@ Accounts under $25,000 get at most 3 day trades per 5 business days, so every in
 | Oil-to-stocks lag (hold SPY a week after oil fell, else IEF) | SPY, CL=F daily, 2000 → | +16% test vs SPY +78%; corr 0.82 | ❌ | 2026-12-25 | `runs/2026_12_25a_oil_stocks_lag.py` |
 | Industries lead the market (IEF when energy beat SPY last month, else SPY) | SPY, XLE, IEF monthly, 2002 → | Test Sharpe 0.94 vs SPY 0.74, −13% DD, but validation 0.44 and lost in 1999–2002 | ❌ | 2026-12-25 | `runs/2026_12_25b_industries_lead.py` |
 | Currency time-series momentum (7 currency ETFs incl. UUP) | FXE/FXY/FXA/FXB/FXC/FXF/UUP, 2007 → | −1.7% test; validation −0.59; corr 0.01 | ❌ | 2026-12-25 | `runs/2026_12_25c_new_idea.py` |
+| Month-end stock/bond rebalancing flows (SPY or TLT, last 5 days) | SPY, TLT daily, 2002 → | +17.9% test, Sharpe 0.60, −8% DD, corr 0.15 (15% invested) | 👀 | 2026-12-26 | `runs/2026_12_26a_rebalancing_flows.py` |
+| 2× trend + rebalancing sleeve on cash days | SPY, SSO, TLT daily | Reported +14.6%/yr but same-close fills; next-open 11.4%/yr < SPY 12.1% (reviewer FAIL) | ❌ | 2026-12-26 | `runs/2026_12_26b_trend_plus_rebalancing.py` |

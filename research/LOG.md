@@ -589,3 +589,22 @@ Three hypotheses tested in parallel by subagents. Reports are in `research/runs/
 - Honest status: 52 ideas tested, 0 pass the strict bar. The weekly recap (Dec 27) will put the decision to the user:
   continue daily, cut to 2–3×/week, or go live with the higher-risk 2× S&P trend (paper bot still in cash).
 - User: nothing needed.
+
+## 2026-12-26 (a, b, main chat): month-end stock/bond rebalancing flows; 2× trend + rebalancing sleeve
+User asked for better sources and a deeper search. Added YouTube channels (Quantified Strategies, Robot Wealth,
+Kevin Davey, Alpha Architect) to `research/sources/youtube_channels.json`; named Concretum Group, Robot Wealth,
+Quantitativo and new NBER/SSRN papers as written sources in PROTOCOL step 1.
+
+| (return / Sharpe / max DD) | Chosen | Validation | Test | Test 2× costs | SPY B&H test | Verdict |
+|---|---|---|---|---|---|---|
+| **H-a** month-end rebalancing sleeve (Harvey, Mazzoleni & Melone 2025, NBER w33554): 5 days before month end, SPY−TLT MTD > 2% → TLT, < −2% → SPY, else cash; next-open entry | K=5, thr 2%, exit month-end close | +26.9% / 0.68 (pass) | +17.9% / 0.60 / −7.9% (38 trades, exposure 15%, corr 0.15) | +16.1% / 0.55 | +74.7% / 0.74 / −22.1% | **WATCH** (real but small; older 1993–2002 Sharpe 0.93) |
+| **H-b** frozen 2× trend + H-a sleeve on its cash days (pre-registered) | — | CAGR 25.4% / 0.99 | reported CAGR 14.6% / 0.71 / −22.4% | 14.3% | CAGR 12.1% / 0.74 | **REJECTED by reviewer** |
+
+- H-a: both sides beat same-length windows in every segment (SPY side t = 2.2 / 2.4 / 1.5). K=5 is the grid edge
+  (K=1–3 weak), and the reviewer found the plain calendar hold (SPY in the last 5 days) does as well, so much of
+  this may be the turn-of-month effect rather than the rebalancing signal.
+- H-b: the 26b script filled at the same close the signal used (close-to-close weights). With next-open fills the
+  reviewer measured test CAGR 11.4% / Sharpe 0.59 / −26.9% (below SPY's 12.1%), 9.6% one day late; the sleeve's
+  gain rests on 8 test trades, the top 3 giving 99%. Review: `research/reviews/2026-12-26_sso_trend200_rebal.md`.
+  Lesson: combination scripts must reuse the next-open fill model (`run`/`next_open`), never close-to-close weights.
+- Not frozen. The frozen v1 stays unchanged.

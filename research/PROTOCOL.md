@@ -25,7 +25,8 @@ Goal: find strategies with a REAL, durable edge, not the best-looking backtest.
 1. `git pull`. Read this file, `research/LOG.md` (latest entries), `research/CANDIDATES.md` and `research/QUEUE.md`.
    **Find new ideas (about 10 minutes, every run):** web-search for well-documented short-term strategies that fit
    the user's goals (academic papers, SSRN/NBER summaries, reputable practitioner research such as AQR, Alpha
-   Architect, Quantpedia). Add 1–2 that are new (not in LOG, STRATEGIES or QUEUE, and not an exhausted family) to
+   Architect, Quantpedia, Concretum Group (Zarattini et al. on SSRN), Robot Wealth, Quantitativo; new NBER/SSRN
+   working papers on flows and calendar effects). Add 1–2 that are new (not in LOG, STRATEGIES or QUEUE, and not an exhausted family) to
    `research/QUEUE.md` with their source, in the rank that fits. Prefer evidence from several studies or periods
    over a single backtest.
    **YouTube channels the user follows (every run, ~2 minutes):** run `python3 research/sources/youtube_watch.py`.
@@ -37,7 +38,8 @@ Goal: find strategies with a REAL, durable edge, not the best-looking backtest.
    settings if the title or description gives them. Mention new videos and what you did with them in the
    LOG entry, then run the script again with `--mark`. Channel strategies get no shortcut: same splits, costs,
    bar, reviewer, and the user's approval before any paper trading. To add a channel, append it to
-   `research/sources/youtube_channels.json`.
+   `research/sources/youtube_channels.json`. A newly added channel lists its ~15 latest videos once; triage them
+   in one pass. YouTube sometimes answers the feed with 503 when busy: skip it that run, don't retry in a loop.
 2. Take the top **3** untested ideas from `research/QUEUE.md` (skip one only if its data is unavailable; say why
    in the LOG), and when done move them to its "Done" section with verdict and LOG date. Test them **in parallel with 3 subagents** (one each) to
    maximise throughput (user's goal 2026-12-16: land on a strategy as fast as possible; runs stay daily).
