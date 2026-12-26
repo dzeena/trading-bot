@@ -1,0 +1,8 @@
+{
+ "Q-U6n7-buNQ": {"channel": "Irimi Labs", "date": "2026-12-26", "title": "Moving Average Crossover Explained | Zero to Quant Ep. 4", "outcome": "already tested: 20/50-day crossover rejected 2026-12-07; price vs 200-day (2x) is the frozen sso_trend200_v1"},
+ "owvHGWypCUE": {"channel": "Irimi Labs", "date": "2026-12-25", "title": "How a Low Win Rate Can Still Make Money", "outcome": "concept (win rate vs payoff), not a strategy"},
+ "zzkcRCNJYes": {"channel": "Irimi Labs", "date": "2026-12-25", "title": "Pairs Trading | Zero to Quant Ep1", "outcome": "already tested: IWM/SPY, XLK/QQQ ratio reversion rejected 2026-12-22; GDX/GLD rejected 2026-12-23"},
+ "D0MwEtfPQPo": {"channel": "Irimi Labs", "date": "2026-12-25", "title": "Mean Reversion Explained | Zero to Quant Ep. 3", "outcome": "already tested: RSI(2), IBS, weekly reversal (see STRATEGIES section 2)"},
+ "_dg5RLj5IPI": {"channel": "Irimi Labs", "date": "2026-12-24", "title": "Overnight Returns Explained", "outcome": "already tested: overnight-only SPY/QQQ/IWM rejected 2026-12-05 (costs eat the gain)"},
+ "pvmWUV1-QQA": {"channel": "Irimi Labs", "date": "2026-12-24", "title": "Momentum Trading Explained | Zero to Quant Ep. 2", "outcome": "already tested: momentum family exhausted 2026-12-16/17"}
+}

@@ -28,6 +28,16 @@ Goal: find strategies with a REAL, durable edge, not the best-looking backtest.
    Architect, Quantpedia). Add 1–2 that are new (not in LOG, STRATEGIES or QUEUE, and not an exhausted family) to
    `research/QUEUE.md` with their source, in the rank that fits. Prefer evidence from several studies or periods
    over a single backtest.
+   **YouTube channels the user follows (every run, ~2 minutes):** run `python3 research/sources/youtube_watch.py`.
+   For each new video that names a concrete, testable strategy: if it (or its family) is already in LOG,
+   STRATEGIES or QUEUE, note "already tested" with the LOG date; otherwise add it to the **top** of
+   `research/QUEUE.md` with the video link as its source (the user asked for these to be tested first).
+   Concept videos (no rules) are just noted. Only titles and descriptions are readable from here (no
+   transcripts), so test the standard documented version of the named strategy, plus the video's specific
+   settings if the title or description gives them. Mention new videos and what you did with them in the
+   LOG entry, then run the script again with `--mark`. Channel strategies get no shortcut: same splits, costs,
+   bar, reviewer, and the user's approval before any paper trading. To add a channel, append it to
+   `research/sources/youtube_channels.json`.
 2. Take the top **3** untested ideas from `research/QUEUE.md` (skip one only if its data is unavailable; say why
    in the LOG), and when done move them to its "Done" section with verdict and LOG date. Test them **in parallel with 3 subagents** (one each) to
    maximise throughput (user's goal 2026-12-16: land on a strategy as fast as possible; runs stay daily).
