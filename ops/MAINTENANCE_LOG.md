@@ -83,3 +83,34 @@ One entry per weekly maintenance run (see `ops/MAINTAINER.md`), newest last.
   trig_014cwRa64NRhYoGpLj3CTDp2 are enabled again; fresh-session trig_01Smx2wtLFv1FzZ7yvzZ7PTm and
   trig_01NYdorDWzSBoA6d8MSPaLBe are paused. Do not switch to fresh sessions again until a routine can be given the
   repository. The next research run repeats the top 3 queue ideas.
+
+## 2026-12-26
+**Problems found**
+- **My Dec 21 switch to fresh-session routines cost a research run.** Fresh routines get no GitHub write access to
+  this repo, so the Dec 21 run's work was refused at push and lost (see the Dec 22 note above; the main chat reverted
+  it). The old persistent research and recap tasks are enabled again; the four fresh-session copies are paused.
+  Lesson for future runs: before proposing a scheduling change, check that the new setup can push.
+- **Dec 23 health check failed, correctly.** Yahoo returned an empty newest close, so the bot skipped acting on the
+  Dec 22 close. The alert worked as intended; PR #2 (merged Dec 25) now fills the gap from Alpaca daily bars and
+  adds `tests/test_close_fallback.py`. Every bot and health-check run since is green (Dec 24 and 25 included).
+- Bot bought 7.88 SSO on Dec 24 (SPY crossed back above its 200-day average). It holds SSO; health check agrees.
+- Research ran every weekday Dec 22–26 (15 ideas, none qualified; 2026-12-26 rebalancing-flows WATCH). PROTOCOL now
+  also checks the user's YouTube channels. QUEUE "Up next" is down to 6 ideas (from 9): runs test 3 a day and add
+  about 2, so it shrinks by ~1 a day. Not dry yet; the research run's own idea search is the right place to refill.
+- The `IEF -3e-07` leftover in `bot/state.json` is harmless (ignored by the bot's $1 minimum order, the health check
+  and the dashboard). Closing this item: not worth a trading-code PR.
+- Tests: 8/8, 10/10, 3/3.
+
+**Fixed (on main)**
+- 123306f: the health-check workflow runs every `tests/test_*.py` file instead of a fixed list, so new tests are
+  picked up automatically. README test line updated.
+
+**Proposed**
+- None.
+
+**Needs the user**
+- Nothing.
+
+**Ideas for next time**
+- Watch the queue depth; if "Up next" falls below 3, add well-sourced ideas in maintenance.
+- First SSO sell will be the first full round trip for `sso_trend200_v1`; check the bot books it cleanly.
