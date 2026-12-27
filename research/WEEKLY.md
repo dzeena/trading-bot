@@ -43,3 +43,18 @@ RECOMMENDATIONS:
 1. You: have the daily research task start a fresh session each run, or move it off the busy evening slot, so it stops hitting the usage limit.
 2. Research: next from the queue are inverse-VIX (SVXY) when calm, IWM/SPY pairs, and post-earnings drift.
 3. Before any real money, give the 2x S&P paper run at least one buy and sell.
+
+## 2026-12-27
+
+Week to Dec 27. Pushes OK. One failed run: the Dec 23 health check (Yahoo gave an empty close, so the bot skipped a day). Fixed Dec 25 with an Alpaca fallback; every run since has passed.
+
+TESTED (14 ideas): SVXY calm-market, ETF pairs, weekly stock reversal, small-cap catch-up, high-volume stocks, gold miners vs gold, dividend timing, stock seasonality, gold after drops, oil signal, energy-leads-market, currency trends, 2x trend + rebalancing: all rejected. Month-end stock/bond rebalancing: WATCH (small edge, mostly cash).
+
+CANDIDATES: none new. Still only the frozen higher-risk 2x S&P trend (test CAGR 16.8%, Sharpe 0.75, max DD -42%).
+
+PRACTICE: bought 7.88 SSO ($502) on Dec 24 when SPY crossed above its 200-day line. Value $502.52, at peak, not halted. Week about 0% (in cash until Dec 24) vs SPY +3.3%.
+
+RECOMMENDATIONS:
+1. Your call: 55 ideas tested, none pass the strict bar. Keep daily research, cut to 3x/week, or plan a small live start with 2x S&P after its first paper sell.
+2. Optional: an Alpha Vantage API key would unblock the earnings and insider ideas.
+3. Research next: bonds after VIX spikes, country-ETF reversal.
