@@ -1,8 +1,428 @@
 {
- "Q-U6n7-buNQ": {"channel": "Irimi Labs", "date": "2026-12-26", "title": "Moving Average Crossover Explained | Zero to Quant Ep. 4", "outcome": "already tested: 20/50-day crossover rejected 2026-12-07; price vs 200-day (2x) is the frozen sso_trend200_v1"},
- "owvHGWypCUE": {"channel": "Irimi Labs", "date": "2026-12-25", "title": "How a Low Win Rate Can Still Make Money", "outcome": "concept (win rate vs payoff), not a strategy"},
- "zzkcRCNJYes": {"channel": "Irimi Labs", "date": "2026-12-25", "title": "Pairs Trading | Zero to Quant Ep1", "outcome": "already tested: IWM/SPY, XLK/QQQ ratio reversion rejected 2026-12-22; GDX/GLD rejected 2026-12-23"},
- "D0MwEtfPQPo": {"channel": "Irimi Labs", "date": "2026-12-25", "title": "Mean Reversion Explained | Zero to Quant Ep. 3", "outcome": "already tested: RSI(2), IBS, weekly reversal (see STRATEGIES section 2)"},
- "_dg5RLj5IPI": {"channel": "Irimi Labs", "date": "2026-12-24", "title": "Overnight Returns Explained", "outcome": "already tested: overnight-only SPY/QQQ/IWM rejected 2026-12-05 (costs eat the gain)"},
- "pvmWUV1-QQA": {"channel": "Irimi Labs", "date": "2026-12-24", "title": "Momentum Trading Explained | Zero to Quant Ep. 2", "outcome": "already tested: momentum family exhausted 2026-12-16/17"}
+ "Q-U6n7-buNQ": {
+  "channel": "Irimi Labs",
+  "date": "2026-12-26",
+  "title": "Moving Average Crossover Explained | Zero to Quant Ep. 4",
+  "outcome": "already tested: 20/50-day crossover rejected 2026-12-07; price vs 200-day (2x) is the frozen sso_trend200_v1"
+ },
+ "owvHGWypCUE": {
+  "channel": "Irimi Labs",
+  "date": "2026-12-25",
+  "title": "How a Low Win Rate Can Still Make Money",
+  "outcome": "concept (win rate vs payoff), not a strategy"
+ },
+ "zzkcRCNJYes": {
+  "channel": "Irimi Labs",
+  "date": "2026-12-25",
+  "title": "Pairs Trading | Zero to Quant Ep1",
+  "outcome": "already tested: IWM/SPY, XLK/QQQ ratio reversion rejected 2026-12-22; GDX/GLD rejected 2026-12-23"
+ },
+ "D0MwEtfPQPo": {
+  "channel": "Irimi Labs",
+  "date": "2026-12-25",
+  "title": "Mean Reversion Explained | Zero to Quant Ep. 3",
+  "outcome": "already tested: RSI(2), IBS, weekly reversal (see STRATEGIES section 2)"
+ },
+ "_dg5RLj5IPI": {
+  "channel": "Irimi Labs",
+  "date": "2026-12-24",
+  "title": "Overnight Returns Explained",
+  "outcome": "already tested: overnight-only SPY/QQQ/IWM rejected 2026-12-05 (costs eat the gain)"
+ },
+ "pvmWUV1-QQA": {
+  "channel": "Irimi Labs",
+  "date": "2026-12-24",
+  "title": "Momentum Trading Explained | Zero to Quant Ep. 2",
+  "outcome": "already tested: momentum family exhausted 2026-12-16/17"
+ },
+ "M2AgeNRPhvs": {
+  "channel": "Irimi Labs",
+  "date": "2026-12-28",
+  "title": "What Holding a Winner Really Takes",
+  "outcome": "see LOG"
+ },
+ "3uwJklJX7_M": {
+  "channel": "Irimi Labs",
+  "date": "2026-12-28",
+  "title": "The Kelly Criterion Explained | Zero to Quant Ep. 6",
+  "outcome": "see LOG"
+ },
+ "9BwH1ldnfu0": {
+  "channel": "Irimi Labs",
+  "date": "2026-12-27",
+  "title": "iPhone vs. Apple Stock",
+  "outcome": "see LOG"
+ },
+ "_XeYOirOsbo": {
+  "channel": "Irimi Labs",
+  "date": "2026-12-27",
+  "title": "Look-Ahead Bias Explained | Zero to Quant Ep. 5",
+  "outcome": "see LOG"
+ },
+ "V19yP8WpdAc": {
+  "channel": "Irimi Labs",
+  "date": "2026-12-26",
+  "title": "Perfect Market Timing vs. Just Holding",
+  "outcome": "see LOG"
+ },
+ "3jJ2wcnhIYE": {
+  "channel": "Quantified Strategies",
+  "date": "2026-12-28",
+  "title": "TLT 50 Day Moving Average Strategy Backtest",
+  "outcome": "see LOG"
+ },
+ "stL4xluTSGE": {
+  "channel": "Quantified Strategies",
+  "date": "2026-12-28",
+  "title": "Williams %R Strategy Tested on 101 Nasdaq-100 Stocks: Which Stock Won?",
+  "outcome": "see LOG"
+ },
+ "d_asEKg_PPk": {
+  "channel": "Quantified Strategies",
+  "date": "2026-12-25",
+  "title": "Williams %R Strategy Tested on 101 Nasdaq-100 Stocks: Which Stock Won?",
+  "outcome": "see LOG"
+ },
+ "QWWVcXvXnRI": {
+  "channel": "Quantified Strategies",
+  "date": "2026-12-23",
+  "title": "Does RSI, EMA & VWAP Really Work for S&P 500 Futures?",
+  "outcome": "see LOG"
+ },
+ "NNx06lm25lk": {
+  "channel": "Quantified Strategies",
+  "date": "2026-12-23",
+  "title": "QQQ Pullback Strategy Delivers 75.8% Wins",
+  "outcome": "see LOG"
+ },
+ "9N1jHH1jHBs": {
+  "channel": "Quantified Strategies",
+  "date": "2026-12-21",
+  "title": "10 Price Action Trading Strategies Explained",
+  "outcome": "see LOG"
+ },
+ "y_Vwox648ek": {
+  "channel": "Quantified Strategies",
+  "date": "2026-12-21",
+  "title": "Do More Trading Indicators Improve Results? We Tested 100 Stocks",
+  "outcome": "see LOG"
+ },
+ "djVbyVCGrPI": {
+  "channel": "Quantified Strategies",
+  "date": "2026-12-19",
+  "title": "3 Gold Trading Strategies Backtested",
+  "outcome": "see LOG"
+ },
+ "Y3nbUdDNNjo": {
+  "channel": "Quantified Strategies",
+  "date": "2026-12-18",
+  "title": "A Simple SPY, GLD and TLT Strategy Put to the Test",
+  "outcome": "see LOG"
+ },
+ "LfbSuGn5ZCU": {
+  "channel": "Quantified Strategies",
+  "date": "2026-12-17",
+  "title": "12 Mean Reversion Strategies Backtested",
+  "outcome": "see LOG"
+ },
+ "enewavQAmZg": {
+  "channel": "Quantified Strategies",
+  "date": "2026-12-16",
+  "title": "Mean Reversion vs Trend Following: What Actually Works?",
+  "outcome": "see LOG"
+ },
+ "0XwVjd1aHQw": {
+  "channel": "Quantified Strategies",
+  "date": "2026-12-15",
+  "title": "SuperTrend SPY Strategy Delivers 75% Wins",
+  "outcome": "see LOG"
+ },
+ "Prbu37wpVnA": {
+  "channel": "Quantified Strategies",
+  "date": "2026-12-14",
+  "title": "What Happens to an S&P 500 Strategy When Bond Yields Fall?",
+  "outcome": "see LOG"
+ },
+ "sJluCFxNkSg": {
+  "channel": "Quantified Strategies",
+  "date": "2026-12-13",
+  "title": "5 Day Low Strategy for S&P 500 Pullbacks",
+  "outcome": "see LOG"
+ },
+ "G_U1v2pkiB8": {
+  "channel": "Quantified Strategies",
+  "date": "2026-12-11",
+  "title": "Best Swing Trading Indicator for Risk Adjusted Returns",
+  "outcome": "see LOG"
+ },
+ "8KX8j7Ca_4k": {
+  "channel": "Robot Wealth",
+  "date": "2026-12-15",
+  "title": "Do stop losses actually manage your risk?",
+  "outcome": "see LOG"
+ },
+ "G8hwHwKhk5k": {
+  "channel": "Robot Wealth",
+  "date": "2026-11-23",
+  "title": "What I can teach you about a trade I can't share",
+  "outcome": "see LOG"
+ },
+ "cCEmQcC1PR8": {
+  "channel": "Robot Wealth",
+  "date": "2026-10-21",
+  "title": "3 questions that catch an overfit strategy",
+  "outcome": "see LOG"
+ },
+ "5CB6KZLIrKY": {
+  "channel": "Robot Wealth",
+  "date": "2026-10-21",
+  "title": "Is your parameter overfit? Try this check",
+  "outcome": "see LOG"
+ },
+ "DqQylskXPGQ": {
+  "channel": "Robot Wealth",
+  "date": "2026-09-30",
+  "title": "My backtest got better. Is it overfitting?",
+  "outcome": "see LOG"
+ },
+ "b1KIIuToTiY": {
+  "channel": "Robot Wealth",
+  "date": "2026-09-24",
+  "title": "The difference is indistinguishable from noise",
+  "outcome": "see LOG"
+ },
+ "cD2miW137_M": {
+  "channel": "Robot Wealth",
+  "date": "2026-09-24",
+  "title": "40% vol is insane!!",
+  "outcome": "see LOG"
+ },
+ "1R95Pj6Tu6w": {
+  "channel": "Robot Wealth",
+  "date": "2026-09-24",
+  "title": "The answer is not one brilliant trading strategy - it's a portfolio",
+  "outcome": "see LOG"
+ },
+ "EN_pqr1wCVY": {
+  "channel": "Robot Wealth",
+  "date": "2026-09-24",
+  "title": "You don't learn to trade by building models",
+  "outcome": "see LOG"
+ },
+ "xIgTl6kvgLA": {
+  "channel": "Robot Wealth",
+  "date": "2026-09-24",
+  "title": "The two mistakes technically-minded traders make",
+  "outcome": "see LOG"
+ },
+ "yQR5jqrQtqg": {
+  "channel": "Robot Wealth",
+  "date": "2026-09-24",
+  "title": "Do you like complexity more than money? #shorts",
+  "outcome": "see LOG"
+ },
+ "16vN9bRRGKY": {
+  "channel": "Robot Wealth",
+  "date": "2026-09-20",
+  "title": "Don't build an AI stock picker if you like money!",
+  "outcome": "see LOG"
+ },
+ "ltx6EkrDj_c": {
+  "channel": "Robot Wealth",
+  "date": "2026-09-04",
+  "title": "The wealth management rebalance trade",
+  "outcome": "see LOG"
+ },
+ "pp6-OpLcOQI": {
+  "channel": "Robot Wealth",
+  "date": "2026-09-04",
+  "title": "What's a backtest for?",
+  "outcome": "see LOG"
+ },
+ "D80c5N1cnEg": {
+  "channel": "Robot Wealth",
+  "date": "2026-09-04",
+  "title": "Backtesting is not research!",
+  "outcome": "see LOG"
+ },
+ "aF9QynqcmpM": {
+  "channel": "Algo Trading with Kevin Davey",
+  "date": "2026-12-14",
+  "title": "I Tested a Viewer's RSI + Bollinger + ADX Algo Strategy 220 Times - 20 Passed",
+  "outcome": "see LOG"
+ },
+ "TTpa7PNvdoM": {
+  "channel": "Algo Trading with Kevin Davey",
+  "date": "2026-12-09",
+  "title": "How Do Pro Traders Use AI?",
+  "outcome": "see LOG"
+ },
+ "X_wzFez91os": {
+  "channel": "Algo Trading with Kevin Davey",
+  "date": "2026-12-08",
+  "title": "Can ChatGPT Build a Trading Strategy?",
+  "outcome": "see LOG"
+ },
+ "QXy3n5JxbEE": {
+  "channel": "Algo Trading with Kevin Davey",
+  "date": "2026-12-08",
+  "title": "AI Trading for Beginners: How I'd Start Algo Trading in 2027",
+  "outcome": "see LOG"
+ },
+ "A9jMDTJQF2E": {
+  "channel": "Algo Trading with Kevin Davey",
+  "date": "2026-12-04",
+  "title": "+24.8% in 2026 - 12 Algo Strategies, Real Money",
+  "outcome": "see LOG"
+ },
+ "pXRvjcvCcaw": {
+  "channel": "Algo Trading with Kevin Davey",
+  "date": "2026-11-16",
+  "title": "Buy When RSI Is Overbought? 13 of 220 Tests Passed",
+  "outcome": "see LOG"
+ },
+ "Wm8z-LaoM30": {
+  "channel": "Algo Trading with Kevin Davey",
+  "date": "2026-11-06",
+  "title": "+22.6% in 2026 - 12 Algo Strategies, Real Money",
+  "outcome": "see LOG"
+ },
+ "yDWR55beBBo": {
+  "channel": "Algo Trading with Kevin Davey",
+  "date": "2026-11-02",
+  "title": "I Tested Bollinger Bands On 220 Markets/Bar Sizes — It Took First Place",
+  "outcome": "see LOG"
+ },
+ "05woV1EE05E": {
+  "channel": "Algo Trading with Kevin Davey",
+  "date": "2026-10-15",
+  "title": "I Backtested The MACD 220 Times — 6 Passed, 214 Failed",
+  "outcome": "see LOG"
+ },
+ "2_65ltlVHuY": {
+  "channel": "Algo Trading with Kevin Davey",
+  "date": "2026-10-05",
+  "title": "+52.2% in 2026 - Algo Trading Portfolio",
+  "outcome": "see LOG"
+ },
+ "53oiIN5VxoE": {
+  "channel": "Algo Trading with Kevin Davey",
+  "date": "2026-10-01",
+  "title": "I Tested The RSI On 220 Markets — Best Result: $436,888",
+  "outcome": "see LOG"
+ },
+ "oWjxZxIMGBM": {
+  "channel": "Algo Trading with Kevin Davey",
+  "date": "2026-09-23",
+  "title": "TheTradingMasterClass Dot Com - Kevin Davey, Perry Kaufman #p3 #shorts",
+  "outcome": "see LOG"
+ },
+ "Xi-uOQqaK_Q": {
+  "channel": "Algo Trading with Kevin Davey",
+  "date": "2026-09-22",
+  "title": "TheTradingMasterClass Dot Com - Kevin Davey, Perry Kaufman #p4 #shorts",
+  "outcome": "see LOG"
+ },
+ "JZocVRhkNv4": {
+  "channel": "Algo Trading with Kevin Davey",
+  "date": "2026-09-21",
+  "title": "TheTradingMasterClass Dot Com - Kevin Davey, Perry Kaufman #K8 #shorts",
+  "outcome": "see LOG"
+ },
+ "3TOda7kB1Bs": {
+  "channel": "Algo Trading with Kevin Davey",
+  "date": "2026-09-20",
+  "title": "TheTradingMasterClass.com  Sept 24-26, 2026 #shorts",
+  "outcome": "see LOG"
+ },
+ "4F1tB9cuI3s": {
+  "channel": "Alpha Architect",
+  "date": "2026-12-22",
+  "title": "How to invest $1,000 in 2027 (w/ Wes Gray)",
+  "outcome": "see LOG"
+ },
+ "iSc_l1VtnYo": {
+  "channel": "Alpha Architect",
+  "date": "2026-12-12",
+  "title": "I’ll teach you everything about factor investing",
+  "outcome": "see LOG"
+ },
+ "_vQRvV-Ym7o": {
+  "channel": "Alpha Architect",
+  "date": "2026-11-17",
+  "title": "Is Deep Value Back? The Case for Concentrated Value | QVAL ETF",
+  "outcome": "see LOG"
+ },
+ "Z4NwFKP2WDY": {
+  "channel": "Alpha Architect",
+  "date": "2026-11-09",
+  "title": "Are Value and Momentum Still Everywhere?",
+  "outcome": "see LOG"
+ },
+ "zSbAslTDj04": {
+  "channel": "Alpha Architect",
+  "date": "2026-10-26",
+  "title": "The Trend Following Diversification Myth.",
+  "outcome": "see LOG"
+ },
+ "eaLLDk3mFRM": {
+  "channel": "Alpha Architect",
+  "date": "2026-10-23",
+  "title": "Everyone Is Doing the Retirement Math Wrong (w/ Jason Buck)",
+  "outcome": "see LOG"
+ },
+ "tV7xhxPWdkA": {
+  "channel": "Alpha Architect",
+  "date": "2026-10-22",
+  "title": "You Probably Won’t Earn 7% in Stocks (w/ Jason Buck)",
+  "outcome": "see LOG"
+ },
+ "eLnT100NzYs": {
+  "channel": "Alpha Architect",
+  "date": "2026-10-19",
+  "title": "You Probably Won’t Earn 7% in Stocks (w/ Jason Buck)",
+  "outcome": "see LOG"
+ },
+ "W8AoDitiHaA": {
+  "channel": "Alpha Architect",
+  "date": "2026-10-15",
+  "title": "What is Dual Momentum Investing?",
+  "outcome": "see LOG"
+ },
+ "0aWc4UngeY0": {
+  "channel": "Alpha Architect",
+  "date": "2026-10-13",
+  "title": "The Paper That Changed Momentum Investing Forever",
+  "outcome": "see LOG"
+ },
+ "BPQVEeenhT8": {
+  "channel": "Alpha Architect",
+  "date": "2026-10-12",
+  "title": "The Paper That Changed Momentum Investing Forever",
+  "outcome": "see LOG"
+ },
+ "9ZsCV8Ikk4U": {
+  "channel": "Alpha Architect",
+  "date": "2026-10-05",
+  "title": "The Market Is Quietly Shifting. What Factor Investing Means for Your ETF Portfolio",
+  "outcome": "see LOG"
+ },
+ "zNzbIoSPu7g": {
+  "channel": "Alpha Architect",
+  "date": "2026-09-28",
+  "title": "Why ETF Liquidity Doesn't Work Like You Think",
+  "outcome": "see LOG"
+ },
+ "OHuTgberCNI": {
+  "channel": "Alpha Architect",
+  "date": "2026-09-14",
+  "title": "Stop buying the dip.",
+  "outcome": "see LOG"
+ },
+ "celOBI7q4z0": {
+  "channel": "Alpha Architect",
+  "date": "2026-09-03",
+  "title": "The Best Portfolio Diversifiers for Stock Market Crashes",
+  "outcome": "see LOG"
+ }
 }
