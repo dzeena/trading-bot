@@ -608,3 +608,45 @@ Quantitativo and new NBER/SSRN papers as written sources in PROTOCOL step 1.
   gain rests on 8 test trades, the top 3 giving 99%. Review: `research/reviews/2026-12-26_sso_trend200_rebal.md`.
   Lesson: combination scripts must reuse the next-open fill model (`run`/`next_open`), never close-to-close weights.
 - Not frozen. The frozen v1 stays unchanged.
+
+## 2026-12-28 (a, b, c): TLT MA trend and SPY falling-yields filter (user's YouTube channels), flight to quality
+**YouTube triage (first full pass of the channels added 2026-12-26: 65 videos, all marked seen).**
+- **New and testable, queued at the top and tested today:** Quantified Strategies "TLT 50 Day Moving Average Strategy
+  Backtest" (H41) and "What Happens to an S&P 500 Strategy When Bond Yields Fall?" (H42).
+- **Already tested (family and LOG date):**
+  - RSI, Bollinger, MACD and RSI+Bollinger+ADX (Kevin Davey; Quantified Strategies "RSI, EMA & VWAP"): 2026-12-05 lab,
+    2026-12-07 SMA crossover.
+  - QQQ pullback, 5-day-low pullback, 12 mean-reversion strategies, Williams %R on Nasdaq stocks: index/stock dip
+    buying, an exhausted family (2026-12-05, 2026-12-11, 2026-12-22 weekly reversal).
+  - SuperTrend SPY: index trend following (2026-12-07, 2026-12-16).
+  - "A simple SPY, GLD and TLT strategy" / dual momentum (Alpha Architect): 2026-12-05 GEM, 2026-12-07 GTAA,
+    2026-12-16 rotation.
+  - S&P MA with volatility exits (Davey/Kaufman short): 2026-12-16 volatility-managed.
+  - "The wealth management rebalance trade" (Robot Wealth): 2026-12-26 rebalancing flows (WATCH).
+  - Value/momentum factor ETFs: cross-sectional momentum is exhausted; value is long-term only.
+- **Not testable here:** oil backwardation (needs futures curves) and the Gold strategies video (rules not in the
+  description).
+- **Concept videos, no rules:** Irimi Labs (Kelly, look-ahead bias, market timing), Robot Wealth (overfitting, stops,
+  portfolios), Alpha Architect (diversifiers, 7% returns, ETF liquidity), Davey AI videos.
+
+| (return / Sharpe / max DD) | Chosen | Validation | Test | Test 2× costs | SPY B&H test | Verdict |
+|---|---|---|---|---|---|---|
+| **H41** TLT above its N-day SMA, else cash (video: N=50) | N 100, cash | +15.1% / 0.31 (fail) | −20.3% / −0.49 / −21.4% (44 trades) | Sharpe −0.53 | +74.3% / 0.76 / −21.3% | **REJECTED** |
+| **H42** SPY only while ^TNX < its N-day SMA, else IEF | N 50, IEF | +86% / 0.81 (pass) | +58.4% / 0.51 / −20.4% (55 SPY entries) | Sharpe 0.47 | +197% / 0.92 / −24.5% | **REJECTED** |
+| **H43** IEF for H days after VIX rises ≥ v% (Connolly, Stivers & Sun 2005) | IEF, v 15%, H 3 | +2.5% / 0.18 (fail) | +20.1% / 1.39 raw (−0.09 above T-bills) / −2.8% (42 trades) | Sharpe 1.26 raw | +72.6% / 0.72 / −22.1% | **REJECTED** |
+
+- H41: the video's 50-day setting was the worst of the 6. The rule worked in the 1986–2002 bond bull market (VUSTX
+  proxy: Sharpe 1.02) but not since 2003. Uncorrelated with SPY (−0.05), but no edge.
+- H42: SPY is positive whether the filter is on or off. The difference is never significant (t 0.6–1.3), so it is "long
+  SPY half the time" (correlation 0.73) and trailed SPY in every test year except 2022.
+- H43: about 90% in cash, so the raw Sharpe is T-bill interest. The Sharpe above T-bills is negative in every segment.
+  The bond rally after VIX jumps existed in 1990–2002 (t 1.9) but not since, consistent with the stock–bond
+  relationship changing.
+- Queue: #14, #16 and #17 moved to Done. Remaining: #15 country reversal (testable), plus data-blocked #3, #4, #5 and #8.
+
+### Recommendations / next steps
+- Research (next run): #15 country-ETF long-horizon reversal and two new ideas from the run's own search. The queue is
+  running low on testable ideas; the earnings and insider ideas need data access.
+- Honest status: 58 ideas tested, 0 pass the strict bar. The user's decision on research frequency is pending
+  (asked in the Dec 27 recap).
+- User: nothing needed beyond that decision.

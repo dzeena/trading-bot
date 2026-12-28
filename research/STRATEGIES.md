@@ -74,3 +74,6 @@ Accounts under $25,000 get at most 3 day trades per 5 business days, so every in
 | Currency time-series momentum (7 currency ETFs incl. UUP) | FXE/FXY/FXA/FXB/FXC/FXF/UUP, 2007 → | −1.7% test; validation −0.59; corr 0.01 | ❌ | 2026-12-25 | `runs/2026_12_25c_new_idea.py` |
 | Month-end stock/bond rebalancing flows (SPY or TLT, last 5 days) | SPY, TLT daily, 2002 → | +17.9% test, Sharpe 0.60, −8% DD, corr 0.15 (15% invested) | 👀 | 2026-12-26 | `runs/2026_12_26a_rebalancing_flows.py` |
 | 2× trend + rebalancing sleeve on cash days | SPY, SSO, TLT daily | Reported +14.6%/yr but same-close fills; next-open 11.4%/yr < SPY 12.1% (reviewer FAIL) | ❌ | 2026-12-26 | `runs/2026_12_26b_trend_plus_rebalancing.py` |
+| TLT moving-average trend (YouTube: Quantified Strategies) | TLT daily, 2003 → | −20% test; validation 0.31; worked only in 1986–2002 (proxy) | ❌ | 2026-12-28 | `runs/2026_12_28a_tlt_ma_trend.py` |
+| SPY only while 10-year yields fall, else IEF (YouTube: Quantified Strategies) | SPY, ^TNX daily, 1993 → | +58% test vs SPY +197%; no significant timing | ❌ | 2026-12-28 | `runs/2026_12_28b_spy_falling_yields.py` |
+| Flight to quality: IEF for 3 days after VIX jumps ≥ 15% | IEF, ^VIX daily, 2002 → | +20% test (mostly T-bill interest); validation 0.18 | ❌ | 2026-12-28 | `runs/2026_12_28c_flight_to_quality.py` |
