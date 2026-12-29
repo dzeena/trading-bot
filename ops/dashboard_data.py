@@ -145,12 +145,14 @@ def ds_account_equity_trades():
     held = ", ".join(sorted(holdings)) or "Cash"
     above = spy_close > sma200
     want = "SSO (2× S&P 500)" if above else "Cash"
+    # the bot only updates state.peak when it decides, so take the highest value seen (state, daily curve, now)
+    peak = max([float(st.get("peak", value)), value] + [r["bot"] for r in eq])
     acct = [{
         "strategy": st.get("strategy", cfg.get("strategy")), "mode": cfg.get("mode", "paper"),
-        "value": round(value, 2), "peak": round(float(st.get("peak", value)), 2), "start_value": start_capital,
+        "value": round(value, 2), "peak": round(peak, 2), "start_value": start_capital,
         "start_date": start_day.isoformat(), "return_pct": round((value / start_capital - 1) * 100, 2),
         "spy_return_pct": round((eq[-1]["spy"] / start_capital - 1) * 100, 2) if eq else None,
-        "drawdown_pct": round((value / float(st.get("peak", value)) - 1) * 100, 2),
+        "drawdown_pct": round((value / peak - 1) * 100, 2),
         "holding": held, "strategy_wants": want, "spy_close": round(spy_close, 2), "spy_sma200": round(sma200, 2),
         "spy_vs_sma_pct": round((spy_close / sma200 - 1) * 100, 2), "spy_close_date": sd[-1].isoformat(),
         "last_decision": st.get("last_decision_close"), "halted": bool(st.get("halted")),
