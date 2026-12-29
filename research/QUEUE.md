@@ -15,7 +15,9 @@ Do not add variants of exhausted families (see PROTOCOL step 2).
 | 4 | Treasury auction cycle: hold TLT/IEF from the day after a 10y/30y auction for ~5 days; avoid the days before | TLT, IEF | ~5 days | Lou, Yan & Zhang 2013 (Treasury yields rise before auctions, fall after) | Bonds, near-zero SPY correlation | normal |
 | 5 | Earnings announcement premium: buy large caps ~5 days before their scheduled report, sell the day after | S&P 100 stocks | ~5 days | Frazzini & Lamont 2007; Barber, De George, Lehavy & Trueman 2013 | Known calendar, short hold | normal |
 | 8 | Insider-buying clusters: buy large caps after 2+ insiders buy in the open market within 10 days, hold 10 days | S&P 100 stocks | ~10 days | Lakonishok & Lee 2001; Cohen, Malloy & Pomorski 2012 | Stock-specific, public data (Alpha Vantage INSIDER_TRANSACTIONS) | normal |
-| 15 | Long-horizon reversal across country ETFs: each year buy the 3–5 country ETFs furthest below their long-run price relative to the world; hold 12 months | ~16 country ETFs | 1 year | Balvers, Wu & Gilliland 2000, "Mean reversion across national stock markets...", J. Finance 55(2) | Strong evidence; long hold (long-term sleeve only) | normal |
+| 18 | Overnight-return persistence: rank S&P 100 (2005 list) by past-12-month cumulative close-to-open return; hold top 10 equal-weight, monthly | 68 S&P 100 stocks | 1 month | Lou, Polk & Skouras 2019, "A tug of war: Overnight versus intraday expected returns", J. Financial Economics 134(1) | New stock-level signal from prices only (may be judged near the momentum family) | normal |
+| 19 | Treasury month-end effect: hold IEF/TLT over the last 1–3 trading days of each month, else T-bills | IEF, TLT | 1–3 days | Hartley & Schwarz 2019, "Predictable End-of-Month Treasury Returns" (working paper); NY Fed Liberty Street Economics Sept 2024 | Bonds, short hold, low SPY corr (may overlap the 2026-12-26 rebalancing TLT leg) | normal |
+| 20 | Treasury curve carry: monthly, hold the Treasury ETF (SHY/IEI/IEF/TLT) with the highest carry + roll-down per unit of duration from ^IRX/^FVX/^TNX/^TYX; T-bills if none positive | Treasury ETFs | 1 month | Koijen, Moskowitz, Pedersen & Vrugt 2018, "Carry", J. Financial Economics 127(2) | Low SPY corr, published, Yahoo yields only | normal |
 
 ## Done
 (Move ideas here as `idea — verdict (LOG date)`.)
@@ -39,3 +41,6 @@ Do not add variants of exhausted families (see PROTOCOL step 2).
 - TLT moving-average trend (queue #16, YouTube: Quantified Strategies) — REJECTED: validation 0.31; test −20.3%; the video's 50-day was the worst setting (LOG 2026-12-28)
 - SPY with falling-yields filter (queue #17, YouTube: Quantified Strategies) — REJECTED: test CAGR 7.0% vs SPY 17.4%; filter timing not significant (LOG 2026-12-28)
 - Flight to quality, IEF after VIX jumps (queue #14) — REJECTED: validation 0.18; Sharpe above T-bills negative in every segment (LOG 2026-12-28)
+- Country-ETF long-horizon reversal (queue #15) — REJECTED: validation 0.37; −57% train drop; 30 trades (LOG 2026-12-29)
+- Large-cap low volatility, S&P 100 2005 list (Blitz & van Vliet 2007) — WATCH: test 8.5%/yr vs SPY 15.8%; no low-vol premium (long-short negative) (LOG 2026-12-29)
+- Month-end FX hedge-rebalancing flows, FXE/UUP (Melvin & Prins 2015) — REJECTED: no train edge; Sharpe above T-bills negative everywhere (LOG 2026-12-29)

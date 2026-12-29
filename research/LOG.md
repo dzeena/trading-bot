@@ -650,3 +650,27 @@ Quantitativo and new NBER/SSRN papers as written sources in PROTOCOL step 1.
 - Honest status: 58 ideas tested, 0 pass the strict bar. The user's decision on research frequency is pending
   (asked in the Dec 27 recap).
 - User: nothing needed beyond that decision.
+
+## 2026-12-29 (a, b, c): country-ETF reversal (queue #15), month-end FX hedge flows, large-cap low volatility
+No new YouTube videos. Three tests run in parallel by subagents; two came from the run's own idea search, because the
+queue's other ideas (#3, #4, #5, #8) are data-blocked. Reports are in `research/runs/results/2026_12_29{a,b,c}_*.md`.
+
+| (return / Sharpe / max DD) | Chosen | Validation | Test | Test 2× costs | SPY B&H test | Verdict |
+|---|---|---|---|---|---|---|
+| **H44** buy the N country ETFs with the worst L-year return, hold to the next rebalance (Balvers, Wu & Gilliland 2000) | L 5y, N 3, annual | +32% / 0.37 (fail) | +83% / 0.81 / −22.6% (6 trades) | Sharpe 0.81 | +71% / 0.70 / −24.5% | **REJECTED** |
+| **H45** month-end FX hedge flows: FXE if US beat foreign stocks month-to-date, UUP if not, held to the last day's open (Melvin & Prins 2015) | K 2, thr 0, exit at open | −2.6% / −0.49 (fail) | +12.9% / 2.59 raw (−1.18 above T-bills) / −0.8% | above T-bills −2.06 | +104% / 1.24 / −18.8% | **REJECTED** |
+| **H46** large-cap low volatility: 10 lowest 1-year volatility among the S&P 100 (2005 list), monthly (Blitz & van Vliet 2007) | 252d vol, N 10 | +10.3% CAGR / 0.64 (pass) | CAGR 8.5% / 0.71 / −13.2% (42 trades) | Sharpe 0.71 | CAGR 15.8% / 0.97 / −18.8% | **WATCH** |
+
+- H44: the good test rests on ~5 annual decisions after a validation period that lagged SPY badly (+32% vs +125%). It fell
+  57–64% in 2008–09. It is also a one-year hold, outside the short-term focus.
+- H45: no train edge (best combo Sharpe −0.04). The event's move is ≈0 in every period and wrong-signed in 1990–2007
+  (t −1.8). The raw test Sharpe is T-bill interest while it sits in cash 95% of the time.
+- H46: defensive, with a test correlation of 0.30, but the low-volatility names earned less, not the same (long-short
+  −6 to −8%/yr). It is a sector bet on utilities and staples, and its edge is protection in crashes (2008 −17.5% vs −36.8%).
+- Queue: #15 moved to Done. Added #18 overnight-return persistence (Lou, Polk & Skouras 2019), #19 Treasury month-end
+  (Hartley & Schwarz 2019; NY Fed 2024) and #20 Treasury curve carry (Koijen et al. 2018).
+
+### Recommendations / next steps
+- Research (next run): #18, #19 and #20.
+- Honest status: 61 ideas tested, 0 pass the strict bar. The user's decision on research frequency is still pending.
+- User: nothing needed beyond that decision.

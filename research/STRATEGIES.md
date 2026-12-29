@@ -77,3 +77,6 @@ Accounts under $25,000 get at most 3 day trades per 5 business days, so every in
 | TLT moving-average trend (YouTube: Quantified Strategies) | TLT daily, 2003 → | −20% test; validation 0.31; worked only in 1986–2002 (proxy) | ❌ | 2026-12-28 | `runs/2026_12_28a_tlt_ma_trend.py` |
 | SPY only while 10-year yields fall, else IEF (YouTube: Quantified Strategies) | SPY, ^TNX daily, 1993 → | +58% test vs SPY +197%; no significant timing | ❌ | 2026-12-28 | `runs/2026_12_28b_spy_falling_yields.py` |
 | Flight to quality: IEF for 3 days after VIX jumps ≥ 15% | IEF, ^VIX daily, 2002 → | +20% test (mostly T-bill interest); validation 0.18 | ❌ | 2026-12-28 | `runs/2026_12_28c_flight_to_quality.py` |
+| Country-ETF long-horizon reversal (buy 3 worst 5-year performers yearly) | 18 country ETFs, 2002 → | +83% test vs SPY +71%, but validation 0.37 and −57% in 2008 | ❌ | 2026-12-29 | `runs/2026_12_29a_country_reversal.py` |
+| Month-end FX hedge flows (FXE/UUP before the London fix) | FXE, UUP, 2007 → | No edge; Sharpe above T-bills −1.18 in test | ❌ | 2026-12-29 | `runs/2026_12_29b_new_crossasset.py` |
+| Large-cap low volatility (10 lowest 1-year volatility, monthly) | 68 S&P 100 stocks, 2005 → | +43% test vs SPY +90%, −13% DD, corr 0.30 | 👀 | 2026-12-29 | `runs/2026_12_29c_new_stocklevel.py` |
