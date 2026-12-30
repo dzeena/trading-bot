@@ -674,3 +674,7 @@ queue's other ideas (#3, #4, #5, #8) are data-blocked. Reports are in `research/
 - Research (next run): #18, #19 and #20.
 - Honest status: 61 ideas tested, 0 pass the strict bar. The user's decision on research frequency is still pending.
 - User: nothing needed beyond that decision.
+
+## 2026-12-30: user decision — research stays daily
+- Asked in the Dec 27 recap and after the Dec 28–29 runs. The user chose to **keep daily research for now**. Don't ask
+  again in recaps unless something changes (e.g. the queue runs dry or the data-blocked ideas get unblocked).
