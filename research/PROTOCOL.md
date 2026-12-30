@@ -70,6 +70,11 @@ Goal: find strategies with a REAL, durable edge, not the best-looking backtest.
    - >= 100 trades in total for intraday ideas, >= 30 for daily
    - compare to buy-and-hold and to the existing best candidate
    - report the test-period correlation of daily returns with SPY
+   - if the strategy is in cash most of the time, judge Sharpe rules on Sharpe ABOVE T-bills (raw Sharpe is inflated
+     by T-bill interest; see LOG 2026-12-28/29/30)
+   - Vanguard fund proxies (VFITX, VUSTX, VFISX …): Yahoo books each month's whole dividend on the last trading
+     day, so adjusted prices show a fake month-end jump. Build total return from the unadjusted price plus the
+     dividend spread over the month (see `runs/2026_12_30a_treasury_month_end.py`)
 4. Append a dated entry to `research/LOG.md`: hypothesis, rules, data, results table, verdict
    (REJECTED / WATCH / CANDIDATE), and one line on why.
 5. Update `research/CANDIDATES.md` only for strategies that passed validation AND test.

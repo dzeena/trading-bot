@@ -678,3 +678,36 @@ queue's other ideas (#3, #4, #5, #8) are data-blocked. Reports are in `research/
 ## 2026-12-30: user decision — research stays daily
 - Asked in the Dec 27 recap and after the Dec 28–29 runs. The user chose to **keep daily research for now**. Don't ask
   again in recaps unless something changes (e.g. the queue runs dry or the data-blocked ideas get unblocked).
+
+## 2026-12-30 (a, b, c): Treasury month-end effect, Treasury curve carry, overnight-return persistence (queue #19, #20, #18)
+**YouTube:** 2 new Quantified Strategies videos, both marked seen. "3 Overnight Trading Strategies Backtested" (consecutive
+down closes, RSI(2), 5-day low on SPY/FXI) is already tested: overnight holding 2026-12-05 and dip buying 2026-12-05/11,
+an exhausted family. "GLD Day Trading Strategy" gives no rules in its description, so it is just noted.
+
+| (return / Sharpe / max DD) | Chosen | Validation | Test | Test 2× costs | SPY B&H test | Verdict |
+|---|---|---|---|---|---|---|
+| **H47** IEF over the last K trading days of each month, else T-bills (Hartley & Schwarz 2019) | IEF, K 2, exit at last close | +6.6% / 0.90 raw, 0.18 above T-bills (pass on raw) | +28.6% / 2.54 raw, **0.59 above T-bills** / −1.9% (59 trades) | 0.36 above T-bills | +66.2% / 0.68 raw, 0.46 above T-bills | **WATCH** |
+| **H48** Treasury curve carry: hold the IEF/TLT with the best carry/duration, else T-bills (Koijen et al. 2018) | carry/dur, IEF+TLT, no trend | +29.4% / 0.56 (pass) | −4.1% / −0.07 / −18.6% (22 trades in total) | −0.08 | +73.8% / 0.73 / −22.1% | **REJECTED** |
+| **H49** overnight-return persistence: top 5 S&P 100 (2005 list) names by 12-month close-to-open return, SPY filter (Lou, Polk & Skouras 2019) | L 12, N 5, filter on | +56.5% / 0.54 (pass) | −11.6% / −0.03 / −40.6% (79 trades) | −0.05 | +89.7% / 0.97 / −18.8% | **REJECTED** |
+
+- H47: a real but small effect (about +1%/yr above T-bills). Event t-stats: train 4.3, test 2.3, validation 0.8, corrected
+  older data 0.85. On a fair basis (Sharpe above T-bills) it fails rule 3 (0.36 < 0.46 at 2× costs) and rule 4 (+0.13 < +0.20).
+  It fails the higher-risk tier on return. Possible later use: a "T-bills plus" overlay on the 2× trend's cash days.
+- H48: in practice it just holds IEF. It did well while yields fell (2002–2021) and lost in 2022+. In older data it trails
+  simply holding IEF/TLT.
+- H49: the returns are mostly momentum (daily correlation 0.72 with the H26 12-1 strategy). The long-short spread reversed in
+  test (−1.3%/month). The marginal validation pass after picking from 8 combos fits an overfitting pattern.
+- **Data bug found (affects older-data checks that use Vanguard fund proxies):** Yahoo books VFITX/VUSTX's whole monthly
+  dividend on the month's last trading day, so adjusted prices jump at month end. H47's older data looked like Sharpe
+  3.8 (t 9.5) before the fix. Possibly inflated wherever a rule holds these funds over a month end: **2026-12-26 H-a
+  (rebalancing flows, TLT leg, logged older-data Sharpe 0.93; now suspect)**, and to a lesser degree 2026-12-16e,
+  12-28a, 12-28c and 12-30b. None of these changes a verdict (H-a stays WATCH at most), but H-a's older-data
+  number should not be relied on. PROTOCOL now records the fix, and also that mostly-cash rules are judged on Sharpe above T-bills.
+- Queue: #18, #19 and #20 moved to Done. No testable ideas are left in "Up next".
+
+### Recommendations / next steps
+- Research (next run): the idea search must refill the queue with at least 3 testable ideas. Ideas worth checking: H47 as a
+  pre-registered overlay on the frozen 2× trend's cash days (fills must be next-open per the 2026-12-26 lesson), and
+  re-running H-a's older-data check with corrected fund prices.
+- Honest status: 64 ideas tested, 0 pass the strict bar.
+- User: nothing needed.

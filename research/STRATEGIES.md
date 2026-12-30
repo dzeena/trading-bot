@@ -80,3 +80,6 @@ Accounts under $25,000 get at most 3 day trades per 5 business days, so every in
 | Country-ETF long-horizon reversal (buy 3 worst 5-year performers yearly) | 18 country ETFs, 2002 → | +83% test vs SPY +71%, but validation 0.37 and −57% in 2008 | ❌ | 2026-12-29 | `runs/2026_12_29a_country_reversal.py` |
 | Month-end FX hedge flows (FXE/UUP before the London fix) | FXE, UUP, 2007 → | No edge; Sharpe above T-bills −1.18 in test | ❌ | 2026-12-29 | `runs/2026_12_29b_new_crossasset.py` |
 | Large-cap low volatility (10 lowest 1-year volatility, monthly) | 68 S&P 100 stocks, 2005 → | +43% test vs SPY +90%, −13% DD, corr 0.30 | 👀 | 2026-12-29 | `runs/2026_12_29c_new_stocklevel.py` |
+| Treasury month-end: IEF over the last 2 trading days of each month, else T-bills | IEF daily, 2002 → | +5.3%/yr test; Sharpe above T-bills 0.59 vs SPY 0.46; corr 0.04 | 👀 | 2026-12-30 | `runs/2026_12_30a_treasury_month_end.py` |
+| Treasury curve carry (best carry/duration among IEF/TLT, monthly) | IEF, TLT, yields, 2002 → | −4.1% test; only 22 trades | ❌ | 2026-12-30 | `runs/2026_12_30b_treasury_carry.py` |
+| Overnight-return persistence (top 5 by 12-month overnight return, S&P 100 2005 list) | 68 stocks, 2005 → | −11.6% test vs SPY +90%; mostly momentum | ❌ | 2026-12-30 | `runs/2026_12_30c_overnight_persistence.py` |
