@@ -39,8 +39,9 @@ def gh(path):
     return json.loads(out.stdout)
 
 
-def closes(sym, start):
-    """Daily closes {date: close} from Yahoo since `start` (a date)."""
+def closes(sym, start, adjusted=False):
+    """Daily closes {date: close} from Yahoo since `start` (a date). adjusted=True: dividend-adjusted closes,
+    as the bot and the backtests use (the 200-day trend check must use these)."""
     p1 = int(dt.datetime.combine(start - dt.timedelta(days=400), dt.time()).timestamp())
     r = requests.get(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}",
                      params={"period1": p1, "period2": int(NOW.timestamp()), "interval": "1d"}, headers=UA, timeout=30)
@@ -49,6 +50,8 @@ def closes(sym, start):
     tz = ZoneInfo(res["meta"].get("exchangeTimezoneName", "America/New_York"))
     out = {}
     ts, cl = res["timestamp"], res["indicators"]["quote"][0]["close"]
+    if adjusted and res["indicators"].get("adjclose"):
+        cl = res["indicators"]["adjclose"][0]["adjclose"]
     now_local = dt.datetime.now(tz)
     for k, (t, c) in enumerate(zip(ts, cl)):
         d = dt.datetime.fromtimestamp(t, tz).date()
@@ -137,7 +140,7 @@ def ds_account_equity_trades():
         spy = start_capital * px["SPY"][d] / px["SPY"][days[0]]
         eq.append({"date": d.isoformat(), "bot": round(val, 2), "spy": round(spy, 2)})
 
-    spy_hist = closes("SPY", dt.date.today())
+    spy_hist = closes("SPY", dt.date.today(), adjusted=True)   # same basis as the bot's frozen rule
     sd = sorted(spy_hist)
     spy_close, sma200 = spy_hist[sd[-1]], sum(spy_hist[d] for d in sd[-200:]) / 200
     holdings = {k: float(v) for k, v in st.get("holdings", {}).items() if abs(float(v)) > 1e-4}
