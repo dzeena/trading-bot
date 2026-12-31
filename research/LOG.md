@@ -711,3 +711,39 @@ an exhausted family. "GLD Day Trading Strategy" gives no rules in its descriptio
   re-running H-a's older-data check with corrected fund prices.
 - Honest status: 64 ideas tested, 0 pass the strict bar.
 - User: nothing needed.
+
+## 2026-12-31 (a, b, c): 2× trend + month-end overlay, H-a older-data re-check, short-term momentum (high-turnover large caps)
+YouTube: 1 new video (Alpha Architect, tail-hedging ETF pitch), no strategy; marked seen. The queue had no testable ideas,
+so tonight was the planned overlay test, a data re-check and a new-idea search. Reports are in
+`research/runs/results/2026_12_31{a,b,c}_*.md`.
+
+| (CAGR / Sharpe / max DD) | Validation | Test | Test 2× costs | SPY B&H test | Verdict |
+|---|---|---|---|---|---|
+| **H50** frozen 2× trend + H47 IEF month-end overlay on cash days (pre-registered, next-open/one-day-late trend fills) | 10.1% / 0.55 | 16.2% / 0.72 / −42.0% | 15.8% / 0.71 | 16.6% / 0.99 / −24.5% | **REJECTED** |
+| frozen v1 alone, same data | 9.9% / 0.54 | 16.0% / 0.72 / −42.1% | 15.7% / 0.71 | | (reference) |
+| **H51** short-term momentum: top 10 last-month winners among the top-1/3 abnormal-turnover S&P 100 names (Medhat & Schmeling 2022) | 13.1% / 0.62 (pass) | 15.8% / 0.96 / −19.9% (437 trades) | 14.6% / 0.90 | 15.1% / 0.93 / −18.8% | **REJECTED** |
+
+- H50: +0.21 pt/yr and +0.007 Sharpe over v1 in test, resting on 16 overlay episodes (3 of them make 234% of the gain).
+  The full-history gain is small (+0.56 pt/yr), mostly from 2001–03 and 2008. Not worth a v2. The overlay's test window was
+  already seen in H47.
+- **Important: the frozen v1 now trails SPY on its own test window** (16.0% vs 16.6% CAGR with data to 2026-12-31; SPEC
+  showed 16.8% vs 15.5% with data to mid-December). 2026 was a whipsaw year for it (−17% vs SPY +7%). It no longer meets
+  higher-risk rule 2 on current data. CANDIDATES.md is updated. The frozen folder is unchanged and the paper bot keeps
+  running it as approved, but it should not get real money unless this recovers.
+- H-a re-check (`runs/2026_12_31b_recheck_rebal_olddata.py`): with corrected VUSTX total return, H-a's 1993–2002 result
+  goes from Sharpe 0.93 (0.83 above T-bills, CAGR 6.1%) to **0.73 (0.63, CAGR 4.5%)**, with TLT-side event t 2.16
+  (was 3.47). **WATCH stands.** The 12-26 entry's "older 1993–2002 Sharpe 0.93" should read 0.73. Of the other runs:
+  12-28c's older-data numbers (Sharpe 4.27 raw, t 1.92) are probably inflated, so its "effect existed in 1990–2002"
+  remark is unreliable. 12-16e, 12-28a and 12-30b are barely affected. No verdict changes.
+- H51: Yahoo has no shares-outstanding history, so abnormal turnover stands in for the paper's turnover. The test result is
+  just SPY beta (correlation 0.64, beta 0.65). The winners-minus-losers spread among high-turnover names has t −0.12 / 0.58 / 0.53.
+- Queue refilled: #21 VIX-conditioned sector reversal (Nagel 2012), #22 large-cap no-news shock reversal (Bremer &
+  Sweeney 1991; Savor 2012), #23 long-only distance pairs in S&P 100 stocks (Gatev et al. 2006), #24 jobs-report days
+  (Savor & Wilson 2013, disputed). Note added: #5 may be testable with volume-spike proxy earnings dates.
+
+### Recommendations / next steps
+- Research (next run): #21, #22, #23.
+- **User (important):** the only usable strategy, the higher-risk 2× S&P trend, no longer beats SPY on its test window
+  with data to year end. Holding it on paper is fine, but don't plan a real-money start on it now. Next weekly recap: put
+  this to the user plainly.
+- Honest status: 66 ideas tested, 0 pass the strict bar, and 0 currently meet the higher-risk tier on current data.

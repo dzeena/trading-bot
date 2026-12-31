@@ -83,3 +83,5 @@ Accounts under $25,000 get at most 3 day trades per 5 business days, so every in
 | Treasury month-end: IEF over the last 2 trading days of each month, else T-bills | IEF daily, 2002 → | +5.3%/yr test; Sharpe above T-bills 0.59 vs SPY 0.46; corr 0.04 | 👀 | 2026-12-30 | `runs/2026_12_30a_treasury_month_end.py` |
 | Treasury curve carry (best carry/duration among IEF/TLT, monthly) | IEF, TLT, yields, 2002 → | −4.1% test; only 22 trades | ❌ | 2026-12-30 | `runs/2026_12_30b_treasury_carry.py` |
 | Overnight-return persistence (top 5 by 12-month overnight return, S&P 100 2005 list) | 68 stocks, 2005 → | −11.6% test vs SPY +90%; mostly momentum | ❌ | 2026-12-30 | `runs/2026_12_30c_overnight_persistence.py` |
+| 2× S&P trend + Treasury month-end overlay on cash days | SPY/SSO, IEF, 1993 → | +16.2%/yr test vs v1 +16.0%, SPY +16.6% | ❌ | 2026-12-31 | `runs/2026_12_31a_trend_plus_monthend.py` |
+| Short-term momentum in high-turnover large caps (S&P 100 2005 list) | 68 stocks, 2005 → | +90% test vs SPY +85% (just beta); no effect (t ≈ 0) | ❌ | 2026-12-31 | `runs/2026_12_31c_new_idea.py` |

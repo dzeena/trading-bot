@@ -15,6 +15,10 @@ Do not add variants of exhausted families (see PROTOCOL step 2).
 | 4 | Treasury auction cycle: hold TLT/IEF from the day after a 10y/30y auction for ~5 days; avoid the days before | TLT, IEF | ~5 days | Lou, Yan & Zhang 2013 (Treasury yields rise before auctions, fall after) | Bonds, near-zero SPY correlation | normal |
 | 5 | Earnings announcement premium: buy large caps ~5 days before their scheduled report, sell the day after | S&P 100 stocks | ~5 days | Frazzini & Lamont 2007; Barber, De George, Lehavy & Trueman 2013 | Known calendar, short hold | normal |
 | 8 | Insider-buying clusters: buy large caps after 2+ insiders buy in the open market within 10 days, hold 10 days | S&P 100 stocks | ~10 days | Lakonishok & Lee 2001; Cohen, Malloy & Pomorski 2012 | Stock-specific, public data (Alpha Vantage INSIDER_TRANSACTIONS) | normal |
+| 21 | Reversal only when VIX is high: on a weekly close with VIX above its 1-year 80th percentile (or > 25), buy the 2 worst of the 9 SPDR sector ETFs over the past 5 days at the next open, hold 5 days; else T-bills (judge above T-bills) | 9 sector ETFs, ^VIX | ~5 days | Nagel 2012, "Evaporating Liquidity", RFS 25(7) | Mostly cash, short hold; the VIX condition is the published part (unconditional sector reversal rejected 2026-12-08) | normal |
+| 22 | Large-cap shock reversal: buy an S&P 100 (2005 list) stock at the next open after a 1-day return ≥ 8–10% below SPY's on volume < 2× its 50-day average (no-news proxy); hold 3 days | S&P 100 stocks | 2–3 days | Bremer & Sweeney 1991, J. Finance 46(2); Savor 2012, J. Financial Economics 106(3) (against: Cox & Peterson 1994) | Event-driven, mostly cash, likely low SPY corr | normal |
+| 23 | Long-only distance pairs: pair S&P 100 (2005 list) stocks by 12-month normalized-price distance, trade 6 months; when the spread passes 2σ buy the laggard next open; exit when prices cross or after 20 days | S&P 100 stocks | 1–4 weeks | Gatev, Goetzmann & Rouwenhorst 2006, RFS; Do & Faff 2010, FAJ 66(4) | Stock pairs untested (only ETF ratios); long leg only, weaker than the paper | normal |
+| 24 | Macro-announcement days: hold SPY from the close before each jobs-report Friday to that day's close; else T-bills | SPY | 1 day | Savor & Wilson 2013, JFQA 48(2) (disputed by Ernst, Gilbert & Hrdlicka 2021) | Mostly cash, short hold; ranked last (near exhausted calendar family, dates approximate) | normal |
 
 ## Done
 (Move ideas here as `idea — verdict (LOG date)`.)
@@ -45,3 +49,6 @@ Do not add variants of exhausted families (see PROTOCOL step 2).
 - Treasury curve carry, IEF+TLT (queue #20; Koijen et al. 2018) — REJECTED: test −4.1%; 22 trades (LOG 2026-12-30)
 - Overnight-return persistence, S&P 100 2005 list (queue #18; Lou, Polk & Skouras 2019) — REJECTED: test −11.6% vs SPY +90%; returns ≈ momentum (corr 0.72) (LOG 2026-12-30)
 - Note 2026-12-30: no testable ideas left in "Up next" (#3, #4, #5, #8 are data-blocked). The next run's idea search must add at least 3.
+- 2× S&P trend + Treasury month-end overlay on cash days (pre-registered) — REJECTED: +0.2 pt/yr over v1 in test, resting on 3 of 16 overlay trades; fails HR2 (LOG 2026-12-31)
+- Short-term momentum in high-turnover large caps (Medhat & Schmeling 2022) — REJECTED: test ≈ SPY beta (Sharpe 0.96 vs 0.93); winners-minus-losers t ≈ 0 (LOG 2026-12-31)
+- Note 2026-12-31: queue #5 (earnings premium) may be testable after all by using each stock's quarterly volume-spike day as a proxy earnings date (Frazzini & Lamont's "same day four quarters ago" prediction). Try it in a coming run.
