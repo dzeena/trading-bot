@@ -747,3 +747,31 @@ so tonight was the planned overlay test, a data re-check and a new-idea search. 
   with data to year end. Holding it on paper is fine, but don't plan a real-money start on it now. Next weekly recap: put
   this to the user plainly.
 - Honest status: 66 ideas tested, 0 pass the strict bar, and 0 currently meet the higher-risk tier on current data.
+
+## 2027-01-01 (a, b, c): VIX-conditioned sector reversal, large-cap no-news shock reversal, long-only stock pairs (queue #21–23)
+**YouTube:** 2 new Quantified Strategies videos, both from exhausted families, marked seen. "Best Six Months Strategy" is an
+index calendar effect (turn of month, pre-holiday and opex were tested 2026-12-05/09; calendar effects are exhausted).
+"SPY Third Down Close Overnight Strategy" is dip buying plus an overnight hold (2026-12-05/11, exhausted).
+
+| (return / Sharpe above T-bills / max DD) | Chosen | Validation | Test | Test 2× costs | SPY B&H test | Verdict |
+|---|---|---|---|---|---|---|
+| **H52** worst sector ETF over 10 days, held a week, only when VIX > 25 (Nagel 2012) | VIX > 25, k 1, 10d | +18.1% / 0.20 (fail) | +27.1% / 0.12 / −22.8% (24 trades) | 0.11 | +88.1% / 0.54 / −24.5% | **REJECTED** |
+| **H53** no-news shock reversal: S&P 100 (2005 list) stock ≥ 6% below SPY on < 2× normal volume, hold 5 days (Bremer & Sweeney 1991; Savor 2012) | D 6%, V 2, H 5 | +40.1% / 0.41 (fail) | +32.8% / 0.21 / −36.5% (150 trades) | 0.17 | +85.2% / 0.67 / −18.8% | **REJECTED** |
+| **H54** long-only distance pairs: buy the laggard when a same-sector pair's spread > 2.5σ (Gatev et al. 2006) | P 20, k 2.5, same sector | −12.5% / −0.06 (fail) | +26.9% / 0.14 / −17.8% (198 trades) | 0.08 | +85.2% / 0.67 / −18.8% | **REJECTED** |
+
+- H52: the Nagel condition worked in train (high-VIX weeks +0.62% vs other weeks, t 2.07), driven by 2000–02 and 2008–09, then
+  reversed in validation and test (t −0.7 to −1.0). Adding VIX to the rejected unconditional sector reversal (2026-12-08)
+  helped only in-sample. Sector-reversal family: exhausted.
+- H53: no significant reversal after clustering, in any segment but one train cell. Part of any reversal happens overnight,
+  before a next-open buy (Cox & Peterson's point). The five slots pile into one crashing sector (banks in 2009, BAC −50%).
+  The missing bankruptcies are exactly what this rule buys, so even the flattered train result (−60% DD) overstates it.
+- H54: the chosen variant had the worst validation in the grid (train overfitting). The laggard-minus-partner spread was
+  +0.66% in train but negative after 2018 (t −1.1 / −1.3), and long-only captured none of it (laggard minus universe ≈ 0 overall).
+- Queue: #21–23 moved to Done. Left: #24 jobs-report days (disputed), #5 via volume-spike proxy, and the data-blocked #3, #4, #8.
+
+### Recommendations / next steps
+- Research (next run): #5 earnings-announcement premium with volume-spike proxy dates, #24 jobs-report days, and 1–2
+  freshly searched ideas.
+- Honest status: 69 ideas tested. 0 pass the strict bar, and 0 meet the higher-risk tier on current data. Reversal and pairs
+  families in large caps are now exhausted too.
+- User: nothing new. The Sunday recap will restate the 2× S&P caveat from 2026-12-31.

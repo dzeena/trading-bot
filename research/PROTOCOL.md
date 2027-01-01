@@ -59,7 +59,8 @@ Goal: find strategies with a REAL, durable edge, not the best-looking backtest.
    - Intraday ideas only if new and well documented (10 have failed; see LOG 2026-12-15).
    - Families already exhausted (do not retest variants): index-ETF dip buying (RSI(2), IBS, gap fade, Turnaround
      Tuesday), calendar effects, FOMC/news-day intraday, leveraged multi-asset/vol-managed variants,
-     cross-sectional momentum (ETF rotation, large-cap 12-1 momentum, 52-week-high ranking).
+     cross-sectional momentum (ETF rotation, large-cap 12-1 momentum, 52-week-high ranking), sector/stock short-term
+     reversal (incl. VIX-conditioned and no-news shock versions) and long-only pairs/ratio reversion (ETF and stock).
    - Prefer well-documented effects with academic or practitioner evidence, and ideas likely to be uncorrelated
      with the S&P 500.
 3. Test each with the SAME discipline:

@@ -85,3 +85,6 @@ Accounts under $25,000 get at most 3 day trades per 5 business days, so every in
 | Overnight-return persistence (top 5 by 12-month overnight return, S&P 100 2005 list) | 68 stocks, 2005 → | −11.6% test vs SPY +90%; mostly momentum | ❌ | 2026-12-30 | `runs/2026_12_30c_overnight_persistence.py` |
 | 2× S&P trend + Treasury month-end overlay on cash days | SPY/SSO, IEF, 1993 → | +16.2%/yr test vs v1 +16.0%, SPY +16.6% | ❌ | 2026-12-31 | `runs/2026_12_31a_trend_plus_monthend.py` |
 | Short-term momentum in high-turnover large caps (S&P 100 2005 list) | 68 stocks, 2005 → | +90% test vs SPY +85% (just beta); no effect (t ≈ 0) | ❌ | 2026-12-31 | `runs/2026_12_31c_new_idea.py` |
+| Sector reversal only when VIX > 25 (worst sector over 10 days, hold a week) | 9 sector ETFs, ^VIX, 1999 → | +27% test vs SPY +88%; effect reversed after 2015 | ❌ | 2027-01-01 | `runs/2027_01_01a_vix_sector_reversal.py` |
+| Large-cap no-news shock reversal (≥ 6% below SPY on low volume, hold 5 days) | 68 S&P 100 stocks, 2005 → | +33% test vs SPY +85%; −60% train drop | ❌ | 2027-01-01 | `runs/2027_01_01b_shock_reversal.py` |
+| Long-only distance pairs (S&P 100 2005 list, same sector) | 68 stocks, 2005 → | +27% test vs SPY +85%; validation −12.5% | ❌ | 2027-01-01 | `runs/2027_01_01c_stock_pairs.py` |
